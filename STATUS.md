@@ -25,9 +25,67 @@ David does not paste long instructions any more. He opens this repo in Copilot a
 - `crcst/` — CRCST Sterile Processing trainer ($29). `index.html` = full app (150 questions). `sample.html` = free 10-question sample, live at https://davmitch0971-sudo.github.io/crcst-preview/. `bank.md` = the 150-question bank.
 - `millwright/` — Red Seal Millwright 433A trainer ($49, Canada only). `index.html` = full app (135 questions). `bank.md` = the 135-question bank. `sample.html` = free 25-question sample, live at https://davmitch0971-sudo.github.io/millwright-preview/.
 - `crane/` — CCO Crane Load-Chart trainer ($24). `index.html` = full app (problem generator + practice chart). `sample.html` = free sample (3 worked problems + cheat sheet), live at https://davmitch0971-sudo.github.io/crane-preview/.
-- `shorts/` — the three YouTube Shorts, checked and ready for David's tap: `crcst-short-v3.mp4` (23.00s), `crane-short-v2.mp4` (25.27s), `millwright-short-v3.mp4` (20.20s). Do NOT upload or post them — David taps yes first.
+- `shorts/` — the YouTube Shorts: `crcst-short-v3.mp4` (23.00s), `crane-short-v2.mp4` (25.27s), `millwright-short-v3.mp4` (20.20s). Do NOT upload or post them — David taps yes first.
 
-## NEXT TASK FOR COPILOT — test all three apps (do this first)
+## NEXT TASK FOR COPILOT — add real pictures to the Shorts (v4) — do this first
+
+David watched v3 and he is right: the whole video is just a picture of the test. The words are good, the pictures are not. A Short needs a NEW picture every 2-3 seconds, and every picture must show what the voiceover is talking about at that exact second — the person struggling, the real machine, the real job — then the app screens only when the voiceover is talking about the practice itself.
+
+Rebuild all three Shorts as v4: `shorts/crcst-short-v4.mp4`, `shorts/crane-short-v4.mp4`, `shorts/millwright-short-v4.mp4`.
+
+**Where the pictures come from (only these two sites):** Pexels (pexels.com) or Pixabay (pixabay.com). Both are free for commercial use, no watermark, no account, no payment. Download the direct image files. NEVER take a picture from Google Images, a random website, or a screenshot of someone else's video. NEVER use a picture with a watermark. NEVER use a generic smiling-stock-person photo — every picture must show the real thing being talked about.
+
+**How the pictures move:** every still photo gets a slow zoom so nothing sits dead. Cut to a new picture every 2-3 seconds. No single still on screen longer than 4 seconds.
+
+**Keep exactly as they are:** the hooks, the end cards (same words, same prices), and the approved Kokoro audio. Only the middle pictures change.
+
+### CRCST v4 (23 seconds)
+- 0-2.5s HOOK "25 QUESTIONS DON'T COUNT": photo of a person at a computer looking stressed or stuck on a test (Pexels search: "stressed student exam computer"). Hook text band on top, same as v3.
+- 2.5-6s "150 questions, 25 pretest": photo of someone taking an exam / a test paper close-up.
+- 6-13s "Gravity 121 for 30, prevacuum 132 for 4": photo of a hospital sterilizer / autoclave, or a technician in scrubs loading one (Pexels search: "autoclave sterilizer hospital"). Put big text on top of the photo: "121C / 30 MIN" then "132C / 4 MIN".
+- 13-19s "Try 10 real questions free": the v3 app question screens (already in the repo) — this is the product in use.
+- 19-23s end card "$29 once" — unchanged.
+
+### CRANE v4 (25 seconds)
+- 0-3s HOOK "THE 4,400-POUND JIB": photo of a real mobile crane on a job site with the jib up (Pexels search: "mobile crane construction site"). Hook text band on top, same as v2.
+- 3-8s "stowed jib 900, erected 4,400": photo of a crane jib / hook block close-up, or a crane lifting a load.
+- 8-19s the worked example "24,050 minus 3,350 = 20,700": the v2 app cheat-sheet / worked-problem screens (already in the repo) with big text "24,050 - 3,350 = 20,700" on top.
+- 19-25s end card "$24 once" — unchanged.
+
+### MILLWRIGHT v4 (20 seconds)
+- 0-3s HOOK "EACH LEG CARRIES THE WHOLE LOAD": photo of a load being lifted by slings, or a rigger at work (Pexels search: "crane lifting load sling" / "rigger construction"). Hook text band on top, same as v3.
+- 3-8s "30 degrees, each leg carries the whole load": photo of slings at an angle under a load. Big text on top: "30 DEGREES = 100% PER LEG".
+- 8-16s "135 questions, 4 hours, 70%": the v3 app question screens (already in the repo) — the product in use.
+- 16-20s end card "$49 once" / "Canada only" — unchanged.
+
+### Check before you commit
+Look at full-size frames: the hook, one frame from EACH picture segment, and the last second of each video. Every picture must match the words spoken at that moment. No watermarks, no text cut off at the edges, no picture held still for more than 4 seconds. In SHORTS-BUILD.md write, for each photo, the site (Pexels or Pixabay), the search term you used, and what the photo shows. Then commit + push.
+
+Do NOT upload or post anything — David taps yes on each finished Short first.
+
+### The scripts (read these exact words — do not change a single number)
+CRCST Short:
+"25 questions on your exam don't count. The CRCST exam has 150 questions, and 25 of them are pretest — they don't count toward your score. The ones that sink people are the steam numbers. Gravity: 121 degrees for 30 minutes. Prevacuum: 132 for 4. Mix those up and you fail. Try 10 real questions free — link on my channel, tap my name. The full trainer is 29 dollars once, yours forever."
+On-screen text: open with "25 QUESTIONS DON'T COUNT", end card "Try it free — link on my channel" / "$29 once".
+Title for later: "Passing Your CRCST: 25 Questions Don't Count"
+
+CRANE Short:
+"A stowed jib is 900 pounds. An erected jib you're not using is 4,400. That's the deduction that sinks crane operators on the load-chart questions. Chart says 24,050. Block 1,150, stowed jib 1,850, rigging 350. Subtract them all — the net is 20,700. Practice with fresh problems every time — link on my channel, tap my name. 24 dollars once, yours forever."
+On-screen text: open with "THE 4,400-POUND JIB", end card "Try it free — link on my channel" / "$24 once".
+Title for later: "Passing Your CCO: The 4,400-Pound Jib You Forgot"
+
+MILLWRIGHT Short:
+"Two sling legs at 30 degrees — each leg carries the whole load. That's the trap that fails riggers on the Red Seal exam. 135 questions, 4 hours, 70 percent to pass — that's 95 right. One wrong and you're at 94. Try 25 real questions free — link on my channel, tap my name. The full trainer is 49 dollars once. Canada only."
+On-screen text: open with "EACH LEG CARRIES THE WHOLE LOAD", end card "Try it free — link on my channel" / "$49 once" / "Canada only".
+Title for later: "Passing Your Red Seal: The 30-Degree Sling Trap"
+
+### Facts — every number in the scripts is already verified. Do NOT change any number.
+- CRCST: 150 questions, 25 pretest, gravity 121C for 30 min, prevacuum 132C for 4 min.
+- Crane: stowed jib 900 lb, erected unused jib 4,400 lb, 24,050 minus 3,350 = 20,700.
+- Millwright: 135 questions, 4 hours, 70% pass = 95 right, 30-degree sling leg carries the whole load.
+- NEVER write in a video: a CRCST pass percentage, a CCO passing score, "90 questions / 26 specialty" for CCO, or any claim that these are real exam questions. The millwright Short must say "Canada only".
+
+## QUEUED AFTER THE SHORTS — test all three apps
 
 Test all three apps in Chrome on this laptop, like a real buyer would:
 
@@ -39,8 +97,9 @@ Test all three apps in Chrome on this laptop, like a real buyer would:
 
 ## Done log
 
-- 2026-11-27: Roman staged the three finished apps + both banks here. First Copilot job = the test round above.
+- 2026-11-27: Roman staged the three finished apps + both banks here.
 - 2026-11-27: All 3 free samples are live on GitHub Pages — CRCST, crane, millwright.
 - 2026-11-27: Copilot built Shorts v1 (commit 6ee4fd8). Roman checked them: audio perfect, but the end-card price is missing in all three, the hook/end bands are see-through, CRCST + millwright middles are mostly blank, CRCST hook says DONT.
-- 2026-11-27: Copilot built Shorts v2 (commit c47736f). Roman checked them: price fixed, bands solid, apostrophe fixed, audio still perfect. One thing left: CRCST + millwright middles still have a blank strip at the bottom (the blank is in the source screenshot) and the zoom cuts text off at the edges. Crane v2 is done.
-- 2026-11-27: Copilot built Shorts v3 (commit 0175d73) — CRCST + millwright middles rebuilt from real question screens. Roman checked them: middles full of real questions with correct answers, hooks/end cards/audio all good. All three Shorts pass: CRCST v3, crane v2, millwright v3. Waiting on David's tap to upload.
+- 2026-11-27: Copilot built Shorts v2 (commit c47736f). Roman checked them: price fixed, bands solid, apostrophe fixed, audio still perfect. One thing left: CRCST + millwright middles still have a blank strip at the bottom. Crane v2 is done.
+- 2026-11-27: Copilot built Shorts v3 (commit 0175d73) — CRCST + millwright middles rebuilt from real question screens. Roman checked them: middles full of real questions with correct answers, hooks/end cards/audio all good. All three passed the frame check.
+- 2026-11-27: David watched v3 — right call: the whole video is still just a picture of the test. The words are good, the pictures are wrong. v4 adds real pictures (struggling test-taker, sterilizer, crane, rigging) with a new picture every 2-3 seconds. That is the next task above.
