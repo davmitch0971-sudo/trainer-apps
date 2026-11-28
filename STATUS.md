@@ -25,13 +25,13 @@ David does not paste long instructions any more. He opens this repo in Copilot a
 - `crcst/` — CRCST Sterile Processing trainer ($29). `index.html` = full app (150 questions). `sample.html` = free 10-question sample, live at https://davmitch0971-sudo.github.io/crcst-preview/. `bank.md` = the 150-question bank.
 - `millwright/` — Red Seal Millwright 433A trainer ($49, Canada only). `index.html` = full app (135 questions). `bank.md` = the 135-question bank. `sample.html` = free 25-question sample, live at https://davmitch0971-sudo.github.io/millwright-preview/.
 - `crane/` — CCO Crane Load-Chart trainer ($24). `index.html` = full app (problem generator + practice chart). `sample.html` = free sample (3 worked problems + cheat sheet), live at https://davmitch0971-sudo.github.io/crane-preview/.
-- `shorts/` — the current YouTube Shorts: `crcst-short-v4.mp4` (23.00s), `crane-short-v4.mp4` (25.27s), and `millwright-short-v4.mp4` (20.20s). V4 photo sources are retained in `shorts/assets-v4/`. CRCST v4 is LIVE on YouTube: https://youtube.com/shorts/7LNGkhixMJA (David's tap, 2026-11-28). Do NOT upload or post the crane or millwright Shorts — David taps yes first.
+- `shorts/` — the current YouTube Shorts: `crcst-short-v4.mp4` (23.00s), `crane-short-v4.mp4` (25.27s), and `millwright-short-v4.mp4` (20.20s). V4 photo sources are retained in `shorts/assets-v4/`. ALL THREE are LIVE on YouTube (David's taps, 2026-11-28): CRCST https://youtube.com/shorts/7LNGkhixMJA, crane https://youtube.com/shorts/t-Ei8KOdtt0, millwright https://youtube.com/shorts/etmfFYr6SV8.
 
 ## COMPLETED TASK — add real pictures to the Shorts (v4)
 
 All three v4 drafts are rendered and checked. `SHORTS-BUILD.md` records each Pexels source, search term, subject, photo timing, and validation results. Approved audio, hooks, app passages, and end cards are preserved. Nothing was uploaded or posted.
 
-Update 2026-11-28: David liked the CRCST v4 and it went live on YouTube — https://youtube.com/shorts/7LNGkhixMJA ("Passing Your CRCST: 25 Questions Don't Count", Public). Crane + millwright v4 still await his tap.
+Update 2026-11-28: David liked the CRCST v4 and it went live on YouTube — https://youtube.com/shorts/7LNGkhixMJA ("Passing Your CRCST: 25 Questions Don't Count", Public). He then tapped yes on the other two: crane went live at https://youtube.com/shorts/t-Ei8KOdtt0 ("Passing Your CCO: The 4,400-Pound Jib You Forgot") and millwright at https://youtube.com/shorts/etmfFYr6SV8 ("Passing Your Red Seal: The 30-Degree Sling Trap"). All three verified live by Roman.
 
 The original task brief and approved scripts follow for reference. Do not change their numbers or claims.
 
@@ -105,8 +105,8 @@ The requested buyer-style test round is documented in `COPILOT-TEST.md` (commit 
 - 2026-11-27: David watched v3 — right call: the whole video is still just a picture of the test. The words are good, the pictures are wrong. This led to the v4 photo-rebuild task below.
 - 2026-11-27: Copilot ran the app test round (commit 84ccab9, COPILOT-TEST.md). Roman verified it: all three apps are fully offline (0 external URLs), the "Deck clear" and "Not quite" flows are real, and the crane 640px column explains the narrow-desktop note. No bugs found. The crane Study section is lessons by design (the practice is the generator). The apps are good to sell as-is.
 - 2026-11-27: Copilot completed all three Shorts v4, documented the 12 Pexels photos and review results in `SHORTS-BUILD.md`, and preserved each approved AAC stream byte-for-byte. The v4 drafts remain unposted; David must approve any upload/post.
-- 2026-11-28: Roman checked all three v4 Shorts frame by frame — all pass (photos match the words, overlays readable, no watermarks, prices right). David liked the CRCST v4, so it went live on YouTube: https://youtube.com/shorts/7LNGkhixMJA — "Passing Your CRCST: 25 Questions Don't Count", Public, verified live. Crane + millwright v4 are presented to David for his tap each.
+- 2026-11-28: Roman checked all three v4 Shorts frame by frame — all pass (photos match the words, overlays readable, no watermarks, prices right). David liked the CRCST v4, so it went live on YouTube: https://youtube.com/shorts/7LNGkhixMJA — "Passing Your CRCST: 25 Questions Don't Count", Public, verified live. He then tapped yes on the other two: crane https://youtube.com/shorts/t-Ei8KOdtt0 and millwright https://youtube.com/shorts/etmfFYr6SV8, both Public and verified live. All three Shorts are now up.
 
 ## Next task
 
-CRCST v4 is live on YouTube. Crane + millwright v4 await David's yes/no tap each — Roman presents them. No further build task is queued; do not upload or post the crane or millwright Shorts without David's tap.
+All three v4 Shorts are live on YouTube. No further build task is queued.
