@@ -23,7 +23,7 @@ David does not paste long instructions any more. He opens this repo in Copilot a
 ## What is in this repo
 
 - `crcst/` — CRCST Sterile Processing trainer ($29). `index.html` = full app (150 questions). `sample.html` = free 10-question sample, live at https://davmitch0971-sudo.github.io/crcst-preview/. `bank.md` = the 150-question bank.
-- `millwright/` — Red Seal Millwright 433A trainer ($49, Canada only). `index.html` = full app (135 questions). `bank.md` = the 135-question bank. `sample.html` = free 25-question sample (hosting going up next).
+- `millwright/` — Red Seal Millwright 433A trainer ($49, Canada only). `index.html` = full app (135 questions). `bank.md` = the 135-question bank. `sample.html` = free 25-question sample, live at https://davmitch0971-sudo.github.io/millwright-preview/.
 - `crane/` — CCO Crane Load-Chart trainer ($24). `index.html` = full app (problem generator + practice chart). `sample.html` = free sample (3 worked problems + cheat sheet), live at https://davmitch0971-sudo.github.io/crane-preview/.
 
 ## NEXT TASK FOR COPILOT
@@ -39,3 +39,4 @@ Test all three apps in Chrome on this laptop, like a real buyer would. Do it now
 ## Done log
 
 - 2026-11-27: Roman staged the three finished apps + both banks here. First Copilot job = the test round above.
+- 2026-11-27: All 3 free samples are live on GitHub Pages — CRCST, crane, millwright.
