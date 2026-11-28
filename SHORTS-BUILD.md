@@ -141,3 +141,31 @@ V4 review and technical checks:
 - End cards retain the original text and prices: CRCST `$29 once`, crane `$24 once`, millwright `$49 once` and `Canada only`.
 
 The v4 files are review drafts only. They were not uploaded or posted.
+
+## CDL pre-trip Short v1
+
+Final file:
+
+- `shorts/cdl-pretrip-short-v1.mp4`
+
+The 15-second Short uses the approved Kokoro `af_heart` voice at a 1.30 pace. The script is preserved exactly as supplied in `STATUS.md`. The final file is 1080x1920 at 30 fps with an AAC mono 24 kHz audio stream and an exact 15.000-second duration.
+
+| Segment | Site | Source ID | Search term | What the source shows |
+|---|---|---:|---|---|
+| 0–2s hook, moving truck | Pexels | 17899033 | `semi truck driving` | A moving red semi-truck on a road. |
+| 2–7s air-brake gauges | Pexels | 14180356 | `truck dashboard gauge` | A close view of an old truck dashboard, gauges, steering wheel, and controls. |
+| 7–11s say it and point | Pexels | 7019365 | `mechanic pointing truck` | A mechanic/worker inspecting and reaching toward a truck in a workshop. |
+| 11–14s dual-tire gap | Pexels | 5578887 | `truck dual tires close up` | A close truck-tire view showing the gap between large paired/adjacent tires. |
+| 14–15s end card | Pexels | 5578887 | `truck dual tires close up` | Solid navy end-card treatment; no Pexels picture remains visible. |
+
+Retained source assets are under `shorts/assets-cdl-v1/`.
+
+Frame review:
+
+- Hook frame: the truck is moving and the complete “THREE THINGS FAIL THE PRE-TRIP” band fits without clipping.
+- Gauge frame: the dashboard is legible and “55 / 20-45 / LEAK TEST” fits on the overlay.
+- Point frame: the worker is inspecting the truck and “SAY IT + POINT” fits.
+- Tire frame: the close paired-tire view and “DUAL TIRE GAP” overlay fit.
+- End frame: “Try it free — link on my channel” and `$29 once` are complete and readable.
+
+No upload or post was made.

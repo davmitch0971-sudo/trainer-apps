@@ -107,7 +107,7 @@ The requested buyer-style test round is documented in `COPILOT-TEST.md` (commit 
 - 2026-11-27: Copilot completed all three Shorts v4, documented the 12 Pexels photos and review results in `SHORTS-BUILD.md`, and preserved each approved AAC stream byte-for-byte. The v4 drafts remain unposted; David must approve any upload/post.
 - 2026-11-28: Roman checked all three v4 Shorts frame by frame — all pass (photos match the words, overlays readable, no watermarks, prices right). David liked the CRCST v4, so it went live on YouTube: https://youtube.com/shorts/7LNGkhixMJA — "Passing Your CRCST: 25 Questions Don't Count", Public, verified live. He then tapped yes on the other two: crane https://youtube.com/shorts/t-Ei8KOdtt0 and millwright https://youtube.com/shorts/etmfFYr6SV8, both Public and verified live. All three Shorts are now up.
 
-## Next task — NEW: CDL pre-trip Short, "Three things fail the pre-trip" (15 seconds)
+## COMPLETED TASK — CDL pre-trip Short, "Three things fail the pre-trip" (15 seconds)
 
 Build one new YouTube Short for the CDL Pass Trainer ($29). Same v4 pipeline as the three trainer Shorts: Kokoro af_heart voice (already approved), real photos only (Pexels or Pixabay, free for commercial use, no watermark), slow zoom on every still, cut every 2-3 seconds, no still longer than 4 seconds. Open with real moving truck footage, then cut to the app only when the voiceover talks about practice. Do NOT upload or post anything — David taps yes on the finished Short first.
 
@@ -132,3 +132,9 @@ Title for later: "Passing Your CDLs: Three Things Fail the Pre-Trip"
 
 ### Check before you commit
 Look at full-size frames: the hook, one frame from EACH picture segment, and the last second of the video. Every picture must match the words spoken at that moment. No watermarks, no text cut off at the edges, no picture held still for more than 4 seconds. In SHORTS-BUILD.md write, for the new Short, the site (Pexels or Pixabay), the search term you used, and what each photo shows. Then commit + push.
+
+## CDL completion
+
+Built `shorts/cdl-pretrip-short-v1.mp4` and documented all source assets in `SHORTS-BUILD.md`. The 15-second H.264/AAC Short passed full-size hook, gauge, point-and-name, tire-gap, and end-card frame checks. Source IDs are Pexels 17899033, 14180356, 7019365, and 5578887.
+
+No upload or post was made; David must tap before publishing.
