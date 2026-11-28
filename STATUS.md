@@ -107,6 +107,28 @@ The requested buyer-style test round is documented in `COPILOT-TEST.md` (commit 
 - 2026-11-27: Copilot completed all three Shorts v4, documented the 12 Pexels photos and review results in `SHORTS-BUILD.md`, and preserved each approved AAC stream byte-for-byte. The v4 drafts remain unposted; David must approve any upload/post.
 - 2026-11-28: Roman checked all three v4 Shorts frame by frame — all pass (photos match the words, overlays readable, no watermarks, prices right). David liked the CRCST v4, so it went live on YouTube: https://youtube.com/shorts/7LNGkhixMJA — "Passing Your CRCST: 25 Questions Don't Count", Public, verified live. He then tapped yes on the other two: crane https://youtube.com/shorts/t-Ei8KOdtt0 and millwright https://youtube.com/shorts/etmfFYr6SV8, both Public and verified live. All three Shorts are now up.
 
-## Next task
+## Next task — NEW: CDL pre-trip Short, "Three things fail the pre-trip" (15 seconds)
 
-All three v4 Shorts are live on YouTube. No further build task is queued.
+Build one new YouTube Short for the CDL Pass Trainer ($29). Same v4 pipeline as the three trainer Shorts: Kokoro af_heart voice (already approved), real photos only (Pexels or Pixabay, free for commercial use, no watermark), slow zoom on every still, cut every 2-3 seconds, no still longer than 4 seconds. Open with real moving truck footage, then cut to the app only when the voiceover talks about practice. Do NOT upload or post anything — David taps yes on the finished Short first.
+
+### The script (read these exact words — do not change a single number)
+"Three things fail the pre-trip. One fails you on the spot. One: air brake numbers. Warning before 55, pop-out 20 to 45, and the one-minute leak test. Two: say it out loud and point. Name every part. Three: the gap between your dual tires. Look for junk."
+On-screen text: open with "THREE THINGS FAIL THE PRE-TRIP", end card "Try it free — link on my channel" / "$29 once".
+Title for later: "Passing Your CDLs: Three Things Fail the Pre-Trip"
+
+### Pictures — every picture must show what the voiceover is saying at that exact second
+- 0-2s HOOK "THREE THINGS FAIL THE PRE-TRIP": real moving truck footage, or a driver walking around a truck doing the inspection (Pexels search: "truck driver inspection" / "semi truck walk around"). Hook text band on top.
+- 2-7s "air brake numbers... Warning before 55, pop-out 20 to 45, and the one-minute leak test": close-up of a truck air-pressure gauge in the cab, or a driver at the dash doing the brake check. Big text on top: "55 / 20-45 / LEAK TEST".
+- 7-11s "say it out loud and point. Name every part": a driver pointing at a truck part while inspecting (Pexels search: "truck driver pointing inspection").
+- 11-15s "the gap between your dual tires. Look for junk": close-up of dual truck tires, the gap between them (Pexels search: "truck dual tires close up"). End card "$29 once" — same style as the v4 end cards.
+- No picture of a test paper, no picture of a screen full of questions, no generic smiling-stock-person photo.
+
+### Facts — every number is already verified. Do NOT change any number.
+- Air brake check (TN Manual §11.1.2, graded): low-air warning before 55 PSI; spring-brake pop-out between 20 and 45 PSI; applied leak test over one minute — no more than 3 PSI on a single vehicle, 4 PSI on a combination. Wrong order or wrong numbers is an automatic fail.
+- Say it out loud and point: TN Manual §2.1.4 — "You must point to/touch and name the item you are inspecting and explain to the examiner what you would inspect and why." Silence scores nothing.
+- Gap between dual tires: TN Manual §11.2.4 — "Check the space between the tires for debris and/or foreign objects." Even our own check missed this one until the verification sweep caught it.
+- NEVER write in a video: "102 things", "miss one and you fail", or "speaking test" / "speaking practice" — none of those are how the manual or truckers say it. The walk-around is scored part by part; the auto-fail is the air-brake check.
+- The CDL app sells at $29 once. Free preview: 25 real questions + air-brake Step 1 at https://davmitch0971-sudo.github.io/cdl-preview/.
+
+### Check before you commit
+Look at full-size frames: the hook, one frame from EACH picture segment, and the last second of the video. Every picture must match the words spoken at that moment. No watermarks, no text cut off at the edges, no picture held still for more than 4 seconds. In SHORTS-BUILD.md write, for the new Short, the site (Pexels or Pixabay), the search term you used, and what each photo shows. Then commit + push.
