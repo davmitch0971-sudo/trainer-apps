@@ -73,3 +73,34 @@ V2 technical checks:
 - Silence checks found only sub-second sentence pauses/final tails, not long silent gaps.
 
 No uploads or posts were made.
+
+## Shorts v3 fixes
+
+The remaining CRCST and millwright middle problems were rebuilt from real question screens:
+
+- `shorts/crcst-short-v3.mp4`
+- `shorts/millwright-short-v3.mp4`
+
+New source screenshots:
+
+- CRCST: `shorts/crcst-question-1.png`, `shorts/crcst-question-2.png`, `shorts/crcst-question-3.png`
+- Millwright: `shorts/millwright-question-1.png`, `shorts/millwright-question-2.png`, `shorts/millwright-question-3.png`
+
+The three screenshots for each Short show a question, answer choices, and explanation. They are presented as full-height 1080x1920 composites with the v2 hook and end-card retained exactly. The crane Short was not rebuilt.
+
+V3 visual checks:
+
+- Extracted hook, two middle, and last-second full-size frames for CRCST and millwright.
+- The middle frames show real question content from top to bottom, with no blank light-grey tail and no text cut off at the left or right edges.
+- The hook frames retain "25 QUESTIONS DON'T COUNT" with the apostrophe and "EACH LEG CARRIES THE WHOLE LOAD".
+- The last-second frames retain the solid end-card and clearly readable prices.
+- The crane v2 frame remains unchanged.
+
+V3 technical checks:
+
+- Confirmed 1080x1920, 30 fps video for both v3 files.
+- Confirmed CRCST AAC audio duration 23.00 seconds and millwright AAC audio duration 20.20 seconds.
+- Transcribed both final v3 MP4s with faster-whisper. The source scripts remained the approved v1 scripts; the automatic recognizer made only ordinary proper-noun/phonetic substitutions.
+- Silence checks found only the existing sub-second sentence pause/final tail, not long silent gaps.
+
+No uploads or posts were made.
