@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCO Crane Load-Chart Trainer — Free Sample</title>
+<style>
+:root{
+  --ink:#1a1a1a; --muted:#5b5b5b; --accent:#1d4ed8; --accent-dark:#1e40af;
+  --good:#15803d; --good-bg:#dcfce7; --bad:#b91c1c; --bad-bg:#fee2e2;
+  --line:#d4d4d4; --bg:#f4f4f5; --card:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+.topbar{background:var(--card);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{font-weight:800;font-size:1.05rem;background:none;border:none;padding:8px 0;cursor:pointer;color:var(--ink);text-align:left}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+h1{font-size:clamp(1.5rem,6vw,2rem);margin:.3em 0}
+h2{font-size:1.25rem;margin:.6em 0}
+p{margin:.5em 0}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.view{display:none}
+.view.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.btn{display:block;width:100%;min-height:52px;margin:10px 0;padding:12px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;text-align:center}
+.btn:active{background:var(--accent-dark)}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn-ghost:active{background:#e4e4e7}
+.btn:disabled{opacity:.5;cursor:default}
+.btn .sub{display:block;font-weight:400;font-size:.85rem;opacity:.9}
+a.btn{text-decoration:none}
+.opt{display:block;width:100%;min-height:52px;margin:8px 0;padding:14px 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem;line-height:1.4;cursor:pointer;text-align:left}
+.opt:active{border-color:var(--accent)}
+.opt.selected{border-color:var(--accent);background:#eff6ff}
+.opt.correct{background:var(--good-bg);border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.opt .key{font-weight:800;margin-right:6px}
+.feedback{border-radius:10px;padding:14px 16px;margin:12px 0}
+.feedback.good{background:var(--good-bg);border:1px solid var(--good)}
+.feedback.bad{background:var(--bad-bg);border:1px solid var(--bad)}
+.feedback .verdict{font-weight:800;font-size:1.1rem;margin-bottom:4px}
+.progress{color:var(--muted);font-size:.95rem}
+.qtext{font-size:1.15rem;font-weight:600;margin:10px 0}
+.score-big{font-size:1.6rem;font-weight:800;text-align:center;margin:16px 0}
+.center{text-align:center}
+.navrow{display:flex;gap:10px}
+.navrow .btn{flex:1}
+.linklike{background:none;border:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:.95rem}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <button class="brand" onclick="window.scrollTo(0,0)">CCO Crane Load-Chart Trainer — Free Sample<small>Mobile Crane — Load Charts</small></button>
+  <span class="muted small">Free sample</span>
+</div></header>
+
+<main class="wrap">
+
+<h1>CCO Crane Load-Chart Trainer — Free Sample</h1>
+<p>Three worked load-chart problems, with every step shown — plus a one-page cheat sheet. Free, no sign-up, no card.</p>
+<p class="muted small">These are original practice problems built to the CCO handbook (Mobile Crane Operator, MCO CH REV 01/25). They are not real exam questions, and this trainer is not affiliated with NCCCO. CCO does not publish a passing score, so no score is promised here.</p>
+
+<a class="btn" href="https://ko-fi.com/david19347" target="_blank" rel="noopener">Get the full app — $24 once<span class="sub">60+ problems like these, fresh numbers every time, timed at exam pace, misses deck included</span></a>
+
+<div class="card">
+<h2>How it works — gross to net in 6 steps</h2>
+<ol>
+<li><strong>Pick the right chart</strong> — the one for the crane's real setup: outriggers, counterweight, working area, main boom or jib. A mid-extended outrigger chart is not the fully extended one.</li>
+<li><strong>Find the boom length and the loaded radius</strong> — the boom bends out once the load is on, so the loaded radius is bigger than the empty one. Always use it.</li>
+<li><strong>Read the gross capacity</strong> — the number printed in the cell. A blank cell means <strong>no lift is allowed</strong> — never guess a number for it.</li>
+<li><strong>Subtract every deduction</strong> — hook block or overhaul ball, slings and shackles, stowed or erected jib, anything the notes list. If it hangs below the boom tip, it counts.</li>
+<li><strong>Check the hoist line</strong> — parts of line times the allowed line pull must carry the load plus the rigging plus the block or ball. On a single-part overhaul ball, that limit can be lower than the chart's net capacity.</li>
+<li><strong>Compare with the load</strong> — the load must not be more than the net capacity.</li>
+</ol>
+</div>
+
+<div class="card">
+<h2>Worked problem 1 — gross to net, all deductions</h2>
+<p class="muted small">Source: ProSyllabus practice chart — a made-up chart for learning</p>
+<p><strong>Setup:</strong> 75 ft of main boom, 40 ft radius, outriggers fully extended.</p>
+<p><strong>Gross capacity from the chart:</strong> 24,050 lb</p>
+<p><strong>Deductions:</strong></p>
+<ul>
+<li><strong>Hook block:</strong> 1,150 lb</li>
+<li><strong>Stowed jib:</strong> 1,850 lb</li>
+<li><strong>Slings and shackles:</strong> 350 lb</li>
+<li><strong>Total deductions:</strong> 3,350 lb</li>
+</ul>
+<p><strong>Net capacity:</strong> 24,050 &minus; 3,350 = <strong>20,700 lb</strong></p>
+<p><strong>Answer:</strong> the heaviest load you can lift is <strong>20,700 lb</strong>.</p>
+</div>
+<div class="card">
+<h2>Worked problem 2 — the ball you are not even using</h2>
+<p class="muted small">Source: QuiBank, using the real TLL chart book's deduction weights</p>
+<p><strong>Setup:</strong> Gross capacity at the working radius.</p>
+<p><strong>Gross capacity from the chart:</strong> 24,000 lb</p>
+<p><strong>Deductions:</strong></p>
+<ul>
+<li><strong>Hook block:</strong> 1,100 lb</li>
+<li><strong>Overhaul ball — reeved but not in use:</strong> 360 lb</li>
+<li><strong>Slings and shackles:</strong> 340 lb</li>
+<li><strong>Total deductions:</strong> 1,800 lb</li>
+</ul>
+<p><strong>Net capacity:</strong> 24,000 &minus; 1,800 = <strong>22,200 lb</strong></p>
+<p>The overhaul ball counts even though it is reeved but not in use — it is still hanging on the crane.</p><p><strong>Answer:</strong> the net capacity is <strong>22,200 lb</strong>.</p>
+</div>
+<div class="card">
+<h2>Worked problem 3 — does the lift go, or not?</h2>
+<p class="muted small">Source: VoltExam, lattice boom</p>
+<p><strong>Setup:</strong> 120 ft boom, 40 ft radius, outriggers fully extended.</p>
+<p><strong>Gross capacity from the chart:</strong> 38,500 lb</p>
+<p><strong>Deductions:</strong></p>
+<ul>
+<li><strong>Hook block:</strong> 1,200 lb</li>
+<li><strong>Slings:</strong> 450 lb</li>
+<li><strong>Shackles:</strong> 80 lb</li>
+<li><strong>Total deductions:</strong> 1,730 lb</li>
+</ul>
+<p><strong>Net capacity:</strong> 38,500 &minus; 1,730 = <strong>36,770 lb</strong></p>
+<p><strong>Load weighs:</strong> 36,000 lb. 36,000 is less than 36,770, so <strong>yes — you can make the lift</strong>.</p>
+</div>
+
+<div class="card">
+<h2>Cheat sheet — the exam format</h2>
+<p><strong>Core:</strong> $140 — 95 questions, 90 minutes, <strong>NO calculator</strong>, about 27% load charts.</p>
+<p><strong>Specialty:</strong> $80 — 28 questions, 60 minutes, calculator allowed, about 35% load charts.</p>
+<p><strong>Practical:</strong> $70. Fail and you wait 4 weeks, then pay again to retest. The card lasts 5 years.</p>
+</div>
+
+<div class="card">
+<h2>Cheat sheet — deductions (TLL chart book)</h2>
+<ul>
+<li><strong>60-ton hook block:</strong> 1,100 lb</li>
+<li><strong>Overhaul ball:</strong> 360 lb — counts even when it is reeved but not in use</li>
+<li><strong>Stowed jib:</strong> 900 lb</li>
+<li><strong>Erected jib, not in use:</strong> 4,400 lb — the biggest deduction people forget</li>
+<li><strong>Extra wire rope:</strong> 1 lb for each extra foot past the minimum</li>
+<li><strong>Slings, shackles and spreader bars:</strong> all of it counts</li>
+<li><strong>"Already included" trap:</strong> if the chart already includes some rigging weight, deduct only the extra. If your rigging weighs less than what is included, deduct nothing — and never add capacity back.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Cheat sheet — in-between values</h2>
+<p><strong>TLL book (swing cab):</strong> boom length not listed — use the next longer <em>or</em> the next shorter length, whichever rating is smaller. Radius not listed — use the next larger radius.</p>
+<p><strong>TSS book (fixed cab):</strong> use the next longer boom length and the next longer radius.</p>
+<p>Never average two cells unless the chart's notes say you may. Most charts tell you to use the next printed value instead.</p>
+</div>
+
+<div class="card">
+<h2>Cheat sheet — structural vs stability</h2>
+<p>Ratings <strong>above</strong> the bold line are limited by the strength of the crane (structure or hydraulics). Ratings <strong>below</strong> it are limited by tipping (stability).</p>
+<p>In the TLL book, on full or intermediate outriggers the ratings stay within <strong>85% of tipping</strong>. On retracted outriggers or tires, within <strong>75%</strong>.</p>
+</div>
+
+<div class="card">
+<h2>Cheat sheet — radius and OSHA rules</h2>
+<ul>
+<li><strong>Radius</strong> is the horizontal distance from the centre of rotation to the centre of gravity of the load. Not the boom length, not the diagonal. Radius &asymp; boom length &times; cos(angle): 60&deg; = 0.5, 45&deg; = 0.71, 30&deg; = 0.87. An 80 ft boom at 60&deg; is about a 40 ft radius.</li>
+<li><strong>Percent of capacity</strong> is always figured against NET, never gross.</li>
+<li><strong>OSHA 75% rule:</strong> if the load could be more than 75% of the rated capacity at the longest radius of the lift, check its weight with a load weighing device or LMI first (1926.1417(o)(3)).</li>
+<li><strong>"Load"</strong> means the object PLUS the block, ropes, slings and shackles (1926.1401).</li>
+<li><strong>Power lines up to 350 kV:</strong> stay 20 ft away without a documented clearance plan (1926.1408).</li>
+<li><strong>Wire rope</strong> comes out of service at 6 or more broken wires in one rope lay, or 3 or more in one strand (1926.1413).</li>
+<li><strong>Certification</strong> is required for cranes rated over 2,000 lb — and the employer must pay for it (1926.1427).</li>
+<li><strong>Minimum sling angle:</strong> 30&deg; from horizontal. Below that, the tension shoots up.</li>
+<li>A <strong>blank cell</strong> on the chart means no lift.</li>
+</ul>
+</div>
+
+<p class="center muted">The full trainer has 60+ problems like these, with fresh numbers every time, timed at exam pace, and a misses deck that re-drills what you got wrong. $24 once, offline, on your phone.</p>
+<a class="btn" href="https://ko-fi.com/david19347" target="_blank" rel="noopener">Get the full app — $24 once</a>
+
+</main>
+</body>
+</html>

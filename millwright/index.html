@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Seal Millwright 433A Practice Trainer</title>
+<style>
+:root{
+  --ink:#1a1a1a; --muted:#5b5b5b; --accent:#1d4ed8; --accent-dark:#1e40af;
+  --good:#15803d; --good-bg:#dcfce7; --bad:#b91c1c; --bad-bg:#fee2e2;
+  --line:#d4d4d4; --bg:#f4f4f5; --card:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+.topbar{background:var(--card);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{font-weight:800;font-size:1.05rem;background:none;border:none;padding:8px 0;cursor:pointer;color:var(--ink);text-align:left}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+h1{font-size:clamp(1.5rem,6vw,2rem);margin:.3em 0}
+h2{font-size:1.25rem;margin:.6em 0}
+p{margin:.5em 0}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.view{display:none}
+.view.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.btn{display:block;width:100%;min-height:52px;margin:10px 0;padding:12px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;text-align:center}
+.btn:active{background:var(--accent-dark)}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn-ghost:active{background:#e4e4e7}
+.btn:disabled{opacity:.5;cursor:default}
+.btn .sub{display:block;font-weight:400;font-size:.85rem;opacity:.9}
+.opt{display:block;width:100%;min-height:52px;margin:8px 0;padding:14px 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem;line-height:1.4;cursor:pointer;text-align:left}
+.opt:active{border-color:var(--accent)}
+.opt.selected{border-color:var(--accent);background:#eff6ff}
+.opt.correct{background:var(--good-bg);border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.opt .key{font-weight:800;margin-right:6px}
+.feedback{border-radius:10px;padding:14px 16px;margin:12px 0}
+.feedback.good{background:var(--good-bg);border:1px solid var(--good)}
+.feedback.bad{background:var(--bad-bg);border:1px solid var(--bad)}
+.feedback .verdict{font-weight:800;font-size:1.1rem;margin-bottom:4px}
+.progress{color:var(--muted);font-size:.95rem}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.3rem}
+.timer.low{color:var(--bad)}
+.qtext{font-size:1.15rem;font-weight:600;margin:10px 0}
+.review{border-top:1px solid var(--line);padding:12px 0}
+.review .rq{font-weight:700}
+.review .ra{margin:4px 0}
+.score-big{font-size:1.6rem;font-weight:800;text-align:center;margin:16px 0}
+.center{text-align:center}
+.navrow{display:flex;gap:10px}
+.navrow .btn{flex:1}
+.linklike{background:none;border:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:.95rem}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <button class="brand" id="brandBtn">Red Seal Millwright 433A Practice Trainer<small>Industrial Mechanic (Millwright)</small></button>
+  <span class="muted small" id="topStats"></span>
+</div></header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="view active" id="view-home">
+  <h1>Red Seal Millwright 433A Practice Trainer</h1>
+  <p>Practice for the Red Seal 433A exam with 135 original questions, written to the official exam blueprint. Pass mark: 70% — 95 right out of 135.</p>
+  <p class="muted small">These are original practice questions. They are not real exam questions, and this app is not affiliated with the Red Seal Program, the CCDA, or Skilled Trades Ontario. Canada only — this exam does not exist in the US.</p>
+  <div class="card">
+    <p><strong>135</strong> practice questions</p>
+    <p><strong>6</strong> blocks, matching the official blueprint</p>
+    <p><strong>Timed mock:</strong> all 135 questions, 4 hours — the real exam pace</p>
+    <p><strong>Misses deck:</strong> <span id="homeMisses">0</span> questions waiting for another try</p>
+  </div>
+  <button class="btn" id="btnStudy">Study<span class="sub">Pick a section, one question at a time, with explanations</span></button>
+  <button class="btn" id="btnTimed">Timed mock — 135 questions, 4 hours<span class="sub">Like the real exam. No answers shown until the end.</span></button>
+  <button class="btn btn-ghost" id="btnMisses">Misses deck<span class="sub" id="missesSub">Nothing missed yet</span></button>
+  <p class="center"><button class="linklike" id="btnReset">Reset all progress</button></p>
+</section>
+
+<!-- STUDY PICKER -->
+<section class="view" id="view-study">
+  <h2>Study — pick a section</h2>
+  <p class="muted">One question at a time. Tap an answer to see if it is right and why.</p>
+  <div id="sectionList"></div>
+  <button class="btn btn-ghost" id="btnStudyBack">Back</button>
+</section>
+
+<!-- QUIZ (study + misses share this) -->
+<section class="view" id="view-quiz">
+  <p class="progress" id="quizProgress"></p>
+  <p class="qtext" id="quizQ"></p>
+  <div id="quizOpts"></div>
+  <div class="feedback" id="quizFeedback" hidden></div>
+  <div class="navrow">
+    <button class="btn btn-ghost" id="btnQuizQuit">Quit</button>
+    <button class="btn" id="btnQuizNext" hidden>Next</button>
+  </div>
+</section>
+
+<!-- SECTION COMPLETE -->
+<section class="view" id="view-section-done">
+  <h2>Section finished</h2>
+  <p class="score-big" id="sectionScore"></p>
+  <p class="center muted" id="sectionNote"></p>
+  <button class="btn" id="btnSectionHome">Back to home</button>
+  <button class="btn btn-ghost" id="btnSectionAgain">Study this section again</button>
+</section>
+
+<!-- MISSES DONE -->
+<section class="view" id="view-deck-done">
+  <h2>Misses deck</h2>
+  <p class="score-big" id="deckScore"></p>
+  <p class="center muted" id="deckNote"></p>
+  <button class="btn" id="btnDeckHome">Back to home</button>
+  <button class="btn btn-ghost" id="btnDeckAgain">Keep going</button>
+</section>
+
+<!-- TIMED -->
+<section class="view" id="view-timed">
+  <p><span class="timer" id="timedClock">3:00:00</span> <span class="muted">left</span></p>
+  <p class="progress" id="timedProgress"></p>
+  <p class="qtext" id="timedQ"></p>
+  <div id="timedOpts"></div>
+  <div class="navrow">
+    <button class="btn btn-ghost" id="btnTimedBack">Back</button>
+    <button class="btn" id="btnTimedNext">Next</button>
+  </div>
+  <p class="center"><button class="linklike" id="btnTimedQuit">Quit this mock</button></p>
+</section>
+
+<!-- SCORE -->
+<section class="view" id="view-score">
+  <h2>Mock finished</h2>
+  <p class="score-big" id="scoreLine"></p>
+  <p class="center muted" id="scoreNote"></p>
+  <div id="scoreReview"></div>
+  <button class="btn" id="btnScoreHome">Back to home</button>
+  <button class="btn btn-ghost" id="btnScoreAgain">Take the mock again</button>
+</section>
+
+</main>
+<script>
+"use strict";
+const QUESTIONS = [{"id":"A1","section":"Common occupational skills","fact":"F1","q":"What is the trade officially called?","options":["Construction Millwright","Industrial Mechanic (Millwright)","Mechanical Engineer","Heavy-Duty Mechanic"],"answer":1,"why":"the official trade name is Industrial Mechanic (Millwright); Construction Millwright is the separate 426A trade, not this one."},{"id":"A2","section":"Common occupational skills","fact":"F1","q":"In Ontario, what is the trade code for Industrial Mechanic (Millwright)?","options":["426A","433A","72400","309A"],"answer":1,"why":"Ontario's code is 433A; 426A is Construction Millwright (a different trade) and 72400 is the job-code number, not the trade code."},{"id":"A3","section":"Common occupational skills","fact":"F2","q":"A learner writes the Red Seal millwright exam in Ontario and another learner writes it in Alberta. Which is true?","options":["They write different exams","They write the same national exam","Alberta's exam has fewer questions","Ontario's exam has a higher pass mark"],"answer":1,"why":"it is the same national exam everywhere in Canada; the pass mark and question count are the same in every province."},{"id":"A4","section":"Common occupational skills","fact":"F3","q":"How many questions are on the Red Seal millwright exam?","options":["100","120","135","150"],"answer":2,"why":"135 multiple-choice questions, four options each, exactly one right answer."},{"id":"A5","section":"Common occupational skills","fact":"F4","q":"How long do you get to write the exam?","options":["3 hours","3 hours 30 minutes","4 hours","5 hours"],"answer":2,"why":"4 hours — 240 minutes for 135 questions."},{"id":"A6","section":"Common occupational skills","fact":"F5","q":"What is the pass mark?","options":["60%","65%","70%","80%"],"answer":2,"why":"70% — at least 95 right out of 135."},{"id":"A7","section":"Common occupational skills","fact":"F5","q":"How many questions must you get right to pass?","options":["90","92","94","95"],"answer":3,"why":"70% of 135 is 94.5, so you need at least 95 right."},{"id":"A8","section":"Common occupational skills","fact":"F5","q":"You finish the exam with 94 questions right. What happens?","options":["You pass","You fail by one question","You get a free re-mark","You pass because 94 is 70%"],"answer":1,"why":"95 right is the minimum — 94 fails by one; 94 out of 135 is 69.6%, just under 70%."},{"id":"A9","section":"Common occupational skills","fact":"F17","q":"With 4 hours for 135 questions, how much time is that per question?","options":["About 1 minute","About 1 minute 47 seconds","About 2 minutes 30 seconds","About 3 minutes"],"answer":1,"why":"240 minutes ÷ 135 = 1.78 minutes, about 1 minute 47 seconds per question."},{"id":"A10","section":"Common occupational skills","fact":"F17","q":"A learner spends 3 minutes on each of the first 20 questions. What is the danger?","options":["The questions get harder later","They will run out of time — slow readers fail on time, not on knowledge","The exam stops early","Their pass mark goes up"],"answer":1,"why":"at 1 minute 47 seconds per question, the clock is part of the test; slow readers fail on time, not on knowledge."},{"id":"A11","section":"Common occupational skills","fact":"F18","q":"What should you bring to the exam for calculations?","options":["Your own calculator","Nothing — a calculator is provided when required","A phone","A laptop"],"answer":1,"why":"the exam guide says a calculator is provided when required — do not bring your own."},{"id":"A12","section":"Common occupational skills","fact":"F6","q":"How many questions come from Block A (Common occupational skills)?","options":["16","17","21","25"],"answer":3,"why":"Block A has 25 questions, 18.5% of the exam."},{"id":"A13","section":"Common occupational skills","fact":"F6","q":"How many questions come from Block B (Rigging, hoisting/lifting and moving)?","options":["17","21","24","25"],"answer":0,"why":"Block B has 17 questions, 12.6% of the exam."},{"id":"A14","section":"Common occupational skills","fact":"F6","q":"How many questions come from Block C (Mechanical power transmission)?","options":["21","24","25","32"],"answer":3,"why":"Block C has 32 questions — the biggest block, 23.7% of the exam."},{"id":"A15","section":"Common occupational skills","fact":"F6","q":"How many questions come from Block D (Material handling / process systems)?","options":["21","24","25","32"],"answer":1,"why":"Block D has 24 questions, 17.8% of the exam."},{"id":"A16","section":"Common occupational skills","fact":"F6","q":"How many questions come from Block E (Fluid power systems)?","options":["16","17","21","24"],"answer":2,"why":"Block E has 21 questions, 15.6% of the exam."},{"id":"A17","section":"Common occupational skills","fact":"F6","q":"How many questions come from Block F (Preventative and predictive maintenance, commissioning and decommissioning)?","options":["16","17","21","24"],"answer":0,"why":"Block F has 16 questions — the smallest block, 11.9% of the exam."},{"id":"A18","section":"Common occupational skills","fact":"F7","q":"About what share of the exam is \"doing the steps\" (procedural and application questions)?","options":["10–20%","20–30%","40–50%","70–80%"],"answer":2,"why":"40–50% is procedural/application; recall is 30–40% and critical thinking is 20–30% — memorizing names alone will not pass it."},{"id":"A19","section":"Common occupational skills","fact":"F9","q":"You pass the Red Seal exam in Ontario, then move to Alberta for work. What happens?","options":["You must write Alberta's exam","You must wait a year","Nothing — the Red Seal is recognized across Canada, no re-testing","You must pay a transfer fee and re-test"],"answer":2,"why":"the Red Seal lets you work in any province — pass once, no re-testing when you move; it has been a Red Seal trade since 1964 and is available in all 13 provinces and territories."},{"id":"A20","section":"Common occupational skills","fact":"F10","q":"How long is the Ontario apprenticeship for this trade?","options":["About 2 years — 4,000 hours","About 3 years — 6,000 hours","About 4 years — 8,000 hours","About 5 years — 10,000 hours"],"answer":2,"why":"about 4 years — 8,000 hours total, 7,280 on the job and 720 in school, in 3 levels."},{"id":"A21","section":"Common occupational skills","fact":"F11","q":"An experienced worker with no apprenticeship wants to challenge the exam. What must they prove?","options":["Nothing — anyone can write it","Experience at least equal to the full apprenticeship — 8,000 hours","A college diploma","Five years as a supervisor"],"answer":1,"why":"challengers use the Trade Equivalency Assessment and must prove experience at least equal to the 8,000-hour apprenticeship."},{"id":"A22","section":"Common occupational skills","fact":"F12","q":"What is the Ontario exam fee per try?","options":["$100 + HST","$150 + HST","$235 + HST","$400 + HST"],"answer":1,"why":"$150 + HST per try; $235 + HST is the Trade Equivalency Assessment fee, not the exam fee — and if you fail you wait 30 days and pay again to rewrite."},{"id":"A23","section":"Common occupational skills","fact":"F13","q":"What is the Job Bank median wage for this trade across Canada?","options":["$24 an hour","$35.59 an hour","$37 an hour","$52 an hour"],"answer":2,"why":"the median across Canada is $37 an hour (low $24, high $52; Ontario median $35.59; Alberta, BC and Saskatchewan median $42) — 2023–2024 data."},{"id":"A24","section":"Common occupational skills","fact":"F16","q":"In Ontario, is the Industrial Mechanic (Millwright) trade compulsory?","options":["Yes — you must hold the certificate to work","No — it is voluntary, and the certificate never needs renewing","Yes — but only in Toronto","No — and the certificate expires every 5 years"],"answer":1,"why":"in Ontario the trade is voluntary (non-compulsory) and the certificate never needs renewing — but most employers prefer a ticketed journeyperson."},{"id":"A25","section":"Common occupational skills","fact":"Pack §5-8","q":"A ladder is set up against a wall. The ladder reaches 16 feet up the wall. How far out from the wall should the foot of the ladder be?","options":["2 feet","4 feet","8 feet","16 feet"],"answer":1,"why":"the ladder ratio is 4 to 1 — 1 foot out for every 4 feet up, so 16 feet up means 4 feet out; 8 feet would be a 2-to-1 ratio, which is wrong."},{"id":"B1","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"When a load hangs on two sling legs, how do you work out the tension in each leg?","options":["Load share × sin(angle)","Load share ÷ sin(angle from level)","Load ÷ angle","Load share + angle"],"answer":1,"why":"tension = load share divided by the sine of the angle from level; multiplying instead of dividing gives a smaller number — the opposite of what really happens."},{"id":"B2","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"Two sling legs hang straight down (90° from level) holding a 10,000 lb load. How much does each leg carry?","options":["2,500 lb","5,000 lb","7,100 lb","10,000 lb"],"answer":1,"why":"straight down, each leg carries its half — 5,000 lb; the load only grows past half when the angle drops below 90°."},{"id":"B3","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"At 60° from level, about how much of the load does each leg of a two-leg sling carry?","options":["About 50%","About 58%","About 71%","About 100%"],"answer":1,"why":"at 60° each leg carries about 58% of the load — more than half, because the angle adds tension."},{"id":"B4","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"At 45° from level, about how much of the load does each leg carry?","options":["About 50%","About 58%","About 71%","About 100%"],"answer":2,"why":"at 45° each leg carries about 71% — the lower the angle, the higher the tension."},{"id":"B5","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"At 30° from level, how much of the load does each leg of a two-leg sling carry?","options":["Half the load","About 58% of the load","About 71% of the load","The whole load"],"answer":3,"why":"at 30° each leg carries the WHOLE load — double what it carries hanging straight down; this is the trap that fails riggers."},{"id":"B6","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"What happens to sling-leg tension as the angle from level drops below 30°?","options":["It stays the same","It drops","It climbs very fast, and most rigging rules do not allow it","It drops to zero"],"answer":2,"why":"below 30° the tension climbs very fast — that is why most rigging rules do not allow it."},{"id":"B7","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"A 2,000 lb load hangs on two sling legs at 60°. About how much tension is in each leg?","options":["1,000 lb","1,155 lb","1,414 lb","2,000 lb"],"answer":1,"why":"each leg's share is 1,000 lb ÷ sin 60° (0.866) = about 1,155 lb; 1,000 lb would be the answer if you forgot the angle adds tension."},{"id":"B8","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"A 4,000 lb load hangs on two sling legs at 45°. About how much tension is in each leg?","options":["2,000 lb","2,309 lb","2,828 lb","4,000 lb"],"answer":2,"why":"each leg's share is 2,000 lb ÷ sin 45° (0.707) = about 2,828 lb; 2,000 lb is just the straight-down share with no angle effect."},{"id":"B9","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"A 6,000 lb load hangs on two sling legs at 30°. How much tension is in each leg?","options":["3,000 lb","3,464 lb","4,243 lb","6,000 lb"],"answer":3,"why":"at 30°, each leg carries the whole load — 6,000 lb; 3,000 lb is the straight-down half and ignores the angle completely."},{"id":"B10","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"A 10,000 lb load hangs on two sling legs at 45°. About how much tension is in each leg?","options":["5,000 lb","5,774 lb","7,071 lb","10,000 lb"],"answer":2,"why":"each leg's share is 5,000 lb ÷ sin 45° (0.707) = about 7,071 lb."},{"id":"B11","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"An 8,000 lb load hangs on two sling legs straight down (90°). How much tension is in each leg?","options":["2,000 lb","4,000 lb","5,657 lb","8,000 lb"],"answer":1,"why":"straight down, each leg carries its half — 4,000 lb; the 8,000 lb answer would mean each leg carries the whole load, which only happens at 30°."},{"id":"B12","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"A 3,000 lb load hangs on two sling legs at 60°. About how much tension is in each leg?","options":["1,500 lb","1,732 lb","2,121 lb","3,000 lb"],"answer":1,"why":"each leg's share is 1,500 lb ÷ sin 60° (0.866) = about 1,732 lb."},{"id":"B13","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"A 2,000 lb load is rigged on two sling legs at 30°. Each sling is rated for 1,500 lb. Is the lift safe?","options":["Yes — each leg only carries 1,000 lb","Yes — the slings share the load equally","No — each leg carries 2,000 lb, more than the 1,500 lb rating","No — because the load is too heavy for two slings"],"answer":2,"why":"at 30° each leg carries the whole 2,000 lb load, which is over the 1,500 lb rating; the \"1,000 lb each\" answer forgets the angle doubles the tension."},{"id":"B14","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"Which sling angle gives the LOWEST tension in each leg?","options":["30°","45°","60°","90° (legs hanging straight down)"],"answer":3,"why":"straight down at 90° each leg carries only its half (50%); every lower angle adds tension."},{"id":"B15","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"The same load and slings are rigged first at 60°, then at 30°. What happens to the tension in each leg?","options":["It stays about the same","It nearly doubles — from about 58% of the load to the whole load","It drops by half","It triples"],"answer":1,"why":"at 60° each leg carries about 58% of the load; at 30° it carries 100% — nearly double, with the same slings and the same load."},{"id":"B16","section":"Rigging, hoisting/lifting and moving","fact":"F8","q":"What does a millwright use cranes and rigging for?","options":["To test machines for vibration","To move heavy parts","To read blueprints","To measure shafts"],"answer":1,"why":"cranes and rigging move heavy parts; vibration testing finds faults, blueprints are read before install, and shafts are measured with precision tools."},{"id":"B17","section":"Rigging, hoisting/lifting and moving","fact":"F14","q":"A 2,000 lb load is rigged at 20° from level. About how much tension is in each leg, and what does that tell you?","options":["About 1,000 lb — safe to lift","About 1,155 lb — normal rigging","About 2,924 lb — the tension has climbed far past the load, which is why rigging below 30° is not allowed","About 2,000 lb — each leg carries the load"],"answer":2,"why":"each leg's share is 1,000 lb ÷ sin 20° (0.342) = about 2,924 lb — nearly one and a half times the whole load, which is why most rigging rules do not allow angles below 30°."},{"id":"C1","section":"Mechanical power transmission","fact":"Hook 9","q":"What does VAVOHAHO stand for?","options":["Vertical alignment, vertical offset, horizontal alignment, horizontal offset","Vertical angular, vertical offset, horizontal angular, horizontal offset","Vertical axial, vertical offset, horizontal axial, horizontal offset","Vibration analysis, vertical offset, horizontal analysis, horizontal offset"],"answer":1,"why":"VAVOHAHO is vertical angular, vertical offset, horizontal angular, horizontal offset — in that order."},{"id":"C2","section":"Mechanical power transmission","fact":"Q2","q":"What is the FIRST step when you align a shaft?","options":["Horizontal offset","Vertical offset","Vertical angular","Horizontal angular"],"answer":2,"why":"the order is VAVOHAHO — vertical angular first."},{"id":"C3","section":"Mechanical power transmission","fact":"Q2","q":"After you correct the vertical angular misalignment, what comes next?","options":["Horizontal angular","Vertical offset","Horizontal offset","Final alignment"],"answer":1,"why":"VAVOHAHO — vertical angular, then vertical offset."},{"id":"C4","section":"Mechanical power transmission","fact":"Q2","q":"After the vertical offset is corrected, what comes next?","options":["Vertical angular","Horizontal offset","Horizontal angular","Grouting"],"answer":2,"why":"VAVOHAHO — vertical angular, vertical offset, then horizontal angular."},{"id":"C5","section":"Mechanical power transmission","fact":"Q2","q":"What is the LAST step in the alignment order?","options":["Vertical angular","Vertical offset","Horizontal angular","Horizontal offset"],"answer":3,"why":"VAVOHAHO ends with horizontal offset."},{"id":"C6","section":"Mechanical power transmission","fact":"Q2","q":"You correct the vertical offset first, before the vertical angular. What happens?","options":["The alignment goes faster","You chase your tail all day — the order matters","Nothing — the order does not matter","The machine aligns itself"],"answer":1,"why":"mix up the VAVOHAHO order and you chase your tail all day; the order exists because each correction affects the next."},{"id":"C7","section":"Mechanical power transmission","fact":"Q2","q":"When you align a shaft, which misalignment do you fix first?","options":["The smallest one","The worst one","The horizontal one","The cheapest one to fix"],"answer":1,"why":"fix the worst one first, then work through the VAVOHAHO order."},{"id":"C8","section":"Mechanical power transmission","fact":"Hook 6","q":"True or false: final shaft alignment comes AFTER the grout sets and the bolts are torqued.","options":["True","False — final alignment comes before grouting","False — grout is never used","False — bolts are torqued after alignment"],"answer":0,"why":"true — final alignment comes after the grout sets and the bolts are torqued; do it early and you do it twice."},{"id":"C9","section":"Mechanical power transmission","fact":"Q5","q":"What is the correct order for installing and aligning a machine?","options":["Set, grout, level, torque bolts, final alignment, check soft foot","Set, level, check soft foot, torque anchor bolts in order, grout, let the grout set, final alignment","Set, final alignment, level, grout, torque bolts, check soft foot","Grout, set, level, final alignment, torque bolts, check soft foot"],"answer":1,"why":"set the machine, level it, check soft foot, torque the anchor bolts in order, grout it, let the grout set — and only then do the final alignment."},{"id":"C10","section":"Mechanical power transmission","fact":"Q5","q":"What comes right after levelling the machine during installation?","options":["Grouting","Final alignment","Check soft foot","Torque the anchor bolts"],"answer":2,"why":"the order is set, level, check soft foot, then torque the bolts — soft foot is checked before the bolts are torqued."},{"id":"C11","section":"Mechanical power transmission","fact":"Q5","q":"What comes right before grouting?","options":["Final alignment","Check soft foot","Torque the anchor bolts in order","Level the machine"],"answer":2,"why":"torque the anchor bolts in order, then grout — the bolts are torqued before the grout goes in."},{"id":"C12","section":"Mechanical power transmission","fact":"Q5","q":"What is the LAST step when installing a machine?","options":["Levelling","Grouting","Torquing the anchor bolts","Final alignment, after the grout has set"],"answer":3,"why":"final alignment comes last, only after the grout has set."},{"id":"C13","section":"Mechanical power transmission","fact":"Q5","q":"Why must you NOT do the final alignment before grouting?","options":["The grout makes the machine heavier","The machine moves when the grout cures","The bolts cannot be torqued after grouting","The level will not work on wet grout"],"answer":1,"why":"align before grouting and the machine moves when the grout cures — so the alignment is lost."},{"id":"C14","section":"Mechanical power transmission","fact":"Q5","q":"You aligned a pump perfectly, then grouted it, and now it is out of alignment. What went wrong?","options":["The pump is too heavy","You did the final alignment before grouting","You checked soft foot too early","The grout was too strong"],"answer":1,"why":"the final alignment was done before grouting, so the machine moved when the grout cured — final alignment comes only after the grout sets."},{"id":"C15","section":"Mechanical power transmission","fact":"Hook 7","q":"A stack of thin shims under one machine foot makes what kind of foot?","options":["A solid foot","A springy foot","A level foot","A grouted foot"],"answer":1,"why":"a stack of thin shims makes a springy foot — and a springy foot will NOT hold alignment."},{"id":"C16","section":"Mechanical power transmission","fact":"Hook 7","q":"Why will a springy foot not hold alignment?","options":["The shims are too thick","The stack flexes under the machine, so the alignment moves","The shims rust","The foot is too hot"],"answer":1,"why":"a springy stack of thin shims flexes under load, so the alignment will not hold — the foot must be solid."},{"id":"C17","section":"Mechanical power transmission","fact":"F15","q":"How do you work out how much a metal shaft grows when it gets hot?","options":["Length × temperature change","Length × 0.0000063 × temperature change","Length ÷ 0.0000063","Temperature change × 0.0000063"],"answer":1,"why":"growth = length × 0.0000063 × temperature change — all three numbers matter."},{"id":"C18","section":"Mechanical power transmission","fact":"F15","q":"A 12-inch pump shaft heats from 70°F to 180°F. How much longer does it get?","options":["0.0042 inches","0.0083 inches","0.0166 inches","0.083 inches"],"answer":1,"why":"12 × 0.0000063 × 110 = 0.008316, about 0.0083 inches."},{"id":"C19","section":"Mechanical power transmission","fact":"F15","q":"A 24-inch shaft heats from 70°F to 180°F. How much does it grow?","options":["0.0042 inches","0.0083 inches","0.0166 inches","0.0333 inches"],"answer":2,"why":"24 × 0.0000063 × 110 = 0.016632, about 0.0166 inches — twice the length, twice the growth."},{"id":"C20","section":"Mechanical power transmission","fact":"F15","q":"A 6-inch shaft heats from 70°F to 180°F. How much does it grow?","options":["0.0021 inches","0.0042 inches","0.0083 inches","0.0166 inches"],"answer":1,"why":"6 × 0.0000063 × 110 = 0.004158, about 0.0042 inches — half the length, half the growth."},{"id":"C21","section":"Mechanical power transmission","fact":"F15","q":"A 12-inch shaft heats from 70°F to 125°F. How much does it grow?","options":["0.0021 inches","0.0042 inches","0.0083 inches","0.0136 inches"],"answer":1,"why":"the temperature change is 55°F, so 12 × 0.0000063 × 55 = 0.004158, about 0.0042 inches — a smaller temperature change means smaller growth."},{"id":"C22","section":"Mechanical power transmission","fact":"F15","q":"A 12-inch shaft heats from 70°F to 250°F. How much does it grow?","options":["0.0042 inches","0.0083 inches","0.0136 inches","0.0249 inches"],"answer":2,"why":"the temperature change is 180°F, so 12 × 0.0000063 × 180 = 0.013608, about 0.0136 inches."},{"id":"C23","section":"Mechanical power transmission","fact":"F15","q":"A 36-inch shaft heats from 70°F to 180°F. How much does it grow?","options":["0.0083 inches","0.0166 inches","0.0249 inches","0.0333 inches"],"answer":2,"why":"36 × 0.0000063 × 110 = 0.024948, about 0.0249 inches — three times the 12-inch shaft's growth."},{"id":"C24","section":"Mechanical power transmission","fact":"F15","q":"What is the expansion number used in the heat-growth formula?","options":["0.0000063","0.000063","0.00063","0.0063"],"answer":0,"why":"the number is 0.0000063 per degree Fahrenheit — the other options are 10, 100 and 1,000 times too big."},{"id":"C25","section":"Mechanical power transmission","fact":"F15","q":"A \"perfect\" cold alignment is wrong once the machine runs hot. Why?","options":["The bolts loosen","The shaft grows with heat — 0.0083 inches on a 12-inch shaft from 70°F to 180°F","The grout melts","The shims fall out"],"answer":1,"why":"metal grows when it gets hot, so a cold alignment shifts once the machine runs hot — that is why you must allow for heat growth."},{"id":"C26","section":"Mechanical power transmission","fact":"F15","q":"Two shafts heat up by the same amount: one is 12 inches, the other is 24 inches. Which grows more?","options":["The 12-inch shaft","The 24-inch shaft — twice as much","They grow the same","Neither grows"],"answer":1,"why":"growth is proportional to length — the 24-inch shaft grows 0.0166 inches, double the 12-inch shaft's 0.0083 inches."},{"id":"C27","section":"Mechanical power transmission","fact":"F15","q":"If the temperature change doubles, what happens to the heat growth?","options":["It stays the same","It halves","It doubles","It quadruples"],"answer":2,"why":"growth = length × 0.0000063 × temperature change, so doubling the temperature change doubles the growth."},{"id":"C28","section":"Mechanical power transmission","fact":"F6","q":"A learner studies each of the six blocks for the same amount of time. Why is that a poor plan?","options":["All blocks have the same number of questions","Block C has 32 questions and Block F has 16 — study time should follow the blueprint","Block A is the only block that matters","The exam only tests Block C"],"answer":1,"why":"Block C is nearly 1 in 4 questions (32) while Block F is about 1 in 8 (16) — study time should follow the blueprint counts."},{"id":"C29","section":"Mechanical power transmission","fact":"F8","q":"Which precision tools does a millwright use for alignment work?","options":["Laser alignment and dial indicators","Sledgehammer and pry bar","Pipe wrench and pliers","Tape measure and chalk line"],"answer":0,"why":"the pack lists laser alignment, dial indicators and micrometers as the precision tools a millwright uses."},{"id":"C30","section":"Mechanical power transmission","fact":"F8","q":"Which of these is a precision measuring tool a millwright uses?","options":["Micrometer","Step ladder","Sledgehammer","Wheelbarrow"],"answer":0,"why":"micrometers are listed among the millwright's precision tools."},{"id":"C31","section":"Mechanical power transmission","fact":"F8","q":"What is vibration testing used for?","options":["To balance a machine","To find faults before machines break","To measure shaft length","To tighten bolts"],"answer":1,"why":"vibration testing finds faults before machines break — it catches problems early."},{"id":"C32","section":"Mechanical power transmission","fact":"F8","q":"A gearbox is running rough. Which test finds the fault before the gearbox breaks?","options":["A pressure test","Vibration testing","A paint inspection","A ladder check"],"answer":1,"why":"vibration testing finds faults in running machines before they break."},{"id":"D1","section":"Material handling / process systems","fact":"F8","q":"Which machine moves bulk material through a plant?","options":["Pump","Fan","Conveyor","Furnace"],"answer":2,"why":"a conveyor moves material through the plant; a pump moves liquid, a fan moves air, a furnace heats material."},{"id":"D2","section":"Material handling / process systems","fact":"F8","q":"Which machine moves liquid through a process system?","options":["Conveyor","Pump","Fan","Generator"],"answer":1,"why":"a pump moves liquid; a conveyor moves material, a fan moves air, a generator makes electricity."},{"id":"D3","section":"Material handling / process systems","fact":"F8","q":"Which machine moves air through a system?","options":["Pump","Fan","Tank","Gearbox"],"answer":1,"why":"a fan moves air; a pump moves liquid and a tank stores it."},{"id":"D4","section":"Material handling / process systems","fact":"F8","q":"Which machine stores liquid in a process system?","options":["Pump","Fan","Conveyor","Tank"],"answer":3,"why":"a tank stores liquid; a pump moves it."},{"id":"D5","section":"Material handling / process systems","fact":"F8","q":"Which machine makes electricity in a plant?","options":["Generator","Compressor","Furnace","Conveyor"],"answer":0,"why":"a generator makes electricity; a compressor compresses gas or air."},{"id":"D6","section":"Material handling / process systems","fact":"F8","q":"Which machine compresses gas or air?","options":["Pump","Fan","Compressor","Tank"],"answer":2,"why":"a compressor compresses gas or air; a fan only moves air without compressing it."},{"id":"D7","section":"Material handling / process systems","fact":"F8","q":"Which machine heats material in a process?","options":["Furnace","Fan","Pump","Conveyor"],"answer":0,"why":"a furnace heats material; the others move material, liquid or air."},{"id":"D8","section":"Material handling / process systems","fact":"F8","q":"Which of these is NOT a machine a millwright installs and maintains?","options":["Gearbox","Compressor","Household washing machine","Pump"],"answer":2,"why":"the millwright's machine list is pumps, fans, tanks, conveyors, furnaces, generators, gearboxes and compressors — a household washing machine is not on it."},{"id":"D9","section":"Material handling / process systems","fact":"F8","q":"Pumps, fans, tanks, conveyors, furnaces, generators, gearboxes and compressors — what do they have in common?","options":["They are all electrical tools","They are the big machines a millwright installs, aligns, maintains, fixes and rebuilds","They are all made of plastic","They are all hand tools"],"answer":1,"why":"these are the big, non-moving machines a millwright works on."},{"id":"D10","section":"Material handling / process systems","fact":"F8","q":"What does a millwright do with these big machines?","options":["Only paints them","Installs, lines up, maintains, fixes and rebuilds them","Only watches them run","Only orders parts for them"],"answer":1,"why":"a millwright installs, aligns, maintains, fixes and rebuilds big machines that do not move."},{"id":"D11","section":"Material handling / process systems","fact":"Pack §5-9","q":"What do you need before going inside a tank?","options":["A ladder","A confined space permit","A paintbrush","A new pump"],"answer":1,"why":"you need a confined space permit to go inside a tank."},{"id":"D12","section":"Material handling / process systems","fact":"Pack §5-9","q":"A worker climbs into a storage tank to clean it, with no permit. What rule did they break?","options":["None — tanks are safe to enter","You need a confined space permit to go inside a tank","You need a ladder permit","You need a welding permit"],"answer":1,"why":"going inside a tank needs a confined space permit — entering without one breaks the rule."},{"id":"D13","section":"Material handling / process systems","fact":"F8","q":"Before installing a pump, what does the millwright read?","options":["A novel","Blueprints","A wage table","A bus schedule"],"answer":1,"why":"a millwright reads blueprints before installing a machine."},{"id":"D14","section":"Material handling / process systems","fact":"F8","q":"How does a millwright move a heavy gearbox into place?","options":["By hand","With cranes and rigging","With a forklift only","By rolling it"],"answer":1,"why":"millwrights use cranes and rigging to move heavy parts."},{"id":"D15","section":"Material handling / process systems","fact":"F8","q":"A newly installed conveyor drive needs its alignment checked. Which precision tool is used?","options":["Laser alignment","Sledgehammer","Step ladder","Paintbrush"],"answer":0,"why":"laser alignment is one of the precision tools a millwright uses for alignment work."},{"id":"D16","section":"Material handling / process systems","fact":"F8","q":"A shaft on a process pump must be measured precisely. Which tool is used?","options":["Tape measure","Micrometer","Step ladder","Chalk line"],"answer":1,"why":"micrometers are the precision measuring tools in the millwright's kit."},{"id":"D17","section":"Material handling / process systems","fact":"F8","q":"A running fan in a process system is shaking. Which test finds the fault before it breaks?","options":["A paint inspection","Vibration testing","A ladder check","A wage check"],"answer":1,"why":"vibration testing finds faults in running machines before they break."},{"id":"D18","section":"Material handling / process systems","fact":"F8","q":"Which of these is a precision tool a millwright uses?","options":["Laser alignment","Sledgehammer","Pry bar","Step ladder"],"answer":0,"why":"laser alignment is listed among the millwright's precision tools (with dial indicators and micrometers)."},{"id":"D19","section":"Material handling / process systems","fact":"F6","q":"Pumps, fans, tanks and conveyors fall under which blueprint block?","options":["Block A — Common occupational skills","Block B — Rigging","Block D — Material handling / process systems","Block F — Maintenance and commissioning"],"answer":2,"why":"material handling and process systems is Block D."},{"id":"D20","section":"Material handling / process systems","fact":"F6","q":"How many exam questions come from Block D?","options":["16","21","24","32"],"answer":2,"why":"Block D has 24 questions, 17.8% of the exam."},{"id":"D21","section":"Material handling / process systems","fact":"F8","q":"A millwright is called to a furnace that will not run. What is the millwright's job?","options":["To buy a new furnace","To fix and rebuild the machine","To paint the furnace","To write the exam"],"answer":1,"why":"a millwright installs, aligns, maintains, fixes and rebuilds big machines like furnaces."},{"id":"D22","section":"Material handling / process systems","fact":"F8","q":"Which tool checks the alignment of a newly installed process pump?","options":["Dial indicator","Sledgehammer","Step ladder","Paintbrush"],"answer":0,"why":"dial indicators are precision alignment tools a millwright uses."},{"id":"D23","section":"Material handling / process systems","fact":"F8","q":"What do a pump, a fan and a compressor all need after installation?","options":["Painting","Alignment — a millwright installs and lines up machines","A new operator","A wage increase"],"answer":1,"why":"a millwright installs and lines up (aligns) big machines — alignment is part of the install."},{"id":"D24","section":"Material handling / process systems","fact":"F8","q":"A plant's material-handling system stops moving material. Which machine is the one that moves the material?","options":["Pump","Fan","Conveyor","Furnace"],"answer":2,"why":"the conveyor moves material through the plant — that is the material-handling machine."},{"id":"E1","section":"Fluid power systems","fact":"Hook 8","q":"In what order does the FRL unit go in on an air line?","options":["Lubricator, Regulator, Filter","Regulator, Filter, Lubricator","Filter, Regulator, Lubricator","Filter, Lubricator, Regulator"],"answer":2,"why":"Filter, Regulator, Lubricator — in that order."},{"id":"E2","section":"Fluid power systems","fact":"Q3","q":"What comes FIRST in an FRL unit?","options":["Lubricator","Regulator","Filter","Compressor"],"answer":2,"why":"the Filter comes first — it cleans the air before anything else touches it."},{"id":"E3","section":"Fluid power systems","fact":"Q3","q":"What comes SECOND in an FRL unit?","options":["Filter","Regulator","Lubricator","Dryer"],"answer":1,"why":"the Regulator comes second, after the Filter."},{"id":"E4","section":"Fluid power systems","fact":"Q3","q":"What comes LAST in an FRL unit?","options":["Filter","Regulator","Lubricator","Valve"],"answer":2,"why":"the Lubricator comes last, after the Filter and Regulator."},{"id":"E5","section":"Fluid power systems","fact":"Q3","q":"What does the Filter in an FRL unit do?","options":["Sets the pressure","Adds oil for the tools","Cleans the air","Heats the air"],"answer":2,"why":"the filter cleans the air; the regulator sets the pressure and the lubricator adds oil."},{"id":"E6","section":"Fluid power systems","fact":"Q3","q":"What does the Regulator in an FRL unit do?","options":["Cleans the air","Sets the pressure","Adds oil for the tools","Cools the air"],"answer":1,"why":"the regulator sets the pressure; the filter cleans and the lubricator adds oil."},{"id":"E7","section":"Fluid power systems","fact":"Q3","q":"What does the Lubricator in an FRL unit do?","options":["Cleans the air","Sets the pressure","Adds oil for the tools","Filters the oil"],"answer":2,"why":"the lubricator adds oil for the tools; the filter cleans the air and the regulator sets the pressure."},{"id":"E8","section":"Fluid power systems","fact":"Q3","q":"What happens if the FRL unit is installed backwards?","options":["Nothing — order does not matter","The tools get dirty air at the wrong pressure with no oil","The tools get extra oil","The air gets cleaner"],"answer":1,"why":"backwards, the tools get dirty air at the wrong pressure with no oil — the filter, regulator and lubricator each do their job only in the right order."},{"id":"E9","section":"Fluid power systems","fact":"Hook 8","q":"Put the FRL parts backwards and your air tools do what?","options":["Run faster","Starve","Get cleaner air","Use less oil"],"answer":1,"why":"put them backwards and your air tools starve — they get dirty air at the wrong pressure with no oil."},{"id":"E10","section":"Fluid power systems","fact":"Q3","q":"An air tool is running rough and dry. The FRL is installed Lubricator–Regulator–Filter. What is wrong?","options":["The tool needs a new hose","The FRL is backwards — it must be Filter, Regulator, Lubricator","The tool needs more pressure","The filter is too clean"],"answer":1,"why":"Lubricator–Regulator–Filter is backwards; the right order is Filter, Regulator, Lubricator — backwards, the tools get dirty air at the wrong pressure with no oil."},{"id":"E11","section":"Fluid power systems","fact":"Q3","q":"Which part of the FRL cleans the air before it reaches the tools?","options":["Regulator","Lubricator","Filter","Compressor"],"answer":2,"why":"the filter cleans the air; the regulator sets pressure and the lubricator adds oil."},{"id":"E12","section":"Fluid power systems","fact":"Q3","q":"Which part of the FRL sets the air pressure for the tools?","options":["Filter","Regulator","Lubricator","Dryer"],"answer":1,"why":"the regulator sets the pressure; the filter cleans and the lubricator adds oil."},{"id":"E13","section":"Fluid power systems","fact":"Q3","q":"Which part of the FRL adds oil so the air tools do not run dry?","options":["Filter","Regulator","Lubricator","Separator"],"answer":2,"why":"the lubricator adds oil for the tools; without it the tools run dry."},{"id":"E14","section":"Fluid power systems","fact":"Q3","q":"A tool is getting air at the wrong pressure. Which FRL part is the problem?","options":["The Filter","The Regulator — it sets the pressure","The Lubricator","The hose"],"answer":1,"why":"the regulator sets the pressure, so wrong pressure points to the regulator; the filter cleans and the lubricator adds oil."},{"id":"E15","section":"Fluid power systems","fact":"Q3","q":"A tool is getting dirty air. Which FRL part has failed?","options":["The Regulator","The Lubricator","The Filter — it cleans the air","The compressor"],"answer":2,"why":"the filter cleans the air, so dirty air points to the filter; the regulator sets pressure and the lubricator adds oil."},{"id":"E16","section":"Fluid power systems","fact":"Q3","q":"A tool has no oil reaching it. Which FRL part is missing or backwards?","options":["The Filter","The Regulator","The Lubricator — it adds oil for the tools","The dryer"],"answer":2,"why":"the lubricator adds oil for the tools, so no oil points to the lubricator."},{"id":"E17","section":"Fluid power systems","fact":"Q3","q":"What does \"FRL\" stand for?","options":["Flow, Return, Line","Filter, Regulator, Lubricator","Force, Resistance, Load","Fan, Relay, Light"],"answer":1,"why":"FRL is Filter, Regulator, Lubricator — in that order on the air line."},{"id":"E18","section":"Fluid power systems","fact":"Q3","q":"An air line has a Regulator and a Lubricator but no Filter. What will the tools get?","options":["Clean air at the right pressure","Dirty air — there is nothing to clean it","Extra oil","No air at all"],"answer":1,"why":"without a filter there is nothing to clean the air, so the tools get dirty air."},{"id":"E19","section":"Fluid power systems","fact":"Q3","q":"An air line has a Filter and a Lubricator but no Regulator. What can you NOT do?","options":["Clean the air","Add oil","Set the pressure","Run the tools"],"answer":2,"why":"the regulator sets the pressure — without it, you cannot set the pressure for the tools."},{"id":"E20","section":"Fluid power systems","fact":"Q3","q":"An air line has a Filter and a Regulator but no Lubricator. What happens to the tools?","options":["They get dirty air","They get the wrong pressure","They get no oil","They get too much oil"],"answer":2,"why":"the lubricator adds oil for the tools — without it, the tools get no oil and run dry."},{"id":"E21","section":"Fluid power systems","fact":"F8","q":"Which machine in the millwright's list provides the compressed air that feeds an FRL unit and air tools?","options":["Pump","Fan","Compressor","Generator"],"answer":2,"why":"a compressor compresses air, which feeds the air line, the FRL unit and the air tools."},{"id":"F1","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"F8","q":"What is vibration testing used for?","options":["To measure shaft length","To find faults before machines break","To tighten bolts","To paint machines"],"answer":1,"why":"vibration testing finds faults before machines break."},{"id":"F2","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"F8","q":"A machine is running but shaking slightly. Which test finds the fault before it breaks?","options":["A paint inspection","Vibration testing","A ladder check","A wage check"],"answer":1,"why":"vibration testing finds faults in running machines before they break."},{"id":"F3","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"F8","q":"Why test a machine for vibration while it runs?","options":["To make it run faster","To find faults before the machine breaks","To measure its weight","To check its colour"],"answer":1,"why":"the point of vibration testing is to catch faults early, before the machine breaks."},{"id":"F4","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"F8","q":"After rebuilding a gearbox, which test checks it for faults before it goes back into service?","options":["Vibration testing","A paint inspection","A ladder check","A wage check"],"answer":0,"why":"vibration testing finds faults before machines break — it is the check you run on a rebuilt machine."},{"id":"F5","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"Q5","q":"In commissioning a machine, when is the final alignment done?","options":["Before grouting","After grouting, once the grout has set","Before levelling","Before the bolts are torqued"],"answer":1,"why":"final alignment comes only after the grout has set — align before grouting and the machine moves when the grout cures."},{"id":"F6","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"Hook 6","q":"True or false: final shaft alignment comes before grouting.","options":["True","False — final alignment comes after the grout sets and the bolts are torqued","False — grout is never used","False — alignment comes before levelling"],"answer":1,"why":"false — final alignment comes after the grout sets and the bolts are torqued, not before."},{"id":"F7","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"Q5","q":"What is the correct commissioning order for a new machine?","options":["Set, grout, level, torque bolts, final alignment, check soft foot","Set, level, check soft foot, torque anchor bolts in order, grout, let the grout set, final alignment","Set, final alignment, level, grout, torque bolts, check soft foot","Grout, set, level, final alignment, torque bolts, check soft foot"],"answer":1,"why":"set, level, check soft foot, torque the bolts in order, grout, let it set, then final alignment — final alignment is always last."},{"id":"F8","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"Q5","q":"What comes right before grouting during commissioning?","options":["Final alignment","Check soft foot","Torque the anchor bolts in order","Level the machine"],"answer":2,"why":"torque the anchor bolts in order, then grout."},{"id":"F9","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"Q5","q":"What comes right after the grout sets during commissioning?","options":["Levelling","Final alignment","Torquing the bolts","Checking soft foot"],"answer":1,"why":"once the grout has set, do the final alignment — it is the last step."},{"id":"F10","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"Q5","q":"A machine was aligned, then grouted, and now it is out of alignment. What went wrong?","options":["The machine is too heavy","The final alignment was done before grouting","Soft foot was checked too early","The grout was too strong"],"answer":1,"why":"the final alignment was done before grouting, so the machine moved when the grout cured."},{"id":"F11","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"F15","q":"Why must you allow for heat growth when you align a machine that runs hot?","options":["The bolts loosen when hot","A \"perfect\" cold alignment is wrong once the machine runs hot — the shaft grows","The grout melts","The shims fall out"],"answer":1,"why":"metal grows when it gets hot (a 12-inch shaft grows 0.0083 inches from 70°F to 180°F), so a cold alignment shifts once the machine runs hot."},{"id":"F12","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"F15","q":"A pump runs hot. You aligned it cold and it now vibrates. What did you forget?","options":["To torque the bolts","Heat growth — the shaft grows when hot","To grout the pump","To check the wage"],"answer":1,"why":"you forgot heat growth — the shaft grows when the machine runs hot, throwing the cold alignment out."},{"id":"F13","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"F6","q":"How many exam questions come from Block F (Preventative and predictive maintenance, commissioning and decommissioning)?","options":["16","17","21","24"],"answer":0,"why":"Block F has 16 questions — the smallest block, 11.9% of the exam."},{"id":"F14","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"Q5","q":"During installation, which step comes right after levelling the machine?","options":["Grouting","Final alignment","Check soft foot","Torque the anchor bolts"],"answer":2,"why":"the order is set, level, check soft foot, then torque the bolts."},{"id":"F15","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"F8","q":"What does a millwright use to check a rebuilt machine for faults before it breaks?","options":["Vibration testing","A paint inspection","A ladder","A wage table"],"answer":0,"why":"vibration testing finds faults before machines break."},{"id":"F16","section":"Preventative and predictive maintenance, commissioning and decommissioning","fact":"F15","q":"A machine that runs hot was aligned cold. What should the millwright have allowed for?","options":["The wage","Heat growth of the shaft","The grout colour","The ladder ratio"],"answer":1,"why":"allow for heat growth — the shaft grows when hot, so a cold alignment will be wrong once the machine runs hot."}];
+
+const SECTIONS = [
+  {key:"Common occupational skills", label:"Block A — Common occupational skills"},
+  {key:"Rigging, hoisting/lifting and moving", label:"Block B — Rigging, hoisting and moving"},
+  {key:"Mechanical power transmission", label:"Block C — Mechanical power transmission"},
+  {key:"Material handling / process systems", label:"Block D — Material handling / process systems"},
+  {key:"Fluid power systems", label:"Block E — Fluid power systems"},
+  {key:"Preventative and predictive maintenance, commissioning and decommissioning", label:"Block F — Maintenance, commissioning and decommissioning"}
+];
+const TIMED_MS = 4 * 60 * 60 * 1000; // 4 hours, the real exam pace
+
+/* ---------- storage (safe if the browser blocks it) ---------- */
+const store = {
+  get(k, d){ try { const v = localStorage.getItem("millwright_" + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem("millwright_" + k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem("millwright_" + k); } catch(e){} }
+};
+let misses = new Set(store.get("misses", []));
+function saveMisses(){ store.set("misses", Array.from(misses)); }
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+function el(tag, text, cls){
+  const n = document.createElement(tag);
+  if (text !== undefined && text !== null) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+function show(id){
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+function refreshHome(){
+  $("homeMisses").textContent = String(misses.size);
+  $("missesSub").textContent = misses.size === 0
+    ? "Nothing missed yet"
+    : misses.size + (misses.size === 1 ? " question" : " questions") + " to retry";
+  $("topStats").textContent = misses.size > 0 ? misses.size + " in misses deck" : "";
+}
+function fmtTime(ms){
+  if (ms < 0) ms = 0;
+  const s = Math.floor(ms / 1000);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  return h + ":" + String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+}
+
+/* ---------- home ---------- */
+$("btnStudy").addEventListener("click", renderStudyPicker);
+$("btnTimed").addEventListener("click", startTimed);
+$("btnMisses").addEventListener("click", startMisses);
+$("brandBtn").addEventListener("click", () => { refreshHome(); show("view-home"); });
+$("btnReset").addEventListener("click", () => {
+  if (!confirm("Clear all saved progress, including your misses deck?")) return;
+  ["misses", "study", "timed"].forEach(k => store.del(k));
+  misses = new Set();
+  refreshHome();
+});
+
+/* ---------- study picker ---------- */
+function renderStudyPicker(){
+  const list = $("sectionList");
+  list.innerHTML = "";
+  const saved = store.get("study", {});
+  SECTIONS.forEach(sec => {
+    const qs = QUESTIONS.filter(q => q.section === sec.key);
+    const b = el("button", null, "btn btn-ghost");
+    const resume = saved.section === sec.key && saved.idx > 0 && saved.idx < qs.length;
+    b.appendChild(el("span", sec.label + " — " + qs.length + " questions"));
+    if (resume) b.appendChild(el("span", "Resume at question " + (saved.idx + 1) + " of " + qs.length, "sub"));
+    b.addEventListener("click", () => startStudy(sec.key, resume ? saved.idx : 0));
+    list.appendChild(b);
+  });
+  const all = el("button", null, "btn");
+  all.appendChild(el("span", "All 135 questions"));
+  const resumeAll = saved.section === "All" && saved.idx > 0 && saved.idx < QUESTIONS.length;
+  if (resumeAll) all.appendChild(el("span", "Resume at question " + (saved.idx + 1) + " of 135", "sub"));
+  all.addEventListener("click", () => startStudy("All", resumeAll ? saved.idx : 0));
+  list.appendChild(all);
+  show("view-study");
+}
+$("btnStudyBack").addEventListener("click", () => { refreshHome(); show("view-home"); });
+
+/* ---------- shared quiz (study + misses) ---------- */
+let quiz = null; // {mode, title, list, idx, right, answered}
+function startStudy(sectionKey, startIdx){
+  const list = sectionKey === "All" ? QUESTIONS.slice()
+    : QUESTIONS.filter(q => q.section === sectionKey);
+  quiz = {mode:"study", section:sectionKey, list, idx:startIdx || 0, right:0, answered:false};
+  renderQuiz();
+}
+function startMisses(){
+  if (misses.size === 0){
+    alert("Nothing in your misses deck yet. Answer a question wrong in Study or the timed mock and it will show up here.");
+    return;
+  }
+  const list = QUESTIONS.filter(q => misses.has(q.id));
+  quiz = {mode:"misses", section:null, list, idx:0, right:0, answered:false};
+  renderQuiz();
+}
+function renderQuiz(){
+  const q = quiz.list[quiz.idx];
+  const total = quiz.list.length;
+  $("quizProgress").textContent = (quiz.mode === "misses" ? "Misses deck — " : "") +
+    "Question " + (quiz.idx + 1) + " of " + total;
+  $("quizQ").textContent = q.q;
+  const box = $("quizOpts");
+  box.innerHTML = "";
+  q.options.forEach((opt, i) => {
+    const b = el("button", null, "opt");
+    b.appendChild(el("span", "ABCD"[i], "key"));
+    b.appendChild(document.createTextNode(opt));
+    b.addEventListener("click", () => chooseOption(i, b));
+    box.appendChild(b);
+  });
+  $("quizFeedback").hidden = true;
+  $("btnQuizNext").hidden = true;
+  quiz.answered = false;
+  show("view-quiz");
+}
+function chooseOption(i, btn){
+  if (!quiz || quiz.answered) return;
+  quiz.answered = true;
+  const q = quiz.list[quiz.idx];
+  const opts = $("quizOpts").querySelectorAll(".opt");
+  opts.forEach(o => { o.disabled = true; });
+  const correct = i === q.answer;
+  if (correct){
+    quiz.right++;
+    misses.delete(q.id);
+  } else {
+    misses.add(q.id);
+  }
+  saveMisses();
+  opts[q.answer].classList.add("correct");
+  if (!correct) opts[i].classList.add("wrong");
+  const fb = $("quizFeedback");
+  fb.hidden = false;
+  fb.className = "feedback " + (correct ? "good" : "bad");
+  fb.innerHTML = "";
+  fb.appendChild(el("div", correct ? "Correct!" : "Not quite — the right answer is " + "ABCD"[q.answer] + ".", "verdict"));
+  fb.appendChild(el("p", q.why));
+  $("btnQuizNext").textContent = quiz.idx + 1 >= quiz.list.length ? "See results" : "Next";
+  $("btnQuizNext").hidden = false;
+  if (quiz.mode === "study") store.set("study", {section: quiz.section, idx: quiz.idx});
+}
+$("btnQuizNext").addEventListener("click", () => {
+  if (!quiz) return;
+  quiz.idx++;
+  if (quiz.idx >= quiz.list.length){ finishQuiz(); return; }
+  if (quiz.mode === "study") store.set("study", {section: quiz.section, idx: quiz.idx});
+  renderQuiz();
+});
+$("btnQuizQuit").addEventListener("click", () => { refreshHome(); show("view-home"); });
+function finishQuiz(){
+  if (quiz.mode === "study"){
+    store.set("study", {section: quiz.section, idx: 0});
+    $("sectionScore").textContent = "You got " + quiz.right + " of " + quiz.list.length + " right";
+    $("sectionNote").textContent = "Wrong answers were added to your misses deck.";
+    const again = $("btnSectionAgain");
+    again.onclick = () => startStudy(quiz.section, 0);
+    refreshHome();
+    show("view-section-done");
+  } else {
+    const left = misses.size;
+    $("deckScore").textContent = left === 0
+      ? "Deck clear — you got them all right!"
+      : "You got " + quiz.right + " of " + quiz.list.length + " right";
+    $("deckNote").textContent = left === 0
+      ? "Nothing left in your misses deck."
+      : left + (left === 1 ? " question" : " questions") + " still in your deck.";
+    $("btnDeckAgain").style.display = left === 0 ? "none" : "";
+    refreshHome();
+    show("view-deck-done");
+  }
+  quiz = null;
+}
+$("btnSectionHome").addEventListener("click", () => { refreshHome(); show("view-home"); });
+$("btnDeckHome").addEventListener("click", () => { refreshHome(); show("view-home"); });
+$("btnDeckAgain").addEventListener("click", startMisses);
+
+/* ---------- timed mock ---------- */
+let timed = null; // {idx, answers:{id:choiceIdx}, endAt}
+let timerId = null;
+function startTimed(){
+  const saved = store.get("timed", null);
+  if (saved && saved.endAt && saved.endAt > Date.now() && Array.isArray(saved.answers)){
+    timed = saved;
+  } else {
+    timed = {idx:0, answers:{}, endAt: Date.now() + TIMED_MS};
+    store.set("timed", timed);
+  }
+  renderTimed();
+  show("view-timed");
+  if (timerId) clearInterval(timerId);
+  timerId = setInterval(tickClock, 1000);
+  tickClock();
+}
+function tickClock(){
+  if (!timed) return;
+  const left = timed.endAt - Date.now();
+  const clock = $("timedClock");
+  clock.textContent = fmtTime(left);
+  clock.classList.toggle("low", left < 10 * 60 * 1000);
+  if (left <= 0) finishTimed();
+}
+function renderTimed(){
+  const q = QUESTIONS[timed.idx];
+  $("timedProgress").textContent = "Question " + (timed.idx + 1) + " of 135";
+  $("timedQ").textContent = q.q;
+  const box = $("timedOpts");
+  box.innerHTML = "";
+  const chosen = timed.answers[q.id];
+  q.options.forEach((opt, i) => {
+    const b = el("button", null, "opt" + (chosen === i ? " selected" : ""));
+    b.appendChild(el("span", "ABCD"[i], "key"));
+    b.appendChild(document.createTextNode(opt));
+    b.addEventListener("click", () => {
+      timed.answers[q.id] = i;
+      store.set("timed", timed);
+      renderTimed();
+    });
+    box.appendChild(b);
+  });
+  $("btnTimedBack").disabled = timed.idx === 0;
+  $("btnTimedNext").textContent = timed.idx + 1 >= QUESTIONS.length ? "Finish mock" : "Next";
+}
+$("btnTimedBack").addEventListener("click", () => {
+  if (!timed || timed.idx === 0) return;
+  timed.idx--; store.set("timed", timed); renderTimed();
+});
+$("btnTimedNext").addEventListener("click", () => {
+  if (!timed) return;
+  if (timed.idx + 1 >= QUESTIONS.length){ finishTimed(); return; }
+  timed.idx++; store.set("timed", timed); renderTimed();
+});
+$("btnTimedQuit").addEventListener("click", () => {
+  if (!confirm("Quit this mock? Your answers and the time left are saved — you can come back and finish it.")) return;
+  if (timerId){ clearInterval(timerId); timerId = null; }
+  refreshHome(); show("view-home");
+});
+function finishTimed(){
+  if (timerId){ clearInterval(timerId); timerId = null; }
+  if (!timed) return;
+  let right = 0;
+  const missedQs = [];
+  const answers = timed.answers;
+  QUESTIONS.forEach(q => {
+    if (answers[q.id] === q.answer) right++;
+    else {
+      missedQs.push(q);
+      misses.add(q.id);
+    }
+  });
+  saveMisses();
+  store.del("timed");
+  timed = null;
+  $("scoreLine").textContent = "You got " + right + " of 135 right";
+  $("scoreNote").textContent = missedQs.length === 0
+    ? "A perfect run. Nothing was added to your misses deck."
+    : missedQs.length + (missedQs.length === 1 ? " question" : " questions") + " added to your misses deck.";
+  const rev = $("scoreReview");
+  rev.innerHTML = "";
+  if (missedQs.length > 0){
+    rev.appendChild(el("h2", "Review what you missed"));
+    missedQs.forEach(q => {
+      const d = el("div", null, "review");
+      d.appendChild(el("p", q.q, "rq"));
+      const yourChoice = answers[q.id];
+      const yourText = yourChoice === undefined ? "No answer given" : "Your answer: " + "ABCD"[yourChoice] + ") " + q.options[yourChoice];
+      d.appendChild(el("p", yourText, "ra"));
+      d.appendChild(el("p", "Right answer: " + "ABCD"[q.answer] + ") " + q.options[q.answer], "ra"));
+      d.appendChild(el("p", q.why, "ra muted"));
+      rev.appendChild(d);
+    });
+  }
+  refreshHome();
+  show("view-score");
+}
+$("btnScoreHome").addEventListener("click", () => { refreshHome(); show("view-home"); });
+$("btnScoreAgain").addEventListener("click", startTimed);
+
+refreshHome();
+</script>
+</body>
+</html>

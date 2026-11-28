@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRCST Practice Trainer</title>
+<style>
+:root{
+  --ink:#1a1a1a; --muted:#5b5b5b; --accent:#1d4ed8; --accent-dark:#1e40af;
+  --good:#15803d; --good-bg:#dcfce7; --bad:#b91c1c; --bad-bg:#fee2e2;
+  --line:#d4d4d4; --bg:#f4f4f5; --card:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+.topbar{background:var(--card);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{font-weight:800;font-size:1.05rem;background:none;border:none;padding:8px 0;cursor:pointer;color:var(--ink);text-align:left}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+h1{font-size:clamp(1.5rem,6vw,2rem);margin:.3em 0}
+h2{font-size:1.25rem;margin:.6em 0}
+p{margin:.5em 0}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.view{display:none}
+.view.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.btn{display:block;width:100%;min-height:52px;margin:10px 0;padding:12px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;text-align:center}
+.btn:active{background:var(--accent-dark)}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn-ghost:active{background:#e4e4e7}
+.btn:disabled{opacity:.5;cursor:default}
+.btn .sub{display:block;font-weight:400;font-size:.85rem;opacity:.9}
+.opt{display:block;width:100%;min-height:52px;margin:8px 0;padding:14px 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem;line-height:1.4;cursor:pointer;text-align:left}
+.opt:active{border-color:var(--accent)}
+.opt.selected{border-color:var(--accent);background:#eff6ff}
+.opt.correct{background:var(--good-bg);border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.opt .key{font-weight:800;margin-right:6px}
+.feedback{border-radius:10px;padding:14px 16px;margin:12px 0}
+.feedback.good{background:var(--good-bg);border:1px solid var(--good)}
+.feedback.bad{background:var(--bad-bg);border:1px solid var(--bad)}
+.feedback .verdict{font-weight:800;font-size:1.1rem;margin-bottom:4px}
+.progress{color:var(--muted);font-size:.95rem}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.3rem}
+.timer.low{color:var(--bad)}
+.qtext{font-size:1.15rem;font-weight:600;margin:10px 0}
+.review{border-top:1px solid var(--line);padding:12px 0}
+.review .rq{font-weight:700}
+.review .ra{margin:4px 0}
+.score-big{font-size:1.6rem;font-weight:800;text-align:center;margin:16px 0}
+.center{text-align:center}
+.navrow{display:flex;gap:10px}
+.navrow .btn{flex:1}
+.linklike{background:none;border:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:.95rem}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <button class="brand" id="brandBtn">CRCST Practice Trainer<small>Sterile Processing</small></button>
+  <span class="muted small" id="topStats"></span>
+</div></header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="view active" id="view-home">
+  <h1>CRCST Practice Trainer</h1>
+  <p>Practice for the CRCST exam with 150 original questions, written to the public HSPA content outline.</p>
+  <p class="muted small">These are original practice questions. They are not real exam questions, and this app is not affiliated with HSPA.</p>
+  <div class="card">
+    <p><strong>150</strong> practice questions</p>
+    <p><strong>8</strong> sections, matching the exam outline</p>
+    <p><strong>Timed mock:</strong> all 150 questions, 3 hours — the real exam pace</p>
+    <p><strong>Misses deck:</strong> <span id="homeMisses">0</span> questions waiting for another try</p>
+  </div>
+  <button class="btn" id="btnStudy">Study<span class="sub">Pick a section, one question at a time, with explanations</span></button>
+  <button class="btn" id="btnTimed">Timed mock — 150 questions, 3 hours<span class="sub">Like the real exam. No answers shown until the end.</span></button>
+  <button class="btn btn-ghost" id="btnMisses">Misses deck<span class="sub" id="missesSub">Nothing missed yet</span></button>
+  <p class="center"><button class="linklike" id="btnReset">Reset all progress</button></p>
+</section>
+
+<!-- STUDY PICKER -->
+<section class="view" id="view-study">
+  <h2>Study — pick a section</h2>
+  <p class="muted">One question at a time. Tap an answer to see if it is right and why.</p>
+  <div id="sectionList"></div>
+  <button class="btn btn-ghost" id="btnStudyBack">Back</button>
+</section>
+
+<!-- QUIZ (study + misses share this) -->
+<section class="view" id="view-quiz">
+  <p class="progress" id="quizProgress"></p>
+  <p class="qtext" id="quizQ"></p>
+  <div id="quizOpts"></div>
+  <div class="feedback" id="quizFeedback" hidden></div>
+  <div class="navrow">
+    <button class="btn btn-ghost" id="btnQuizQuit">Quit</button>
+    <button class="btn" id="btnQuizNext" hidden>Next</button>
+  </div>
+</section>
+
+<!-- SECTION COMPLETE -->
+<section class="view" id="view-section-done">
+  <h2>Section finished</h2>
+  <p class="score-big" id="sectionScore"></p>
+  <p class="center muted" id="sectionNote"></p>
+  <button class="btn" id="btnSectionHome">Back to home</button>
+  <button class="btn btn-ghost" id="btnSectionAgain">Study this section again</button>
+</section>
+
+<!-- MISSES DONE -->
+<section class="view" id="view-deck-done">
+  <h2>Misses deck</h2>
+  <p class="score-big" id="deckScore"></p>
+  <p class="center muted" id="deckNote"></p>
+  <button class="btn" id="btnDeckHome">Back to home</button>
+  <button class="btn btn-ghost" id="btnDeckAgain">Keep going</button>
+</section>
+
+<!-- TIMED -->
+<section class="view" id="view-timed">
+  <p><span class="timer" id="timedClock">3:00:00</span> <span class="muted">left</span></p>
+  <p class="progress" id="timedProgress"></p>
+  <p class="qtext" id="timedQ"></p>
+  <div id="timedOpts"></div>
+  <div class="navrow">
+    <button class="btn btn-ghost" id="btnTimedBack">Back</button>
+    <button class="btn" id="btnTimedNext">Next</button>
+  </div>
+  <p class="center"><button class="linklike" id="btnTimedQuit">Quit this mock</button></p>
+</section>
+
+<!-- SCORE -->
+<section class="view" id="view-score">
+  <h2>Mock finished</h2>
+  <p class="score-big" id="scoreLine"></p>
+  <p class="center muted" id="scoreNote"></p>
+  <div id="scoreReview"></div>
+  <button class="btn" id="btnScoreHome">Back to home</button>
+  <button class="btn btn-ghost" id="btnScoreAgain">Take the mock again</button>
+</section>
+
+</main>
+<script>
+"use strict";
+const QUESTIONS = [{"id":"ID-01","section":"Instrument ID","fact":30,"q":"Which scissors are used for delicate tissue?","options":["Mayo scissors","Metzenbaum scissors","A hemostat","A retractor"],"answer":1,"why":"Metzenbaum scissors are for delicate tissue. The tempting wrong pick is Mayo scissors — they are for heavy tissue and suture, not delicate tissue."},{"id":"ID-02","section":"Instrument ID","fact":30,"q":"Which scissors are used for heavy tissue?","options":["Metzenbaum scissors","Mayo scissors","A hemostat","A basin"],"answer":1,"why":"Mayo scissors cut heavy tissue (and suture). The tempting wrong pick is Metzenbaum scissors — they are for delicate tissue only."},{"id":"ID-03","section":"Instrument ID","fact":30,"q":"Which scissors are used to cut suture?","options":["Metzenbaum scissors","A needle holder","Mayo scissors","A retractor"],"answer":2,"why":"Mayo scissors cut suture as well as heavy tissue. The tempting wrong pick is Metzenbaum scissors — they are for delicate tissue, not suture."},{"id":"ID-04","section":"Instrument ID","fact":30,"q":"A surgeon is working on delicate tissue and asks for scissors. Which pair do you hand over?","options":["Mayo scissors","A hemostat","Metzenbaum scissors","A retractor"],"answer":2,"why":"Delicate tissue calls for Metzenbaum scissors. The tempting wrong pick is Mayo scissors — they are the heavy-tissue pair."},{"id":"ID-05","section":"Instrument ID","fact":30,"q":"A surgeon is working on thick, heavy tissue and asks for scissors. Which pair do you hand over?","options":["Metzenbaum scissors","Mayo scissors","A needle holder","A basin"],"answer":1,"why":"Heavy tissue calls for Mayo scissors. The tempting wrong pick is Metzenbaum scissors — they are for delicate tissue and would be the wrong tool here."},{"id":"ID-06","section":"Instrument ID","fact":30,"q":"A tech hands Mayo scissors for a delicate-tissue step in a case. Is that right?","options":["Yes, Mayo scissors work for any tissue","No, Metzenbaum scissors are the right pair for delicate tissue","No, a hemostat should be used instead","Yes, the two are interchangeable"],"answer":1,"why":"Delicate tissue needs Metzenbaum scissors. The tempting wrong pick is \"the two are interchangeable\" — they are not; Mayo is for heavy tissue and suture."},{"id":"ID-07","section":"Instrument ID","fact":30,"q":"Which scissors would you pick first for fine, thin tissue?","options":["Mayo scissors","A hemostat","A retractor","Metzenbaum scissors"],"answer":3,"why":"Fine, thin tissue is delicate tissue, so Metzenbaum scissors are the pick. The tempting wrong pick is Mayo scissors — they are for heavy tissue."},{"id":"ID-08","section":"Instrument ID","fact":30,"q":"Which scissors are the pair for tough, heavy tissue?","options":["Metzenbaum scissors","A needle holder","Mayo scissors","A basin"],"answer":2,"why":"Mayo scissors are the heavy-tissue pair. The tempting wrong pick is Metzenbaum scissors — they are the delicate-tissue pair."},{"id":"ID-09","section":"Instrument ID","fact":30,"q":"Telling Metzenbaum and Mayo scissors apart is a classic exam question. What is the key difference in what they are used for?","options":["Metzenbaum is for delicate tissue, Mayo is for heavy tissue","Metzenbaum is for heavy tissue, Mayo is for delicate tissue","Both are only for cutting suture","Both are only for delicate tissue"],"answer":0,"why":"Metzenbaum = delicate tissue, Mayo = heavy tissue (and suture). The tempting wrong pick is B — it has the two exactly backwards."},{"id":"ID-10","section":"Instrument ID","fact":30,"q":"A tray is missing its Metzenbaum scissors and only Mayo scissors are left, but the next case needs delicate-tissue cutting. What is the problem?","options":["There is no problem — Mayo scissors do the same job","Mayo scissors are for heavy tissue, not delicate tissue, so the tray is not ready","The tray is fine without any scissors","Metzenbaum and Mayo scissors are interchangeable"],"answer":1,"why":"Mayo scissors are for heavy tissue and suture, so they are the wrong tool for delicate tissue. The tempting wrong pick is \"they are interchangeable\" — they are not."},{"id":"ID-11","section":"Instrument ID","fact":31,"q":"Gold handles on a pair of scissors usually mean what?","options":["Super cut scissors","Tungsten carbide inserts","300-series steel","The scissors are for basins"],"answer":1,"why":"Gold handles usually mean tungsten carbide inserts. The tempting wrong pick is \"super cut\" — that is what black handles commonly mean."},{"id":"ID-12","section":"Instrument ID","fact":31,"q":"Black handles on a pair of scissors commonly mean what?","options":["Tungsten carbide inserts","Super cut scissors","400-series steel","The scissors are broken"],"answer":1,"why":"Black handles commonly mean \"super cut\" scissors. The tempting wrong pick is tungsten carbide inserts — that is what gold handles usually mean."},{"id":"ID-13","section":"Instrument ID","fact":31,"q":"Which scissors have tungsten carbide inserts?","options":["Black-handled scissors","Gold-handled scissors","Scissors with no handle colour","Scissors made for retractors"],"answer":1,"why":"Tungsten carbide inserts are usually found on gold-handled scissors. The tempting wrong pick is black-handled scissors — black handles commonly mean super cut."},{"id":"ID-14","section":"Instrument ID","fact":31,"q":"A pair of scissors has black handles. What kind of scissors are they?","options":["Tungsten carbide scissors","Super cut scissors","Metzenbaum scissors for delicate tissue","Scissors for cutting basins"],"answer":1,"why":"Black handles commonly mean super cut scissors. The tempting wrong pick is tungsten carbide — that is what gold handles usually mean."},{"id":"ID-15","section":"Instrument ID","fact":31,"q":"A tech sees gold handles on a pair of scissors. What do the gold handles tell her?","options":["The scissors are super cut","The scissors are for heavy tissue only","The scissors usually have tungsten carbide inserts","The scissors are made of 300-series steel"],"answer":2,"why":"Gold handles usually mean tungsten carbide inserts. The tempting wrong pick is \"super cut\" — that is what black handles commonly mean."},{"id":"ID-16","section":"Instrument ID","fact":31,"q":"Which handle colour means \"super cut\" scissors?","options":["Gold","Silver","Black","Blue"],"answer":2,"why":"Black handles commonly mean super cut scissors. The tempting wrong pick is gold — gold handles usually mean tungsten carbide inserts."},{"id":"ID-17","section":"Instrument ID","fact":31,"q":"Tungsten carbide inserts are usually found on scissors with what colour handles?","options":["Black","Gold","Silver","Green"],"answer":1,"why":"Gold handles usually mean tungsten carbide inserts. The tempting wrong pick is black — black handles commonly mean super cut."},{"id":"ID-18","section":"Instrument ID","fact":31,"q":"One pair of scissors has gold handles and another has black handles. Which one is the \"super cut\" pair?","options":["The gold-handled pair","The black-handled pair","Neither — handle colour means nothing","Both — gold and black both mean super cut"],"answer":1,"why":"Black handles commonly mean super cut scissors. The tempting wrong pick is the gold-handled pair — gold handles usually mean tungsten carbide inserts, not super cut."},{"id":"ID-19","section":"Instrument ID","fact":32,"q":"Which steel is used for cutting instruments like scissors?","options":["300-series stainless steel","400-series stainless steel","Gold-handled steel","Basin steel"],"answer":1,"why":"400-series stainless steel is used for cutting instruments like scissors. The tempting wrong pick is 300-series — that is used for non-cutting items like retractors and basins."},{"id":"ID-20","section":"Instrument ID","fact":32,"q":"Which steel is used for hemostats?","options":["300-series stainless steel","400-series stainless steel","Super cut steel","Retractor steel"],"answer":1,"why":"Hemostats are clamping instruments, and 400-series steel is used for cutting and clamping instruments. The tempting wrong pick is 300-series — that is for non-cutting items."},{"id":"ID-21","section":"Instrument ID","fact":32,"q":"Which steel is used for retractors?","options":["400-series stainless steel","300-series stainless steel","Tungsten carbide steel","Hemostat steel"],"answer":1,"why":"Retractors are non-cutting items, and 300-series steel is used for non-cutting items. The tempting wrong pick is 400-series — that is for cutting and clamping instruments."},{"id":"ID-22","section":"Instrument ID","fact":32,"q":"Which steel is used for basins?","options":["400-series stainless steel","300-series stainless steel","Gold-handle steel","Scissor steel"],"answer":1,"why":"Basins are non-cutting items, and 300-series steel is used for non-cutting items like retractors and basins. The tempting wrong pick is 400-series — that is for cutting and clamping instruments."},{"id":"ID-23","section":"Instrument ID","fact":32,"q":"Which steel series can be hardened?","options":["300-series","400-series","Neither — no surgical steel can be hardened","Both equally"],"answer":1,"why":"400-series stainless steel can be hardened, which is why it is used for cutting instruments. The tempting wrong pick is 300-series — that is the non-cutting steel."},{"id":"ID-24","section":"Instrument ID","fact":32,"q":"Why are scissors made from 400-series steel?","options":["Because 400-series steel can be hardened","Because 400-series is only for basins","Because 400-series cannot hold an edge","Because 400-series is for non-cutting items"],"answer":0,"why":"400-series steel can be hardened, which is what cutting instruments need. The tempting wrong pick is \"for non-cutting items\" — that describes 300-series steel."},{"id":"ID-25","section":"Instrument ID","fact":32,"q":"A retractor is made from which steel series?","options":["400-series","300-series","Tungsten carbide","Super cut"],"answer":1,"why":"Retractors are non-cutting, so they use 300-series steel. The tempting wrong pick is 400-series — that is for cutting and clamping instruments."},{"id":"ID-26","section":"Instrument ID","fact":32,"q":"Which of these is a 400-series instrument: a retractor or a hemostat?","options":["A retractor","A hemostat","Both are 400-series","Neither is 400-series"],"answer":1,"why":"A hemostat is a clamping instrument, and 400-series steel is used for cutting and clamping. The tempting wrong pick is the retractor — retractors are non-cutting, so they are 300-series."},{"id":"ID-27","section":"Instrument ID","fact":32,"q":"Which of these is a 300-series item: a basin or a pair of scissors?","options":["A pair of scissors","A basin","Both are 300-series","Neither is 300-series"],"answer":1,"why":"A basin is a non-cutting item, and 300-series steel is used for non-cutting items. The tempting wrong pick is scissors — scissors are cutting instruments, so they are 400-series."},{"id":"ID-28","section":"Instrument ID","fact":32,"q":"Hemostats clamp tissue. Which steel are they made from?","options":["300-series stainless steel","400-series stainless steel","Super cut steel","Basin steel"],"answer":1,"why":"Hemostats are clamping instruments, and 400-series steel is used for cutting and clamping. The tempting wrong pick is 300-series — that is for non-cutting items like retractors and basins."},{"id":"ID-29","section":"Instrument ID","fact":33,"q":"A ratchet should close on which tooth?","options":["The second tooth","The last tooth","The first tooth","Any tooth, as long as it closes"],"answer":2,"why":"A ratchet should close on the first tooth. The tempting wrong pick is \"any tooth\" — the check is specifically the first tooth."},{"id":"ID-30","section":"Instrument ID","fact":33,"q":"A ratchet springs open when it is tapped lightly. What does that mean?","options":["The instrument is working fine","The instrument needs repair","The instrument needs lubricant","The instrument is ready to use"],"answer":1,"why":"A ratchet that springs open when tapped lightly needs repair — it should hold. The tempting wrong pick is \"it needs lubricant\" — a springing ratchet is a repair problem, not a lubrication problem."},{"id":"ID-31","section":"Instrument ID","fact":33,"q":"A ratchet closes on the first tooth and holds when tapped lightly. Does it pass the check?","options":["No, it must close on the second tooth","Yes, it passes","No, tapping is not part of the check","No, it must spring open"],"answer":1,"why":"Closing on the first tooth and holding when tapped lightly is exactly what a good ratchet does. The tempting wrong pick is \"it must close on the second tooth\" — the check is the first tooth."},{"id":"ID-32","section":"Instrument ID","fact":33,"q":"When you inspect a clamp, what should the jaws do?","options":["Cross over each other","Meet evenly and line up","Stay slightly open","Close on the second tooth"],"answer":1,"why":"Jaws and tips must meet evenly and line up. The tempting wrong pick is \"close on the second tooth\" — that is a ratchet check, not a jaw check."},{"id":"ID-33","section":"Instrument ID","fact":33,"q":"A clamp's jaws do not line up when it is closed. Does it pass inspection?","options":["Yes, jaws do not need to line up","No, the jaws must meet evenly and line up","Yes, as long as the ratchet works","No, but only if the scissors are dull"],"answer":1,"why":"Jaws and tips must meet evenly and line up, so misaligned jaws fail the check. The tempting wrong pick is \"yes, as long as the ratchet works\" — the ratchet and the jaws are separate checks, and both must pass."},{"id":"ID-34","section":"Instrument ID","fact":33,"q":"How should scissors be tested during inspection?","options":["They must cut cleanly at the tips on the test material","They must cut at the base only","They must be tapped lightly until they spring open","They must hold a clamped needle"],"answer":0,"why":"Scissors must cut cleanly at the tips on the test material. The tempting wrong pick is \"hold a clamped needle\" — that is the needle holder check, not the scissors check."},{"id":"ID-35","section":"Instrument ID","fact":33,"q":"A pair of scissors cuts cleanly at the tips on the test material. Does it pass the cut test?","options":["No, scissors must cut at the base","Yes, it passes","No, scissors must be tested on a needle","Yes, but only if the ratchet also fails"],"answer":1,"why":"Cutting cleanly at the tips on the test material is the pass standard for scissors. The tempting wrong pick is \"scissors must cut at the base\" — the check is the tips, not the base."},{"id":"ID-36","section":"Instrument ID","fact":33,"q":"What must a needle holder do during its check?","options":["Cut cleanly at the tips","Close on the first tooth","Hold a clamped needle so it does not turn easily","Spring open when tapped"],"answer":2,"why":"A needle holder must hold a clamped needle so it does not turn easily. The tempting wrong pick is \"close on the first tooth\" — that is the ratchet check, not the needle holder check."},{"id":"ID-37","section":"Instrument ID","fact":33,"q":"A needle turns easily in the needle holder. What does that mean?","options":["The holder is working fine","The holder fails the check","The needle is the wrong size","The holder needs lubricant"],"answer":1,"why":"A needle holder must hold the needle so it does not turn easily, so a turning needle means the holder fails the check. The tempting wrong pick is \"it needs lubricant\" — a holder that cannot grip is a repair problem, not a lubrication problem."},{"id":"ID-38","section":"Instrument ID","fact":33,"q":"A ratchet closes on the second tooth instead of the first. Does it pass?","options":["Yes, any tooth is fine","No, a ratchet should close on the first tooth","Yes, the second tooth is stronger","No, but only if the jaws are misaligned"],"answer":1,"why":"A ratchet should close on the first tooth, so closing on the second tooth fails the check. The tempting wrong pick is \"any tooth is fine\" — the check is specifically the first tooth."},{"id":"ID-39","section":"Instrument ID","fact":33,"q":"Which inspection check involves tapping lightly?","options":["The scissors cut test","The needle holder check","The ratchet check","The jaw alignment check"],"answer":2,"why":"The ratchet is checked by tapping it lightly to see if it holds. The tempting wrong pick is the scissors cut test — scissors are checked by cutting at the tips, not by tapping."},{"id":"ID-40","section":"Instrument ID","fact":33,"q":"Which inspection check involves a clamped needle?","options":["The ratchet check","The scissors cut test","The jaw alignment check","The needle holder check"],"answer":3,"why":"The needle holder is checked by seeing if it holds a clamped needle so it does not turn easily. The tempting wrong pick is the ratchet check — the ratchet is checked by closing on the first tooth and tapping, not with a needle."},{"id":"ID-41","section":"Instrument ID","fact":34,"q":"A hinged instrument is stiff. What should you use on it?","options":["Mineral oil","Silicone","A water-soluble instrument lubricant, then retest it","Nothing — stiff instruments are normal"],"answer":2,"why":"A water-soluble instrument lubricant is used on stiff hinged instruments, then the instrument is retested. The tempting wrong pick is mineral oil — it must never be used, because it leaves a film that blocks the sterilant."},{"id":"ID-42","section":"Instrument ID","fact":34,"q":"After you put lubricant on a stiff hinged instrument, what must you do next?","options":["Put it straight into the sterilizer","Retest it","Oil it again with mineral oil","Throw it away"],"answer":1,"why":"After lubricating a stiff hinged instrument you retest it to check it moves freely. The tempting wrong pick is \"put it straight into the sterilizer\" — the retest comes first."},{"id":"ID-43","section":"Instrument ID","fact":34,"q":"Which two substances must never be used on instruments?","options":["Water and steam","Mineral oil and silicone","Water-soluble lubricant and steam","Detergent and water"],"answer":1,"why":"Mineral oil and silicone must never be used — they leave a film that blocks the sterilant. The tempting wrong pick is water-soluble lubricant — that is the one lubricant that IS used on instruments."},{"id":"ID-44","section":"Instrument ID","fact":34,"q":"Why must mineral oil never be used on instruments?","options":["It makes instruments too slippery to hold","It leaves a film that blocks the sterilant","It rusts the instruments","It costs too much"],"answer":1,"why":"Mineral oil leaves a film that blocks the sterilant. The tempting wrong pick is \"it rusts the instruments\" — the problem is the film, not rust."},{"id":"ID-45","section":"Instrument ID","fact":34,"q":"Why must silicone never be used on instruments?","options":["It leaves a film that blocks the sterilant","It makes instruments too heavy","It dissolves the instruments","It is not slippery enough"],"answer":0,"why":"Silicone leaves a film that blocks the sterilant, just like mineral oil. The tempting wrong pick is \"it is not slippery enough\" — slipperiness is not the issue; the blocking film is."},{"id":"ID-46","section":"Instrument ID","fact":34,"q":"A tech used mineral oil on a stiff clamp. What is the problem?","options":["The clamp will be too loose","The oil leaves a film that blocks the sterilant","The clamp will rust at once","There is no problem — mineral oil is fine"],"answer":1,"why":"Mineral oil leaves a film that blocks the sterilant. The tempting wrong pick is \"there is no problem\" — mineral oil must never be used on instruments; only water-soluble lubricant should be used."},{"id":"ID-47","section":"Instrument ID","fact":35,"q":"What temperature range is the prep/pack area kept at?","options":["50–55°F (10–13°C)","68–73°F (20–23°C)","80–85°F (27–29°C)","90–95°F (32–35°C)"],"answer":1,"why":"The prep/pack area is kept at 68–73°F (20–23°C). The tempting wrong pick is 80–85°F — that is too warm. Note: this number comes from a prep-site study guide, not a CDC document."},{"id":"ID-48","section":"Instrument ID","fact":35,"q":"What is the highest relative humidity allowed in the prep/pack area?","options":["30%","40%","60%","90%"],"answer":2,"why":"Relative humidity in the prep/pack area must be no higher than 60%. The tempting wrong pick is 90% — that is far too humid for the prep area."},{"id":"ID-49","section":"Instrument ID","fact":35,"q":"What kind of air pressure does the prep/pack area use?","options":["Negative pressure — air flows in","Positive pressure — air flows out","No pressure control at all","The same pressure as the decontamination area"],"answer":1,"why":"The prep/pack area uses positive air pressure, so air flows out. The tempting wrong pick is negative pressure — that would pull air (and dust) in, which is the opposite of what is wanted."},{"id":"ID-50","section":"Instrument ID","fact":35,"q":"Why does the prep/pack area use positive air pressure?","options":["So air flows out and dust stays out","So cold air stays trapped inside","So the sterilizer runs hotter","So instruments dry faster"],"answer":0,"why":"Positive pressure means air flows out, which keeps dust out of the prep area. The tempting wrong pick is \"so instruments dry faster\" — drying is not what the air pressure is for."},{"id":"CL-01","section":"Cleaning & Decontamination","fact":24,"q":"What does the Spaulding classification sort devices by?","options":["How much they cost","What they touch in the body","How heavy they are","What they are made of"],"answer":1,"why":"Spaulding sorts every reusable device by what it touches, and that decides how it must be cleaned. The tempting wrong pick is \"what they are made of\" — the material does not decide the cleaning level; what the device touches does."},{"id":"CL-02","section":"Cleaning & Decontamination","fact":24,"q":"A device that enters sterile tissue or the bloodstream is which Spaulding class?","options":["Non-critical","Semi-critical","Critical","Low-level"],"answer":2,"why":"Entering sterile tissue or the bloodstream makes a device critical. The tempting wrong pick is semi-critical — that is for devices that touch mucous membranes or non-intact skin, not sterile tissue."},{"id":"CL-03","section":"Cleaning & Decontamination","fact":24,"q":"Critical devices must get what at minimum?","options":["Low-level disinfection","High-level disinfection","Sterilization","Cleaning only"],"answer":2,"why":"Critical devices must be sterilized. The tempting wrong pick is high-level disinfection — that is the minimum for semi-critical devices, not critical ones."},{"id":"CL-04","section":"Cleaning & Decontamination","fact":24,"q":"A surgical instrument is which Spaulding class?","options":["Non-critical","Semi-critical","Critical","Unclassified"],"answer":2,"why":"Surgical instruments enter sterile tissue, so they are critical and must be sterilized. The tempting wrong pick is semi-critical — semi-critical devices only touch mucous membranes or non-intact skin."},{"id":"CL-05","section":"Cleaning & Decontamination","fact":24,"q":"An implant is which Spaulding class?","options":["Non-critical","Semi-critical","Critical","Low-level"],"answer":2,"why":"Implants enter sterile tissue, so they are critical and must be sterilized. The tempting wrong pick is semi-critical — semi-critical is a lower class for devices that touch mucous membranes."},{"id":"CL-06","section":"Cleaning & Decontamination","fact":24,"q":"A catheter that enters the bloodstream is which Spaulding class?","options":["Non-critical","Semi-critical","Critical","High-level"],"answer":2,"why":"Entering the bloodstream makes a device critical. The tempting wrong pick is semi-critical — semi-critical devices touch mucous membranes or non-intact skin, not the bloodstream."},{"id":"CL-07","section":"Cleaning & Decontamination","fact":24,"q":"A device that touches mucous membranes is which Spaulding class?","options":["Critical","Semi-critical","Non-critical","Sterile"],"answer":1,"why":"Touching mucous membranes makes a device semi-critical. The tempting wrong pick is critical — critical is for devices that enter sterile tissue or the bloodstream."},{"id":"CL-08","section":"Cleaning & Decontamination","fact":24,"q":"Semi-critical devices need at least what?","options":["Sterilization","High-level disinfection","Low-level disinfection","Cleaning only"],"answer":1,"why":"Semi-critical devices need at least high-level disinfection. The tempting wrong pick is sterilization — sterilization is required for critical devices, while semi-critical devices need high-level disinfection at minimum."},{"id":"CL-09","section":"Cleaning & Decontamination","fact":24,"q":"An endoscope is which Spaulding class?","options":["Critical","Semi-critical","Non-critical","Low-level"],"answer":1,"why":"An endoscope touches mucous membranes, so it is semi-critical. The tempting wrong pick is critical — critical devices enter sterile tissue or the bloodstream, which an endoscope does not."},{"id":"CL-10","section":"Cleaning & Decontamination","fact":24,"q":"A laryngoscope blade is which Spaulding class?","options":["Critical","Semi-critical","Non-critical","Sterile"],"answer":1,"why":"A laryngoscope blade touches mucous membranes, so it is semi-critical. The tempting wrong pick is non-critical — non-critical devices only touch intact skin."},{"id":"CL-11","section":"Cleaning & Decontamination","fact":24,"q":"Breathing equipment is which Spaulding class?","options":["Critical","Semi-critical","Non-critical","Low-level"],"answer":1,"why":"Breathing equipment touches mucous membranes, so it is semi-critical. The tempting wrong pick is non-critical — non-critical is only for devices that touch intact skin."},{"id":"CL-12","section":"Cleaning & Decontamination","fact":24,"q":"A device that touches only intact skin is which Spaulding class?","options":["Critical","Semi-critical","Non-critical","High-level"],"answer":2,"why":"Touching only intact skin makes a device non-critical. The tempting wrong pick is semi-critical — semi-critical devices touch mucous membranes or non-intact skin."},{"id":"CL-13","section":"Cleaning & Decontamination","fact":24,"q":"Non-critical devices need what?","options":["Sterilization","High-level disinfection","Cleaning plus low-level disinfection","Nothing at all"],"answer":2,"why":"Non-critical devices need cleaning plus low-level disinfection. The tempting wrong pick is high-level disinfection — that is the minimum for semi-critical devices, not non-critical ones."},{"id":"CL-14","section":"Cleaning & Decontamination","fact":24,"q":"A blood pressure cuff is which Spaulding class?","options":["Critical","Semi-critical","Non-critical","Sterile"],"answer":2,"why":"A blood pressure cuff touches only intact skin, so it is non-critical. The tempting wrong pick is semi-critical — semi-critical devices touch mucous membranes or non-intact skin."},{"id":"CL-15","section":"Cleaning & Decontamination","fact":24,"q":"A stethoscope is which Spaulding class?","options":["Critical","Semi-critical","Non-critical","High-level"],"answer":2,"why":"A stethoscope touches only intact skin, so it is non-critical. The tempting wrong pick is semi-critical — semi-critical is for devices that touch mucous membranes."},{"id":"CL-16","section":"Cleaning & Decontamination","fact":24,"q":"Which class of device must be sterilized?","options":["Semi-critical","Non-critical","Critical","All three classes"],"answer":2,"why":"Only critical devices must be sterilized. The tempting wrong pick is \"all three classes\" — semi-critical devices need high-level disinfection at minimum, and non-critical devices need cleaning plus low-level disinfection."},{"id":"CL-17","section":"Cleaning & Decontamination","fact":24,"q":"An endoscope touches mucous membranes. What is the minimum it must get?","options":["Sterilization","High-level disinfection","Low-level disinfection","Cleaning only"],"answer":1,"why":"An endoscope is semi-critical, and semi-critical devices need at least high-level disinfection. The tempting wrong pick is sterilization — sterilization is required for critical devices, not semi-critical ones."},{"id":"CL-18","section":"Cleaning & Decontamination","fact":24,"q":"Why does the Spaulding classification matter in sterile processing?","options":["It decides how much a device costs","It decides how a device must be cleaned","It decides who may use a device","It decides how long a device lasts"],"answer":1,"why":"Spaulding sorts devices by what they touch, and that decides how they must be cleaned. The tempting wrong pick is \"how much a device costs\" — cost has nothing to do with the classification."},{"id":"CL-19","section":"Cleaning & Decontamination","fact":10,"q":"How many of the 400 hands-on hours must be in decontamination?","options":["16 hours","24 hours","120 hours","400 hours"],"answer":2,"why":"Decontamination requires 120 of the 400 hours. The tempting wrong pick is 24 hours — that is the amount for storage and distribution, not decontamination."},{"id":"CL-20","section":"Cleaning & Decontamination","fact":10,"q":"A tech has finished 90 hours in decontamination. How many more decontamination hours does she need for full certification?","options":["10 hours","30 hours","120 hours","210 hours"],"answer":1,"why":"Decontamination needs 120 hours total, and 120 minus 90 is 30. The tempting wrong pick is 120 hours — that is the total required, not the amount still left."},{"id":"CL-21","section":"Cleaning & Decontamination","fact":1,"q":"Which of these is part of a sterile processing technician's job?","options":["Cleaning surgical instruments","Operating on patients","Prescribing medicine","Reading X-rays"],"answer":0,"why":"A sterile processing technician cleans, inspects, assembles, packages, sterilizes, stores and sends out instruments and equipment. The tempting wrong pick is \"operating on patients\" — that is the surgeon's job, not the tech's."},{"id":"PP-01","section":"Preparation & Packaging","fact":10,"q":"How many of the 400 hands-on hours must be in preparing and packaging?","options":["16 hours","24 hours","120 hours","400 hours"],"answer":2,"why":"Preparing and packaging requires 120 of the 400 hours. The tempting wrong pick is 24 hours — that is the amount for storage and distribution, not preparing and packaging."},{"id":"PP-02","section":"Preparation & Packaging","fact":10,"q":"A tech has finished 60 hours in preparing and packaging. How many more does she need?","options":["60 hours","120 hours","180 hours","240 hours"],"answer":0,"why":"Preparing and packaging needs 120 hours total, and 120 minus 60 is 60. The tempting wrong pick is 120 hours — that is the total required, not the amount still left."},{"id":"PP-07","section":"Preparation & Packaging","fact":1,"q":"After inspecting instruments and before sterilizing them, what does the tech do?","options":["Sends them straight to the operating room","Assembles and packages them","Stores them for a month","Cleans them again"],"answer":1,"why":"The workflow is clean, inspect, assemble, package, sterilize, store, send out — so after inspection comes assembly and packaging. The tempting wrong pick is \"sends them straight to the operating room\" — instruments must be packaged and sterilized first."},{"id":"PP-08","section":"Preparation & Packaging","fact":1,"q":"Which is the correct order for these three steps?","options":["Sterilize, clean, package","Clean, package, sterilize","Package, sterilize, clean","Sterilize, package, clean"],"answer":1,"why":"The correct order is clean, then package, then sterilize. The tempting wrong pick is \"sterilize, clean, package\" — sterilizing before cleaning would trap soil on the instruments."},{"id":"PP-18","section":"Preparation & Packaging","fact":1,"q":"Which step comes right before sterilization in the workflow?","options":["Cleaning","Packaging","Storage","Sending out"],"answer":1,"why":"The workflow is clean, inspect, assemble, package, sterilize, store, send out — packaging comes right before sterilization. The tempting wrong pick is cleaning — cleaning comes at the start, before inspection and packaging."},{"id":"PP-19","section":"Preparation & Packaging","fact":1,"q":"Which step comes right after cleaning in the workflow?","options":["Sterilization","Storage","Inspection","Sending out"],"answer":2,"why":"After cleaning comes inspection, then assembly and packaging. The tempting wrong pick is sterilization — instruments are inspected, assembled and packaged before they are sterilized."},{"id":"PP-20","section":"Preparation & Packaging","fact":1,"q":"After sterilizing and storing instruments, what does the department do with them?","options":["Throws them away","Sends them out for the next patient","Cleans them again","Stores them forever"],"answer":1,"why":"The department stores instruments and then sends them out so they are safe for the next patient. The tempting wrong pick is \"cleans them again\" — cleaning happens at the start of the cycle, not after sterilization."},{"id":"PP-03","section":"Preparation & Packaging","fact":35,"q":"A prep-area thermometer reads 65°F. Is the area in the right temperature range?","options":["Yes, 65°F is in range","No, it is below the 68–73°F range","Yes, any temperature under 80°F is fine","No, it is above the range"],"answer":1,"why":"The prep/pack area is kept at 68–73°F (20–23°C), so 65°F is below range. The tempting wrong pick is \"yes, any temperature under 80°F is fine\" — the range has a lower limit too. Note: this number comes from a prep-site study guide, not a CDC document."},{"id":"PP-04","section":"Preparation & Packaging","fact":35,"q":"The prep-area humidity reads 65%. Is that allowed?","options":["Yes, humidity does not matter","No, it must be no higher than 60%","Yes, up to 90% is allowed","No, it must be exactly 50%"],"answer":1,"why":"Relative humidity in the prep/pack area must be no higher than 60%, so 65% is too high. The tempting wrong pick is \"up to 90% is allowed\" — 90% is far above the limit."},{"id":"PP-05","section":"Preparation & Packaging","fact":35,"q":"Air is flowing INTO the prep area from the hallway. Is that right?","options":["Yes, air should flow in","No, positive pressure means air flows out","Yes, air direction does not matter","No, the area should have no air flow at all"],"answer":1,"why":"The prep/pack area uses positive air pressure, so air flows out and dust stays out. The tempting wrong pick is \"air should flow in\" — air flowing in would bring dust in with it."},{"id":"PP-06","section":"Preparation & Packaging","fact":35,"q":"Which kind of air pressure does the prep/pack area use?","options":["Negative pressure","Positive pressure","No pressure control","The same as the outside air"],"answer":1,"why":"The prep/pack area uses positive air pressure so air flows out and dust stays out. The tempting wrong pick is negative pressure — negative pressure pulls air in, which is the opposite of what is wanted."},{"id":"PP-09","section":"Preparation & Packaging","fact":26,"q":"Immediate-use steam sterilization (IUSS) skips which two steps?","options":["Cleaning and inspection","Drying and packaging","Sterilization and storage","Testing and labelling"],"answer":1,"why":"IUSS skips drying and packaging, so the item must go straight to the patient. The tempting wrong pick is \"cleaning and inspection\" — IUSS does not skip cleaning; it skips drying and packaging."},{"id":"PP-10","section":"Preparation & Packaging","fact":26,"q":"An item sterilized by IUSS must go where?","options":["Into storage for later","Straight to the patient","Back to decontamination","Into a tray for tomorrow"],"answer":1,"why":"An IUSS item skips drying and packaging, so it must go straight to the patient. The tempting wrong pick is \"into storage for later\" — IUSS items must never be stored."},{"id":"PP-11","section":"Preparation & Packaging","fact":26,"q":"Can an item sterilized by IUSS be stored for later use?","options":["Yes, for up to 30 days","Yes, if it is packaged first","No, it must never be stored","Yes, but only overnight"],"answer":2,"why":"IUSS must never be stored — the item goes straight to the patient. The tempting wrong pick is \"yes, if it is packaged first\" — IUSS skips packaging entirely, so there is no packaged item to store."},{"id":"PP-12","section":"Preparation & Packaging","fact":27,"q":"A sterile pack has a tear in it. Is it still sterile?","options":["Yes, a small tear does not matter","No, a tear breaks sterility","Yes, as long as it is still dry","No, but only if the tear is large"],"answer":1,"why":"Sterility is event-related — a tear is an event that breaks it. The tempting wrong pick is \"a small tear does not matter\" — any tear breaks sterility, whatever its size."},{"id":"PP-13","section":"Preparation & Packaging","fact":27,"q":"A sterile pack was dropped on the floor. Is it still sterile?","options":["Yes, dropping does not affect sterility","No, a drop breaks sterility","Yes, as long as it was not opened","No, but only if it landed face down"],"answer":1,"why":"Sterility is event-related, and a drop is one of the events that breaks it. The tempting wrong pick is \"as long as it was not opened\" — an unopened pack that was dropped is still not sterile."},{"id":"PP-14","section":"Preparation & Packaging","fact":27,"q":"A sterile pack touched a non-sterile surface. Is it still sterile?","options":["Yes, a light touch does not matter","No, touching a non-sterile surface breaks sterility","Yes, as long as it was only touched once","No, but only if the surface was wet"],"answer":1,"why":"Sterility is event-related, and touching a non-sterile surface is one of the events that breaks it. The tempting wrong pick is \"a light touch does not matter\" — any contact with a non-sterile surface breaks sterility."},{"id":"PP-15","section":"Preparation & Packaging","fact":27,"q":"How long does a sterile pack stay sterile?","options":["30 days, then it expires","Until something happens to it — a tear, wetness, a drop, or touching a non-sterile surface","One week","Forever, no matter what"],"answer":1,"why":"Sterility is event-related, not time-related — a pack stays sterile until an event breaks it. The tempting wrong pick is \"30 days, then it expires\" — there is no fixed 30-day rule in modern practice."},{"id":"PP-16","section":"Preparation & Packaging","fact":27,"q":"Is there a fixed \"expires in 30 days\" rule for sterile packs in modern practice?","options":["Yes, every pack expires after 30 days","No — sterility is event-related, not time-related","Yes, but only for paper packs","No, packs expire after 7 days instead"],"answer":1,"why":"Modern practice is event-related — a pack stays sterile until something happens to it. The tempting wrong pick is \"every pack expires after 30 days\" — some hospitals still keep a date as a backup, but it is not the rule."},{"id":"PP-17","section":"Preparation & Packaging","fact":27,"q":"Some hospitals still put a date on sterile packs. Is that date the rule, or a backup?","options":["It is the rule — the date decides sterility","It is a backup — the rule is event-related sterility","It is the rule for plastic packs only","It is required by the CDC"],"answer":1,"why":"The rule is event-related sterility; a date on the pack is only a backup some hospitals keep. The tempting wrong pick is \"the date decides sterility\" — what decides sterility is whether an event (tear, wetness, drop) has happened."},{"id":"PP-21","section":"Preparation & Packaging","fact":25,"q":"A tray comes out of the sterilizer wet. What is one likely cause?","options":["The sterilizer ran too hot","Overloading the sterilizer","Using distilled water","Running the Bowie-Dick test"],"answer":1,"why":"Overloading the sterilizer is a known cause of wet packs (cold trays on cold surfaces is another). The tempting wrong pick is \"the sterilizer ran too hot\" — heat does not cause wet packs; overloading does."},{"id":"ST-01","section":"Sterilization Process","fact":19,"q":"What are the four parameters of steam sterilization?","options":["Steam, pressure, temperature, and time","Steam, water, soap, and time","Pressure, heat, light, and time","Steam, pressure, humidity, and weight"],"answer":0,"why":"Steam sterilization depends on steam, pressure, temperature, and time. The tempting wrong pick is \"steam, water, soap, and time\" — soap and water are for cleaning, not for the steam cycle itself."},{"id":"ST-02","section":"Sterilization Process","fact":19,"q":"Does the pressure itself kill germs in a steam sterilizer?","options":["Yes, pressure is what kills the germs","No — pressure raises the boiling point so the steam can reach the right temperature","Yes, but only in gravity sterilizers","No, pressure does nothing at all"],"answer":1,"why":"Pressure itself does not kill — it raises the boiling point so the steam can reach the right temperature. The tempting wrong pick is \"pressure is what kills the germs\" — it is the hot steam that kills, and pressure is what lets the steam get hot enough."},{"id":"ST-03","section":"Sterilization Process","fact":20,"q":"For wrapped supplies in a gravity displacement sterilizer, what temperature and time does the CDC recognise as a minimum?","options":["132°C (270°F) for 4 minutes","121°C (250°F) for 30 minutes","121°C (250°F) for 4 minutes","132°C (270°F) for 30 minutes"],"answer":1,"why":"The CDC minimum for wrapped supplies in a gravity sterilizer is 121°C (250°F) for 30 minutes. The tempting wrong pick is 132°C for 4 minutes — that is the prevacuum minimum, not the gravity minimum."},{"id":"ST-04","section":"Sterilization Process","fact":20,"q":"For wrapped supplies in a prevacuum sterilizer, what temperature and time does the CDC recognise as a minimum?","options":["121°C (250°F) for 30 minutes","132°C (270°F) for 4 minutes","132°C (270°F) for 30 minutes","121°C (250°F) for 4 minutes"],"answer":1,"why":"The CDC minimum for a prevacuum sterilizer is 132°C (270°F) for 4 minutes. The tempting wrong pick is 121°C for 30 minutes — that is the gravity minimum, not the prevacuum minimum."},{"id":"ST-05","section":"Sterilization Process","fact":20,"q":"121°C is what temperature in Fahrenheit?","options":["200°F","250°F","270°F","300°F"],"answer":1,"why":"121°C is 250°F — the gravity sterilizer temperature. The tempting wrong pick is 270°F — that is 132°C, the prevacuum temperature."},{"id":"ST-06","section":"Sterilization Process","fact":26,"q":"Immediate-use steam sterilization (IUSS) runs at what temperature?","options":["100–110°C","121°C","132–135°C","150–160°C"],"answer":2,"why":"IUSS runs at 132–135°C. The tempting wrong pick is 121°C — that is the gravity sterilizer temperature, not the IUSS temperature."},{"id":"ST-07","section":"Sterilization Process","fact":25,"q":"A tray comes out of the sterilizer wet. Is it sterile?","options":["Yes, wet packs are still sterile","No, a wet pack is not sterile and must be reprocessed","Yes, as long as it was a prevacuum cycle","No, but it can be dried and used"],"answer":1,"why":"A wet pack is not sterile and must be reprocessed. The tempting wrong pick is \"it can be dried and used\" — a wet pack must go through reprocessing, not just drying."},{"id":"ST-08","section":"Sterilization Process","fact":20,"q":"For porous loads, a steam-flush pulsing cycle runs at what temperature and time?","options":["121°C for 30 minutes","132–135°C for 3–4 minutes","132°C for 30 minutes","121°C for 4 minutes"],"answer":1,"why":"Steam-flush pulsing for porous loads runs at 132–135°C for 3–4 minutes. The tempting wrong pick is 121°C for 30 minutes — that is the gravity cycle for wrapped supplies, not the steam-flush pulsing cycle."},{"id":"ST-09","section":"Sterilization Process","fact":21,"q":"How often is the Bowie-Dick test run?","options":["Once a week","Every day the prevacuum sterilizer is used, before the first load","Once a month","Only when a load fails"],"answer":1,"why":"The Bowie-Dick test is run every day the prevacuum sterilizer is used, before the first load. The tempting wrong pick is \"once a week\" — weekly is the biological indicator minimum, not the Bowie-Dick schedule."},{"id":"ST-10","section":"Sterilization Process","fact":21,"q":"The Bowie-Dick test is only for which kind of sterilizer?","options":["Gravity sterilizers","Prevacuum (dynamic-air-removal) sterilizers","Both gravity and prevacuum sterilizers","Ethylene oxide sterilizers"],"answer":1,"why":"The Bowie-Dick test is only for prevacuum (dynamic-air-removal) sterilizers. The tempting wrong pick is \"both gravity and prevacuum\" — gravity sterilizers do not use the Bowie-Dick test."},{"id":"ST-11","section":"Sterilization Process","fact":21,"q":"Does a gravity sterilizer use a Bowie-Dick test?","options":["Yes, every day","No, gravity sterilizers do not use it","Yes, but only once a week","Yes, but only for implant loads"],"answer":1,"why":"The Bowie-Dick test is only for prevacuum sterilizers — gravity sterilizers do not use it. The tempting wrong pick is \"yes, every day\" — daily Bowie-Dick testing is a prevacuum rule, not a gravity rule."},{"id":"ST-12","section":"Sterilization Process","fact":21,"q":"The Bowie-Dick test is run in what kind of chamber?","options":["A full chamber","An otherwise empty chamber","A chamber full of implant loads","A chamber with wet packs"],"answer":1,"why":"The Bowie-Dick test is run in an otherwise empty chamber, before the first load. The tempting wrong pick is \"a full chamber\" — the test checks air removal, and it must run in an empty chamber."},{"id":"ST-13","section":"Sterilization Process","fact":21,"q":"The Bowie-Dick test fails. What do you do?","options":["Run the first load anyway","Do not use the sterilizer until it is fixed and passes again","Run the test again next week","Use the sterilizer only for non-critical items"],"answer":1,"why":"If the Bowie-Dick test fails, do not use the sterilizer until it is fixed and passes again. The tempting wrong pick is \"run the first load anyway\" — a failed test means the sterilizer cannot be trusted to remove air properly."},{"id":"ST-14","section":"Sterilization Process","fact":21,"q":"What does the Bowie-Dick test check?","options":["Whether the cycle killed germs","Whether the sterilizer removes air properly","Whether the water is clean","Whether the instruments are dry"],"answer":1,"why":"The Bowie-Dick test checks whether the sterilizer removes air properly. The tempting wrong pick is \"whether the cycle killed germs\" — that is what the biological indicator checks, not the Bowie-Dick test."},{"id":"ST-15","section":"Sterilization Process","fact":22,"q":"Which routine check proves the cycle actually killed germs?","options":["The Bowie-Dick test","The biological indicator (spore test)","The chemical indicator","The temperature printout"],"answer":1,"why":"The biological indicator (spore test) is the only routine check that proves the cycle actually killed germs. The tempting wrong pick is the Bowie-Dick test — that checks whether the sterilizer removes air properly, not whether germs were killed."},{"id":"ST-16","section":"Sterilization Process","fact":22,"q":"Which organism's spores are used in a steam biological indicator?","options":["Staphylococcus aureus","Geobacillus stearothermophilus","Escherichia coli","Pseudomonas aeruginosa"],"answer":1,"why":"The steam biological indicator uses spores of Geobacillus stearothermophilus. The tempting wrong pick is Staphylococcus aureus — that is a common germ, but it is not the spore used in the steam biological indicator."},{"id":"ST-17","section":"Sterilization Process","fact":22,"q":"How often must a biological indicator be run at minimum?","options":["Every day","At least weekly","Once a month","Only for implant loads"],"answer":1,"why":"A biological indicator is run at least weekly. The tempting wrong pick is \"every day\" — daily is the Bowie-Dick schedule, not the biological indicator minimum."},{"id":"ST-18","section":"Sterilization Process","fact":22,"q":"A biological indicator must be run in every load that contains what?","options":["A wet pack","An implant","A retractor","A basin"],"answer":1,"why":"A biological indicator is run in every load that contains an implant. The tempting wrong pick is \"a wet pack\" — wet packs must be reprocessed, but the every-load biological indicator rule is for implant loads."},{"id":"ST-19","section":"Sterilization Process","fact":22,"q":"A biological indicator comes back positive (failed). What happens to the load?","options":["The load is fine — a positive result means it worked","The whole load is treated as non-sterile and recalled","Only the top tray is recalled","The load is re-run without a biological indicator"],"answer":1,"why":"A positive (failed) biological indicator means the whole load is treated as non-sterile and recalled. The tempting wrong pick is \"a positive result means it worked\" — a positive result means the spores survived, so the cycle failed."},{"id":"ST-20","section":"Sterilization Process","fact":23,"q":"Implant loads are held (quarantined) until when?","options":["Until the Bowie-Dick test is run","Until the biological indicator result is read","Until the next day's first load","Until the instruments are dry"],"answer":1,"why":"Implant loads are held until the biological indicator result is read — usually 24 or 48 hours. The tempting wrong pick is \"until the Bowie-Dick test is run\" — the Bowie-Dick test checks air removal, not whether the implant load is sterile."},{"id":"ST-21","section":"Sterilization Process","fact":26,"q":"Can immediate-use steam sterilization (IUSS) be used for an implant?","options":["Yes, implants are fine in IUSS","Yes, but only in a prevacuum cycle","No, IUSS must never be used for implants","Yes, if the implant is held for 24 hours first"],"answer":2,"why":"IUSS must never be used for implants. The tempting wrong pick is \"yes, if the implant is held for 24 hours first\" — holding does not make IUSS safe for implants; IUSS is only for an urgent, unplanned need during a case in progress."},{"id":"DC-01","section":"Departmental","fact":2,"q":"What does CRCST stand for?","options":["Certified Registered Central Service Technician","Certified Reprocessing and Cleaning Service Technician","Central Registered Clinical Sterilization Technician","Certified Room Cleaning and Sterilization Technician"],"answer":0,"why":"CRCST means Certified Registered Central Service Technician. The tempting wrong pick is \"Certified Reprocessing and Cleaning Service Technician\" — it sounds close, but the real name is Central Service Technician."},{"id":"DC-02","section":"Departmental","fact":2,"q":"What does HSPA stand for?","options":["Hospital Sterilization and Packaging Association","Healthcare Sterile Processing Association","Health and Safety Processing Association","Hospital Supply and Processing Association"],"answer":1,"why":"HSPA is the Healthcare Sterile Processing Association. The tempting wrong pick is \"Hospital Sterilization and Packaging Association\" — close words, wrong name."},{"id":"DC-03","section":"Departmental","fact":2,"q":"HSPA was called what until 2023?","options":["CBSPD","IAHCSMM","ANAB","NCCA"],"answer":1,"why":"HSPA was called IAHCSMM until 2023 — older posts say IAHCSMM, and it is the same organisation. The tempting wrong pick is CBSPD — that is a different certifying body (it runs the CSPDT exam), not the old name of HSPA."},{"id":"DC-04","section":"Departmental","fact":3,"q":"The CRCST certification is accredited by which two bodies?","options":["ANAB and NCCA","CBSPD and HSPA","CDC and FDA","IAHCSMM and CBSPD"],"answer":0,"why":"CRCST is accredited by ANAB and NCCA. The tempting wrong pick is \"CDC and FDA\" — those are government agencies, not the accrediting bodies for this certification."},{"id":"DC-05","section":"Departmental","fact":4,"q":"How many CRCST holders did HSPA count at the end of 2025?","options":["12,000","25,000","54,525","100,000"],"answer":2,"why":"HSPA counted 54,525 CRCST holders at the end of 2025. The tempting wrong pick is 25,000 — a round guess that is less than half the real count."},{"id":"DC-06","section":"Departmental","fact":5,"q":"What is the exam fee per attempt?","options":["$25","$50","$140","$400"],"answer":2,"why":"The exam fee is $140 per attempt. The tempting wrong pick is $25 — that is only the non-refundable application fee inside the $140, not the whole exam fee."},{"id":"DC-07","section":"Departmental","fact":5,"q":"You fail the exam and want to retest. What does it cost, and how long must you wait?","options":["$25 and 1 week","Another $140 and 6 weeks","$50 and 2 weeks","Nothing — retakes are free"],"answer":1,"why":"A retake is another $140, and you must wait 6 weeks after a failed attempt. The tempting wrong pick is \"nothing — retakes are free\" — every attempt costs $140."},{"id":"DC-08","section":"Departmental","fact":6,"q":"How many questions are on the exam, and how many count toward your score?","options":["100 questions, all 100 count","150 questions, 125 count","125 questions, 100 count","200 questions, 150 count"],"answer":1,"why":"The exam has 150 multiple-choice questions, and only 125 count — the other 25 are pretest questions. The tempting wrong pick is \"150 questions, all 150 count\" — 25 of them are unscored pretest questions."},{"id":"DC-09","section":"Departmental","fact":6,"q":"Can you tell which exam questions are the unscored pretest questions?","options":["Yes, they are marked","No, they are mixed in at random and you cannot tell which ones they are","Yes, they are always the last 25","Yes, they are always the first 25"],"answer":1,"why":"The 25 pretest questions are mixed in at random and you cannot tell which ones they are — so you must answer every question. The tempting wrong pick is \"they are always the last 25\" — there is no fixed position for them."},{"id":"DC-10","section":"Departmental","fact":7,"q":"Where is the CRCST exam taken?","options":["Online at home","At a Prometric test center, in person only","At your hospital","By mail"],"answer":1,"why":"The exam is on a computer at a Prometric test center, in person only — there is no online exam. The tempting wrong pick is \"online at home\" — there is no online version of this exam."},{"id":"DC-11","section":"Departmental","fact":7,"q":"During the exam, can you mark questions and go back to them?","options":["No, once you answer you cannot go back","Yes, you can mark questions and go back to them","Only the pretest questions","Only in the first hour"],"answer":1,"why":"You can mark questions and go back to them during the exam. The tempting wrong pick is \"once you answer you cannot go back\" — the exam lets you mark and return to questions."},{"id":"DC-12","section":"Departmental","fact":8,"q":"After HSPA approves your application, how many days do you have to take the exam?","options":["30 days","60 days","120 days","365 days"],"answer":2,"why":"After approval you have 120 days to take the exam. The tempting wrong pick is 30 days — that is far shorter than the real window."},{"id":"DC-13","section":"Departmental","fact":9,"q":"Does HSPA publish a passing percentage for the CRCST exam?","options":["Yes, 70%","Yes, 80%","No — HSPA does not publish a passing percentage; the result is pass or fail only","Yes, 60%"],"answer":2,"why":"HSPA does not publish a passing percentage and does not give percentage scores — a panel of experts sets the passing point for each exam form. The tempting wrong pick is \"yes, 70%\" — 70% is only a practice-test study benchmark, not an official HSPA pass mark. Never write \"you need 70% to pass.\""},{"id":"DC-14","section":"Departmental","fact":9,"q":"Practice-test sites use what as a study benchmark for the CRCST?","options":["50% correct","70% correct (88 of the 125 scored questions)","90% correct","100% correct"],"answer":1,"why":"Practice-test sites use 70% correct (88 of the 125 scored questions) as a study benchmark. The tempting wrong pick is 90% correct — that is far above the benchmark prep sites use. Remember: this is a study benchmark, NOT an official HSPA pass mark."},{"id":"DC-15","section":"Departmental","fact":14,"q":"The three biggest exam domains are each worth 21%. Together, how much of the exam are they?","options":["21%","42%","63%","100%"],"answer":2,"why":"Cleaning/Decontamination (21%) + Preparation/Packaging (21%) + Sterilization Process (21%) add up to 63% of the exam. The tempting wrong pick is 42% — that is only two of the three domains added together."},{"id":"SS-01","section":"Storage & Transport","fact":10,"q":"How many of the 400 hands-on hours must be in storage and distribution?","options":["120 hours","16 hours","24 hours","400 hours"],"answer":2,"why":"Storage and distribution requires 24 of the 400 hours. The tempting wrong pick is 120 hours — that is the amount for decontamination, preparing/packaging, and sterilization, not storage and distribution."},{"id":"SS-02","section":"Storage & Transport","fact":10,"q":"A tech has finished 20 hours in storage and distribution. How many more does she need?","options":["4 hours","24 hours","100 hours","120 hours"],"answer":0,"why":"Storage and distribution needs 24 hours total, and 24 minus 20 is 4. The tempting wrong pick is 24 hours — that is the total required, not the amount still left."},{"id":"SS-03","section":"Storage & Transport","fact":27,"q":"Sterility is event-related, not time-related. What does that mean?","options":["A pack stays sterile for exactly 30 days","A pack stays sterile until something happens to it — a tear, wetness, a drop, or touching a non-sterile surface","A pack is sterile forever no matter what","A pack is sterile only on the day it was sterilized"],"answer":1,"why":"Event-related means a pack stays sterile until an event breaks it. The tempting wrong pick is \"exactly 30 days\" — there is no fixed 30-day rule in modern practice."},{"id":"SS-04","section":"Storage & Transport","fact":27,"q":"A stored pack has a tear in it. Is it still sterile?","options":["Yes, a small tear does not matter","No, a tear breaks sterility","Yes, as long as it is still dry","No, but only if the tear is on the outside"],"answer":1,"why":"A tear is one of the events that breaks sterility. The tempting wrong pick is \"a small tear does not matter\" — any tear breaks sterility, whatever its size."},{"id":"SS-05","section":"Storage & Transport","fact":27,"q":"A stored pack gets wet. Is it still sterile?","options":["Yes, wet packs are still sterile","No, wetness breaks sterility","Yes, as long as it dries out","No, but only if it was wet for more than an hour"],"answer":1,"why":"Wetness is one of the events that breaks sterility — a wet pack is not sterile. The tempting wrong pick is \"as long as it dries out\" — drying does not restore sterility; the pack must be reprocessed."},{"id":"SS-06","section":"Storage & Transport","fact":27,"q":"Is there a fixed expiry date rule for sterile packs in modern practice?","options":["Yes, every pack expires after 30 days","No — sterility is event-related, not time-related","Yes, every pack expires after 7 days","No, packs never expire under any circumstances"],"answer":1,"why":"Modern practice is event-related — there is no fixed expiry rule. The tempting wrong pick is \"every pack expires after 30 days\" — some hospitals still keep a date as a backup, but it is not the rule."},{"id":"SS-07","section":"Storage & Transport","fact":23,"q":"When can an implant load be released from quarantine?","options":["As soon as the sterilizer cycle finishes","After the biological indicator result is read","After the Bowie-Dick test is run","After 6 weeks"],"answer":1,"why":"Implant loads are held (quarantined) until the biological indicator result is read. The tempting wrong pick is \"as soon as the cycle finishes\" — the load must wait for the biological indicator result, usually 24 or 48 hours."},{"id":"SS-08","section":"Storage & Transport","fact":23,"q":"How long is an implant load usually held before its biological indicator result is read?","options":["1 hour","24 or 48 hours","6 weeks","120 days"],"answer":1,"why":"Implant loads are usually held 24 or 48 hours until the biological indicator result is read. The tempting wrong pick is 6 weeks — that is the wait after a failed exam attempt, not an implant hold time."},{"id":"SS-09","section":"Storage & Transport","fact":23,"q":"How can an implant load be released faster than 24 or 48 hours?","options":["By skipping the biological indicator","By using rapid-readout biological indicators","By running the Bowie-Dick test twice","By storing the load at a higher temperature"],"answer":1,"why":"Rapid-readout indicators give the biological indicator result faster, so the hold is shorter. The tempting wrong pick is \"by skipping the biological indicator\" — the biological indicator result is exactly what the hold is waiting for, so it cannot be skipped."},{"id":"PD-01","section":"Professional Development","fact":15,"q":"How often does CRCST certification renew, and how many continuing education (CE) credits are needed each time?","options":["Every 5 years, 50 credits","Every year, 12 CE credits","Every 2 years, 24 credits","Never — certification lasts for life"],"answer":1,"why":"CRCST renews every year with 12 continuing education credits. The tempting wrong pick is \"every 5 years\" — 5 years is the window for the 400 hands-on hours, not the renewal period."},{"id":"PD-02","section":"Professional Development","fact":15,"q":"What is the CRCST renewal fee?","options":["$140","$25","$50 ($60 with HSPA membership)","$400"],"answer":2,"why":"Renewal costs $50, or $60 with HSPA membership. The tempting wrong pick is $140 — that is the exam fee per attempt, not the renewal fee."},{"id":"PD-03","section":"Professional Development","fact":15,"q":"CRCST renews every year. What else is required besides the fee?","options":["Another 400 hours","12 continuing education (CE) credits","Retaking the exam","A new application"],"answer":1,"why":"Renewal needs 12 CE credits per year plus the fee. The tempting wrong pick is \"another 400 hours\" — the 400 hours are for the first certification, not for yearly renewal."},{"id":"PD-04","section":"Professional Development","fact":36,"q":"Candidates who pass on the first try usually study for how long?","options":["1 week","4–8 weeks, 1–2 hours a day","1 year","6 months full-time"],"answer":1,"why":"First-try passers usually study 4–8 weeks at 1–2 hours a day. The tempting wrong pick is \"1 week\" — one week is far too short for most candidates."},{"id":"PD-05","section":"Professional Development","fact":36,"q":"A candidate has little hands-on experience. How long should she plan to study?","options":["1 week","4–8 weeks","8–12 weeks","2 days"],"answer":2,"why":"With less hands-on experience, plan 8–12 weeks. The tempting wrong pick is 4–8 weeks — that is the usual time for candidates who already have hands-on experience."},{"id":"PD-06","section":"Professional Development","fact":16,"q":"What is the US median pay for the job group \"Medical Equipment Preparers\" (BLS, May 2025)?","options":["$33,000 a year","$47,700 a year ($22.93 an hour)","$69,950 a year","$16 an hour"],"answer":1,"why":"The BLS median for the group is $47,700 a year, $22.93 an hour. The tempting wrong pick is $16 an hour — that is entry-level starting pay, not the median. Note: this BLS group covers sterile processing plus related equipment jobs — it is not sterile-only."},{"id":"PD-07","section":"Professional Development","fact":17,"q":"What do entry-level techs (0–1 year) typically earn?","options":["$25 an hour","$16–$20 an hour ($33,000–$42,000 a year)","$22.93 an hour","$69,950 a year"],"answer":1,"why":"Entry-level techs typically earn $16–$20 an hour. The tempting wrong pick is $25 an hour — that is what a certified tech with 1–3 years typically earns, not a beginner. Never post \"$25 an hour starting pay.\""},{"id":"PD-08","section":"Professional Development","fact":18,"q":"Certified techs make on average about how much more per hour than uncertified techs?","options":["About $0.50 more","About $1.50 more","About $5.00 more","About $10.00 more"],"answer":1,"why":"Certified techs make on average about $1.50 more per hour than uncertified techs. The tempting wrong pick is $5.00 more — the claimed gap is about $1.50, not $5.00."},{"id":"PC-01","section":"Patient Care Equipment","fact":24,"q":"An endoscope is which Spaulding class, and what must it get at minimum?","options":["Critical — sterilization","Semi-critical — at least high-level disinfection","Non-critical — cleaning plus low-level disinfection","Critical — low-level disinfection"],"answer":1,"why":"An endoscope touches mucous membranes, so it is semi-critical and needs at least high-level disinfection. The tempting wrong pick is \"critical — sterilization\" — critical is for devices that enter sterile tissue or the bloodstream."},{"id":"PC-02","section":"Patient Care Equipment","fact":24,"q":"A laryngoscope blade is which Spaulding class, and what must it get at minimum?","options":["Critical — sterilization","Semi-critical — at least high-level disinfection","Non-critical — cleaning plus low-level disinfection","Semi-critical — low-level disinfection"],"answer":1,"why":"A laryngoscope blade touches mucous membranes, so it is semi-critical and needs at least high-level disinfection. The tempting wrong pick is \"non-critical — cleaning plus low-level disinfection\" — non-critical is only for devices that touch intact skin."},{"id":"PC-03","section":"Patient Care Equipment","fact":24,"q":"Breathing equipment is which Spaulding class, and what must it get at minimum?","options":["Critical — sterilization","Semi-critical — at least high-level disinfection","Non-critical — cleaning plus low-level disinfection","Critical — high-level disinfection"],"answer":1,"why":"Breathing equipment touches mucous membranes, so it is semi-critical and needs at least high-level disinfection. The tempting wrong pick is \"critical — sterilization\" — breathing equipment does not enter sterile tissue or the bloodstream."},{"id":"PC-04","section":"Patient Care Equipment","fact":24,"q":"A blood pressure cuff is which Spaulding class, and what must it get at minimum?","options":["Critical — sterilization","Semi-critical — high-level disinfection","Non-critical — cleaning plus low-level disinfection","Non-critical — sterilization"],"answer":2,"why":"A blood pressure cuff touches only intact skin, so it is non-critical and needs cleaning plus low-level disinfection. The tempting wrong pick is \"semi-critical — high-level disinfection\" — semi-critical is for devices that touch mucous membranes or non-intact skin."},{"id":"PC-05","section":"Patient Care Equipment","fact":24,"q":"A stethoscope is which Spaulding class, and what must it get at minimum?","options":["Critical — sterilization","Semi-critical — high-level disinfection","Non-critical — cleaning plus low-level disinfection","Semi-critical — sterilization"],"answer":2,"why":"A stethoscope touches only intact skin, so it is non-critical and needs cleaning plus low-level disinfection. The tempting wrong pick is \"semi-critical — high-level disinfection\" — semi-critical is for devices that touch mucous membranes."}];
+
+const SECTIONS = [
+  {key:"Instrument ID", label:"Instrument ID"},
+  {key:"Cleaning & Decontamination", label:"Cleaning & Decontamination"},
+  {key:"Preparation & Packaging", label:"Preparation & Packaging"},
+  {key:"Sterilization Process", label:"Sterilization Process"},
+  {key:"Departmental", label:"Departmental"},
+  {key:"Storage & Transport", label:"Storage & Transport"},
+  {key:"Professional Development", label:"Professional Development"},
+  {key:"Patient Care Equipment", label:"Patient Care Equipment"}
+];
+const TIMED_MS = 3 * 60 * 60 * 1000; // 3 hours, the real exam pace
+
+/* ---------- storage (safe if the browser blocks it) ---------- */
+const store = {
+  get(k, d){ try { const v = localStorage.getItem("crcst_" + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem("crcst_" + k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem("crcst_" + k); } catch(e){} }
+};
+let misses = new Set(store.get("misses", []));
+function saveMisses(){ store.set("misses", Array.from(misses)); }
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+function el(tag, text, cls){
+  const n = document.createElement(tag);
+  if (text !== undefined && text !== null) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+function show(id){
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+function refreshHome(){
+  $("homeMisses").textContent = String(misses.size);
+  $("missesSub").textContent = misses.size === 0
+    ? "Nothing missed yet"
+    : misses.size + (misses.size === 1 ? " question" : " questions") + " to retry";
+  $("topStats").textContent = misses.size > 0 ? misses.size + " in misses deck" : "";
+}
+function fmtTime(ms){
+  if (ms < 0) ms = 0;
+  const s = Math.floor(ms / 1000);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  return h + ":" + String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+}
+
+/* ---------- home ---------- */
+$("btnStudy").addEventListener("click", renderStudyPicker);
+$("btnTimed").addEventListener("click", startTimed);
+$("btnMisses").addEventListener("click", startMisses);
+$("brandBtn").addEventListener("click", () => { refreshHome(); show("view-home"); });
+$("btnReset").addEventListener("click", () => {
+  if (!confirm("Clear all saved progress, including your misses deck?")) return;
+  ["misses", "study", "timed"].forEach(k => store.del(k));
+  misses = new Set();
+  refreshHome();
+});
+
+/* ---------- study picker ---------- */
+function renderStudyPicker(){
+  const list = $("sectionList");
+  list.innerHTML = "";
+  const saved = store.get("study", {});
+  SECTIONS.forEach(sec => {
+    const qs = QUESTIONS.filter(q => q.section === sec.key);
+    const b = el("button", null, "btn btn-ghost");
+    const resume = saved.section === sec.key && saved.idx > 0 && saved.idx < qs.length;
+    b.appendChild(el("span", sec.label + " — " + qs.length + " questions"));
+    if (resume) b.appendChild(el("span", "Resume at question " + (saved.idx + 1) + " of " + qs.length, "sub"));
+    b.addEventListener("click", () => startStudy(sec.key, resume ? saved.idx : 0));
+    list.appendChild(b);
+  });
+  const all = el("button", null, "btn");
+  all.appendChild(el("span", "All 150 questions"));
+  const resumeAll = saved.section === "All" && saved.idx > 0 && saved.idx < QUESTIONS.length;
+  if (resumeAll) all.appendChild(el("span", "Resume at question " + (saved.idx + 1) + " of 150", "sub"));
+  all.addEventListener("click", () => startStudy("All", resumeAll ? saved.idx : 0));
+  list.appendChild(all);
+  show("view-study");
+}
+$("btnStudyBack").addEventListener("click", () => { refreshHome(); show("view-home"); });
+
+/* ---------- shared quiz (study + misses) ---------- */
+let quiz = null; // {mode, title, list, idx, right, answered}
+function startStudy(sectionKey, startIdx){
+  const list = sectionKey === "All" ? QUESTIONS.slice()
+    : QUESTIONS.filter(q => q.section === sectionKey);
+  quiz = {mode:"study", section:sectionKey, list, idx:startIdx || 0, right:0, answered:false};
+  renderQuiz();
+}
+function startMisses(){
+  if (misses.size === 0){
+    alert("Nothing in your misses deck yet. Answer a question wrong in Study or the timed mock and it will show up here.");
+    return;
+  }
+  const list = QUESTIONS.filter(q => misses.has(q.id));
+  quiz = {mode:"misses", section:null, list, idx:0, right:0, answered:false};
+  renderQuiz();
+}
+function renderQuiz(){
+  const q = quiz.list[quiz.idx];
+  const total = quiz.list.length;
+  $("quizProgress").textContent = (quiz.mode === "misses" ? "Misses deck — " : "") +
+    "Question " + (quiz.idx + 1) + " of " + total;
+  $("quizQ").textContent = q.q;
+  const box = $("quizOpts");
+  box.innerHTML = "";
+  q.options.forEach((opt, i) => {
+    const b = el("button", null, "opt");
+    b.appendChild(el("span", "ABCD"[i], "key"));
+    b.appendChild(document.createTextNode(opt));
+    b.addEventListener("click", () => chooseOption(i, b));
+    box.appendChild(b);
+  });
+  $("quizFeedback").hidden = true;
+  $("btnQuizNext").hidden = true;
+  quiz.answered = false;
+  show("view-quiz");
+}
+function chooseOption(i, btn){
+  if (!quiz || quiz.answered) return;
+  quiz.answered = true;
+  const q = quiz.list[quiz.idx];
+  const opts = $("quizOpts").querySelectorAll(".opt");
+  opts.forEach(o => { o.disabled = true; });
+  const correct = i === q.answer;
+  if (correct){
+    quiz.right++;
+    misses.delete(q.id);
+  } else {
+    misses.add(q.id);
+  }
+  saveMisses();
+  opts[q.answer].classList.add("correct");
+  if (!correct) opts[i].classList.add("wrong");
+  const fb = $("quizFeedback");
+  fb.hidden = false;
+  fb.className = "feedback " + (correct ? "good" : "bad");
+  fb.innerHTML = "";
+  fb.appendChild(el("div", correct ? "Correct!" : "Not quite — the right answer is " + "ABCD"[q.answer] + ".", "verdict"));
+  fb.appendChild(el("p", q.why));
+  $("btnQuizNext").textContent = quiz.idx + 1 >= quiz.list.length ? "See results" : "Next";
+  $("btnQuizNext").hidden = false;
+  if (quiz.mode === "study") store.set("study", {section: quiz.section, idx: quiz.idx});
+}
+$("btnQuizNext").addEventListener("click", () => {
+  if (!quiz) return;
+  quiz.idx++;
+  if (quiz.idx >= quiz.list.length){ finishQuiz(); return; }
+  if (quiz.mode === "study") store.set("study", {section: quiz.section, idx: quiz.idx});
+  renderQuiz();
+});
+$("btnQuizQuit").addEventListener("click", () => { refreshHome(); show("view-home"); });
+function finishQuiz(){
+  if (quiz.mode === "study"){
+    store.set("study", {section: quiz.section, idx: 0});
+    $("sectionScore").textContent = "You got " + quiz.right + " of " + quiz.list.length + " right";
+    $("sectionNote").textContent = "Wrong answers were added to your misses deck.";
+    const again = $("btnSectionAgain");
+    again.onclick = () => startStudy(quiz.section, 0);
+    refreshHome();
+    show("view-section-done");
+  } else {
+    const left = misses.size;
+    $("deckScore").textContent = left === 0
+      ? "Deck clear — you got them all right!"
+      : "You got " + quiz.right + " of " + quiz.list.length + " right";
+    $("deckNote").textContent = left === 0
+      ? "Nothing left in your misses deck."
+      : left + (left === 1 ? " question" : " questions") + " still in your deck.";
+    $("btnDeckAgain").style.display = left === 0 ? "none" : "";
+    refreshHome();
+    show("view-deck-done");
+  }
+  quiz = null;
+}
+$("btnSectionHome").addEventListener("click", () => { refreshHome(); show("view-home"); });
+$("btnDeckHome").addEventListener("click", () => { refreshHome(); show("view-home"); });
+$("btnDeckAgain").addEventListener("click", startMisses);
+
+/* ---------- timed mock ---------- */
+let timed = null; // {idx, answers:{id:choiceIdx}, endAt}
+let timerId = null;
+function startTimed(){
+  const saved = store.get("timed", null);
+  if (saved && saved.endAt && saved.endAt > Date.now() && Array.isArray(saved.answers)){
+    timed = saved;
+  } else {
+    timed = {idx:0, answers:{}, endAt: Date.now() + TIMED_MS};
+    store.set("timed", timed);
+  }
+  renderTimed();
+  show("view-timed");
+  if (timerId) clearInterval(timerId);
+  timerId = setInterval(tickClock, 1000);
+  tickClock();
+}
+function tickClock(){
+  if (!timed) return;
+  const left = timed.endAt - Date.now();
+  const clock = $("timedClock");
+  clock.textContent = fmtTime(left);
+  clock.classList.toggle("low", left < 10 * 60 * 1000);
+  if (left <= 0) finishTimed();
+}
+function renderTimed(){
+  const q = QUESTIONS[timed.idx];
+  $("timedProgress").textContent = "Question " + (timed.idx + 1) + " of 150";
+  $("timedQ").textContent = q.q;
+  const box = $("timedOpts");
+  box.innerHTML = "";
+  const chosen = timed.answers[q.id];
+  q.options.forEach((opt, i) => {
+    const b = el("button", null, "opt" + (chosen === i ? " selected" : ""));
+    b.appendChild(el("span", "ABCD"[i], "key"));
+    b.appendChild(document.createTextNode(opt));
+    b.addEventListener("click", () => {
+      timed.answers[q.id] = i;
+      store.set("timed", timed);
+      renderTimed();
+    });
+    box.appendChild(b);
+  });
+  $("btnTimedBack").disabled = timed.idx === 0;
+  $("btnTimedNext").textContent = timed.idx + 1 >= QUESTIONS.length ? "Finish mock" : "Next";
+}
+$("btnTimedBack").addEventListener("click", () => {
+  if (!timed || timed.idx === 0) return;
+  timed.idx--; store.set("timed", timed); renderTimed();
+});
+$("btnTimedNext").addEventListener("click", () => {
+  if (!timed) return;
+  if (timed.idx + 1 >= QUESTIONS.length){ finishTimed(); return; }
+  timed.idx++; store.set("timed", timed); renderTimed();
+});
+$("btnTimedQuit").addEventListener("click", () => {
+  if (!confirm("Quit this mock? Your answers and the time left are saved — you can come back and finish it.")) return;
+  if (timerId){ clearInterval(timerId); timerId = null; }
+  refreshHome(); show("view-home");
+});
+function finishTimed(){
+  if (timerId){ clearInterval(timerId); timerId = null; }
+  if (!timed) return;
+  let right = 0;
+  const missedQs = [];
+  const answers = timed.answers;
+  QUESTIONS.forEach(q => {
+    if (answers[q.id] === q.answer) right++;
+    else {
+      missedQs.push(q);
+      misses.add(q.id);
+    }
+  });
+  saveMisses();
+  store.del("timed");
+  timed = null;
+  $("scoreLine").textContent = "You got " + right + " of 150 right";
+  $("scoreNote").textContent = missedQs.length === 0
+    ? "A perfect run. Nothing was added to your misses deck."
+    : missedQs.length + (missedQs.length === 1 ? " question" : " questions") + " added to your misses deck.";
+  const rev = $("scoreReview");
+  rev.innerHTML = "";
+  if (missedQs.length > 0){
+    rev.appendChild(el("h2", "Review what you missed"));
+    missedQs.forEach(q => {
+      const d = el("div", null, "review");
+      d.appendChild(el("p", q.q, "rq"));
+      const yourChoice = answers[q.id];
+      const yourText = yourChoice === undefined ? "No answer given" : "Your answer: " + "ABCD"[yourChoice] + ") " + q.options[yourChoice];
+      d.appendChild(el("p", yourText, "ra"));
+      d.appendChild(el("p", "Right answer: " + "ABCD"[q.answer] + ") " + q.options[q.answer], "ra"));
+      d.appendChild(el("p", q.why, "ra muted"));
+      rev.appendChild(d);
+    });
+  }
+  refreshHome();
+  show("view-score");
+}
+$("btnScoreHome").addEventListener("click", () => { refreshHome(); show("view-home"); });
+$("btnScoreAgain").addEventListener("click", startTimed);
+
+refreshHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCO Crane Load-Chart Trainer</title>
+<style>
+:root{
+  --ink:#1a1a1a; --muted:#5b5b5b; --accent:#1d4ed8; --accent-dark:#1e40af;
+  --good:#15803d; --good-bg:#dcfce7; --bad:#b91c1c; --bad-bg:#fee2e2;
+  --line:#d4d4d4; --bg:#f4f4f5; --card:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+.topbar{background:var(--card);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{font-weight:800;font-size:1.05rem;background:none;border:none;padding:8px 0;cursor:pointer;color:var(--ink);text-align:left}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+h1{font-size:clamp(1.5rem,6vw,2rem);margin:.3em 0}
+h2{font-size:1.25rem;margin:.6em 0}
+h3{font-size:1.1rem;margin:1em 0 .4em}
+p{margin:.5em 0}
+ul,ol{margin:.4em 0;padding-left:1.3em}
+li{margin:.3em 0}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.view{display:none}
+.view.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.btn{display:block;width:100%;min-height:52px;margin:10px 0;padding:12px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;text-align:center}
+.btn:active{background:var(--accent-dark)}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn-ghost:active{background:#e4e4e7}
+.btn:disabled{opacity:.5;cursor:default}
+.btn .sub{display:block;font-weight:400;font-size:.85rem;opacity:.9}
+.opt{display:block;width:100%;min-height:52px;margin:8px 0;padding:14px 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem;line-height:1.4;cursor:pointer;text-align:left}
+.opt:active{border-color:var(--accent)}
+.opt.selected{border-color:var(--accent);background:#eff6ff}
+.opt.correct{background:var(--good-bg);border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.opt .key{font-weight:800;margin-right:6px}
+.feedback{border-radius:10px;padding:14px 16px;margin:12px 0}
+.feedback.good{background:var(--good-bg);border:1px solid var(--good)}
+.feedback.bad{background:var(--bad-bg);border:1px solid var(--bad)}
+.feedback .verdict{font-weight:800;font-size:1.1rem;margin-bottom:4px}
+.progress{color:var(--muted);font-size:.95rem}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.3rem}
+.timer.low{color:var(--bad)}
+.qtext{font-size:1.15rem;font-weight:600;margin:10px 0}
+.review{border-top:1px solid var(--line);padding:12px 0}
+.review .rq{font-weight:700}
+.review .ra{margin:4px 0}
+.score-big{font-size:1.6rem;font-weight:800;text-align:center;margin:16px 0}
+.center{text-align:center}
+.navrow{display:flex;gap:10px}
+.navrow .btn{flex:1}
+.linklike{background:none;border:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:.95rem}
+.setup{margin:10px 0}
+.setup .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.setup .row:last-child{border-bottom:none}
+.setup .k{color:var(--muted)}
+.setup .v{font-weight:700;text-align:right}
+.working{margin:10px 0}
+.working .row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #e4e4e7}
+.working .row:last-child{border-bottom:none}
+.working .total{font-weight:800;border-top:2px solid var(--ink);margin-top:4px;padding-top:8px}
+input.net{width:100%;min-height:52px;font-size:1.2rem;font-weight:700;padding:12px 14px;border:2px solid var(--line);border-radius:10px;margin:8px 0;font-variant-numeric:tabular-nums}
+input.net:focus{outline:none;border-color:var(--accent)}
+.tscroll{overflow-x:auto;margin:12px 0;-webkit-overflow-scrolling:touch}
+table.ctable{border-collapse:collapse;font-size:.85rem;white-space:nowrap}
+table.ctable th,table.ctable td{border:1px solid var(--line);padding:7px 9px;text-align:right;font-variant-numeric:tabular-nums}
+table.ctable th{background:#eef2ff;text-align:center}
+table.ctable td:first-child,table.ctable th:first-child{text-align:left;font-weight:700}
+table.ctable td.blank{background:#fee2e2;color:var(--bad);font-weight:700;text-align:center}
+table.ctable td.hl{background:#eff6ff;font-weight:700}
+table.dtable{border-collapse:collapse;width:100%;font-size:.95rem}
+table.dtable th,table.dtable td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+table.dtable th{background:#eef2ff}
+table.dtable td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.callout{background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;padding:12px 14px;margin:12px 0}
+.callout strong{color:#92400e}
+.stepnum{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;margin-right:8px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <button class="brand" id="brandBtn">CCO Crane Load-Chart Trainer<small>Mobile crane operator exam practice</small></button>
+  <span class="muted small" id="topStats"></span>
+</div></header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="view active" id="view-home">
+  <h1>CCO Crane Load-Chart Trainer</h1>
+  <p>Learn to read a load chart and work out net capacity, step by step — with fresh numbers every time.</p>
+  <p class="muted small">Original practice problems built to the CCO handbook. They are not real exam questions, and this app is not affiliated with NCCCO. CCO does not publish a passing score.</p>
+  <div class="card">
+    <p><strong>Practice chart:</strong> 5 boom lengths &times; 11 radii, with blank no-lift cells</p>
+    <p><strong>Generator:</strong> a fresh problem every time — new boom, radius, load, and setup</p>
+    <p><strong>Timed drill:</strong> 20 problems, 60 minutes — exam pace</p>
+    <p><strong>Misses deck:</strong> <span id="homeMisses">0</span> problems waiting for another try</p>
+  </div>
+  <button class="btn" id="btnStudy">Study<span class="sub">The 6 steps, worked examples, and the cheat sheet</span></button>
+  <button class="btn" id="btnPractice">Practice — new problem<span class="sub">Work out the net and say lift or no lift</span></button>
+  <button class="btn" id="btnTimed">Timed drill — 20 problems, 60 minutes<span class="sub">Like the real exam. No answers shown until the end.</span></button>
+  <button class="btn btn-ghost" id="btnMisses">Misses deck<span class="sub" id="missesSub">Nothing missed yet</span></button>
+  <button class="btn btn-ghost" id="btnChart">View the practice chart<span class="sub">Load chart, deductions, and chart notes</span></button>
+  <p class="center"><button class="linklike" id="btnReset">Reset all progress</button></p>
+</section>
+
+<!-- STUDY PICKER -->
+<section class="view" id="view-study">
+  <h2>Study — pick a lesson</h2>
+  <p class="muted">Read first, then drill. The practice problems use the same steps and the same chart.</p>
+  <div id="lessonList"></div>
+  <button class="btn btn-ghost" id="btnStudyBack">Back</button>
+</section>
+
+<!-- LESSON -->
+<section class="view" id="view-lesson">
+  <div id="lessonBody"></div>
+  <button class="btn" id="btnLessonBack">Back to lessons</button>
+</section>
+
+<!-- CHART -->
+<section class="view" id="view-chart">
+  <h2>Practice chart</h2>
+  <p class="muted small">Practice chart — not a real crane chart. The numbers are made up for learning, but the rules for reading it are the real ones.</p>
+  <div id="chartHolder"></div>
+  <button class="btn" id="btnChartBack">Back</button>
+</section>
+
+<!-- PRACTICE / MISSES problem -->
+<section class="view" id="view-problem">
+  <p class="progress" id="probProgress"></p>
+  <div class="card">
+    <div class="setup" id="probSetup"></div>
+  </div>
+  <button class="btn btn-ghost" id="btnShowChart">Show the chart</button>
+  <div id="probChartHolder" hidden></div>
+  <div id="probAnswer">
+    <label for="netInput"><strong>Net capacity (lb)</strong></label>
+    <input class="net" id="netInput" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 20700">
+    <p class="muted small" id="netHint">Type the number only — no commas needed.</p>
+    <p><strong>Can you make the lift?</strong></p>
+    <button class="opt" id="verdictOk"><span class="key">A</span>Lift OK</button>
+    <button class="opt" id="verdictNo"><span class="key">B</span>No lift</button>
+  </div>
+  <button class="btn" id="btnCheck">Check answer</button>
+  <div class="feedback" id="probFeedback" hidden></div>
+  <div class="navrow">
+    <button class="btn btn-ghost" id="btnProbQuit">Quit</button>
+    <button class="btn" id="btnProbNext" hidden>Next problem</button>
+  </div>
+</section>
+
+<!-- PROBLEM COMPLETE (practice / misses round done) -->
+<section class="view" id="view-prob-done">
+  <h2 id="probDoneTitle">Round finished</h2>
+  <p class="score-big" id="probDoneScore"></p>
+  <p class="center muted" id="probDoneNote"></p>
+  <button class="btn" id="btnProbDoneHome">Back to home</button>
+  <button class="btn btn-ghost" id="btnProbDoneAgain">Keep going</button>
+</section>
+
+<!-- TIMED -->
+<section class="view" id="view-timed">
+  <p><span class="timer" id="timedClock">1:00:00</span> <span class="muted">left</span></p>
+  <p class="progress" id="timedProgress"></p>
+  <div class="card">
+    <div class="setup" id="timedSetup"></div>
+  </div>
+  <button class="btn btn-ghost" id="btnTimedShowChart">Show the chart</button>
+  <div id="timedChartHolder" hidden></div>
+  <div id="timedAnswer">
+    <label for="timedNetInput"><strong>Net capacity (lb)</strong></label>
+    <input class="net" id="timedNetInput" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 20700">
+    <p class="muted small" id="timedNetHint">Type the number only — no commas needed.</p>
+    <p><strong>Can you make the lift?</strong></p>
+    <button class="opt" id="timedVerdictOk"><span class="key">A</span>Lift OK</button>
+    <button class="opt" id="timedVerdictNo"><span class="key">B</span>No lift</button>
+  </div>
+  <div class="navrow">
+    <button class="btn btn-ghost" id="btnTimedBack">Back</button>
+    <button class="btn" id="btnTimedNext">Next</button>
+  </div>
+  <p class="center"><button class="linklike" id="btnTimedQuit">Quit this drill</button></p>
+</section>
+
+<!-- SCORE -->
+<section class="view" id="view-score">
+  <h2>Drill finished</h2>
+  <p class="score-big" id="scoreLine"></p>
+  <p class="center muted" id="scoreNote"></p>
+  <div id="scoreReview"></div>
+  <button class="btn" id="btnScoreHome">Back to home</button>
+  <button class="btn btn-ghost" id="btnScoreAgain">Take the drill again</button>
+</section>
+
+</main>
+<script>
+"use strict";
+const CHART = {
+  "booms": [50, 60, 75, 90, 110],
+  "radii": [20, 25, 30, 35, 40, 45, 50, 55, 60, 70, 80],
+  "cells": {
+    "50":  {"20": 90000, "25": 72000, "30": 58000, "35": 47000, "40": 39000, "45": 32000, "50": 26500, "55": 22000, "60": 18000, "70": 12500, "80": 8500},
+    "60":  {"20": 80000, "25": 66000, "30": 54000, "35": 44000, "40": 36500, "45": 30000, "50": 24500, "55": 20000, "60": 16500, "70": 11500, "80": 7800},
+    "75":  {"20": 62000, "25": 54000, "30": 46000, "35": 39000, "40": 32500, "45": 27000, "50": 22000, "55": 18000, "60": 14500, "70": 9800,  "80": 6400},
+    "90":  {"20": 48000, "25": 44000, "30": 39000, "35": 33500, "40": 28000, "45": 23500, "50": 19500, "55": 16000, "60": 13000, "70": 8200,  "80": null},
+    "110": {"20": null,  "25": null,  "30": 32000, "35": 28500, "40": 24000, "45": 20000, "50": 16800, "55": 13800, "60": 11000, "70": null,  "80": null}
+  },
+  "deductions": {"block": 1100, "ball": 360, "stowedJib": 900, "erectedJib": 4400, "riggingStd": 350, "ropePerFt": 1, "includedRigging": 300},
+  "linePull": 9500
+}
+;
+
+/* ---------- chart data ---------- */
+const BOOMS = CHART.booms, RADII = CHART.radii, CELLS = CHART.cells;
+const D = CHART.deductions, LINE_PULL = CHART.linePull;
+const fmt = n => Number(n).toLocaleString("en-US");
+const parseNet = s => {
+  if (s === null || s === undefined) return null;
+  const t = String(s).replace(/[, $\t]/g, "");
+  if (t === "" || !/^-?\d+$/.test(t)) return null;
+  return parseInt(t, 10);
+};
+
+/* ---------- cell resolution (TLL rule for this practice chart) ---------- */
+function nextLargerRadius(r){
+  for (const x of RADII) if (x >= r) return x;
+  return null;
+}
+function cellGross(boom, radius){
+  const row = CELLS[String(boom)];
+  if (!row) return null;
+  const v = row[String(radius)];
+  return (v === undefined || v === null) ? null : v;
+}
+function resolveCell(boom, radius){
+  const notes = [];
+  let effRadius = radius, effBoom = boom;
+  if (RADII.indexOf(radius) === -1){
+    const nr = nextLargerRadius(radius);
+    if (nr === null){
+      return {effBoom: boom, effRadius: null, gross: null,
+        notes: ["Radius " + radius + " ft is past the largest radius on the chart — no lift."]};
+    }
+    notes.push("Radius " + radius + " ft is not printed — TLL rule: use the next larger radius, " + nr + " ft.");
+    effRadius = nr;
+  }
+  if (BOOMS.indexOf(boom) === -1){
+    let shorter = null, longer = null;
+    for (const x of BOOMS){ if (x < boom) shorter = x; if (x > boom && longer === null) longer = x; }
+    const gs = shorter === null ? null : cellGross(shorter, effRadius);
+    const gl = longer === null ? null : cellGross(longer, effRadius);
+    const cands = [];
+    if (gs !== null) cands.push({boom: shorter, gross: gs});
+    if (gl !== null) cands.push({boom: longer, gross: gl});
+    if (cands.length === 0){
+      notes.push("Boom " + boom + " ft is not printed and neither next boom has a rating at " + effRadius + " ft — no lift.");
+      return {effBoom: null, effRadius: effRadius, gross: null, notes: notes};
+    }
+    cands.sort((a, b) => a.gross - b.gross);
+    const pick = cands[0];
+    notes.push("Boom " + boom + " ft is not printed — TLL rule: use the smaller of the next shorter (" +
+      (shorter === null ? "—" : shorter + " ft: " + fmt(gs) + " lb") + ") and next longer (" +
+      (longer === null ? "—" : longer + " ft: " + fmt(gl) + " lb") + ") ratings. Using " + pick.boom + " ft.");
+    effBoom = pick.boom;
+    return {effBoom: effBoom, effRadius: effRadius, gross: pick.gross, notes: notes};
+  }
+  const gross = cellGross(boom, effRadius);
+  if (gross === null) notes.push("The cell for " + boom + " ft boom at " + effRadius + " ft radius is blank — no lift is allowed in that setup.");
+  return {effBoom: effBoom, effRadius: effRadius, gross: gross, notes: notes};
+}
+
+/* ---------- gross-to-net computation ---------- */
+/* problem spec: {boom, radius, load, useBlock, useBall, jib:"none"|"stowed"|"erected",
+   rigging, extraRopeFt, parts, includedRigging} */
+function computeProblem(p){
+  const res = resolveCell(p.boom, p.radius);
+  const deds = [];
+  if (p.useBlock) deds.push({label: "Hook block", amount: D.block});
+  if (p.useBall) deds.push({label: "Overhaul ball", amount: D.ball});
+  if (p.jib === "stowed") deds.push({label: "Stowed jib", amount: D.stowedJib});
+  if (p.jib === "erected") deds.push({label: "Erected jib (not in use)", amount: D.erectedJib});
+  const rigDed = Math.max(0, p.rigging - (p.includedRigging || 0));
+  if (rigDed > 0) deds.push({label: "Slings and shackles" + (p.includedRigging ? " (chart already includes " + fmt(p.includedRigging) + " lb — deduct only the extra)" : ""), amount: rigDed});
+  else if (p.includedRigging) deds.push({label: "Slings and shackles — nothing to deduct (chart already includes " + fmt(p.includedRigging) + " lb)", amount: 0});
+  if (p.extraRopeFt > 0) deds.push({label: "Extra wire rope (" + p.extraRopeFt + " ft × 1 lb)", amount: p.extraRopeFt * D.ropePerFt});
+  const totalDed = deds.reduce((s, d) => s + d.amount, 0);
+  const net = res.gross === null ? null : res.gross - totalDed;
+  const suspended = p.load + p.rigging + (p.useBlock ? D.block : 0) + (p.useBall ? D.ball : 0);
+  const lineCap = p.parts * LINE_PULL;
+  let verdict = "NO LIFT";
+  const reasons = [];
+  if (res.gross === null){
+    reasons.push("The chart cell is blank — no lift is allowed in that setup.");
+  } else {
+    if (net <= 0) reasons.push("The deductions (" + fmt(totalDed) + " lb) eat the whole chart — nothing is left to lift.");
+    else if (p.load > net) reasons.push("The load (" + fmt(p.load) + " lb) is more than the net capacity (" + fmt(net) + " lb).");
+    if (suspended > lineCap) reasons.push("The hook must carry " + fmt(suspended) + " lb (load + rigging + block/ball) but " + p.parts + (p.parts === 1 ? " part" : " parts") + " of line only hold " + fmt(lineCap) + " lb.");
+    if (reasons.length === 0){
+      verdict = "LIFT OK";
+      reasons.push("Load " + fmt(p.load) + " lb is within the net " + fmt(net) + " lb, and the line holds " + fmt(suspended) + " lb with " + fmt(lineCap) + " lb of capacity.");
+    }
+  }
+  return {effBoom: res.effBoom, effRadius: res.effRadius, gross: res.gross, notes: res.notes,
+    deductions: deds, totalDed: totalDed, net: net, suspended: suspended, lineCap: lineCap,
+    verdict: verdict, reasons: reasons};
+}
+
+/* ---------- problem generator ---------- */
+function randPick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+function randInt(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+function genProblem(){
+  const boom = Math.random() < 0.7 ? randPick(BOOMS) : randPick([55, 65]);
+  const radius = Math.random() < 0.7 ? randPick(RADII) : randPick([42, 65]);
+  const useBlock = Math.random() < 0.75;
+  const useBall = !useBlock ? true : Math.random() < 0.25;
+  const jibR = Math.random();
+  const jib = jibR < 0.5 ? "none" : jibR < 0.8 ? "stowed" : "erected";
+  const included = Math.random() < 0.2 ? D.includedRigging : 0;
+  const rigging = included ? randPick([200, 700]) : D.riggingStd;
+  const extraRopeFt = Math.random() < 0.3 ? randPick([40, 80]) : 0;
+  const p = {boom: boom, radius: radius, load: 0, useBlock: useBlock, useBall: useBall,
+    jib: jib, rigging: rigging, extraRopeFt: extraRopeFt, parts: 2, includedRigging: included};
+  const c0 = computeProblem(Object.assign({}, p, {load: 0}));
+  if (c0.gross === null || c0.net === null || c0.net <= 1500){
+    p.load = randInt(5000, 30000);
+    p.parts = randPick([1, 2, 4]);
+    return p;
+  }
+  const net = c0.net;
+  const outcome = Math.random();
+  const suspendedFor = load => load + p.rigging + (p.useBlock ? D.block : 0) + (p.useBall ? D.ball : 0);
+  if (outcome < 0.45){
+    p.load = Math.max(1000, net - randInt(500, 3000));
+    p.parts = Math.max(1, Math.ceil(suspendedFor(p.load) / LINE_PULL));
+    if (Math.random() < 0.3) p.parts += randPick([0, 2]);
+  } else if (outcome < 0.65){
+    p.load = net + randInt(500, 4000);
+    p.parts = Math.max(1, Math.ceil(suspendedFor(p.load) / LINE_PULL));
+  } else if (outcome < 0.8){
+    p.load = Math.max(1000, net - randInt(500, 2000));
+    const needed = Math.ceil(suspendedFor(p.load) / LINE_PULL);
+    p.parts = needed < 2 ? 1 : needed - 1;
+  } else {
+    p.load = Math.max(1000, Math.min(net - 500, randInt(3000, 9000)));
+    p.parts = suspendedFor(p.load) > LINE_PULL ? 2 : 1;
+  }
+  return p;
+}
+
+/* ---------- grading + diagnosis ---------- */
+function gradeAnswer(p, comp, enteredNet, verdict){
+  const netOk = comp.gross === null ? true : (enteredNet !== null && enteredNet === comp.net);
+  const verdictOk = verdict === comp.verdict;
+  return {netOk: netOk, verdictOk: verdictOk, right: netOk && verdictOk};
+}
+function diagnoseNet(entered, comp){
+  if (entered === comp.gross) return "You entered the gross capacity. The net is the gross minus EVERY deduction.";
+  for (const d of comp.deductions){
+    if (d.amount > 0 && entered === comp.net + d.amount) return "You forgot the " + d.label.toLowerCase() + " (" + fmt(d.amount) + " lb). It still counts.";
+  }
+  if (entered > comp.net) return "Your net is too high by " + fmt(entered - comp.net) + " lb — check every deduction again.";
+  if (entered < comp.net) return "Your net is too low by " + fmt(comp.net - entered) + " lb — you subtracted something twice, or used the wrong cell.";
+  return "";
+}
+function diagnoseVerdict(userVerdict, comp, p){
+  if (userVerdict === "LIFT OK" && comp.verdict === "NO LIFT"){
+    if (comp.gross === null) return "The cell is blank — there is no lift in that setup, whatever the load weighs.";
+    if (comp.net !== null && comp.net <= 0) return "The deductions eat the whole chart — nothing is left to lift.";
+    if (comp.suspended > comp.lineCap) return "The chart says the crane can hold it, but the rope cannot — the hook must carry " + fmt(comp.suspended) + " lb and " + comp.parts + (comp.parts === 1 ? " part" : " parts") + " of line only hold " + fmt(comp.lineCap) + " lb.";
+    if (p.load > comp.net) return "The load is more than the net — the chart says no.";
+  }
+  if (userVerdict === "NO LIFT" && comp.verdict === "LIFT OK"){
+    return "This one lifts. The net is " + fmt(comp.net) + " lb and the load is " + fmt(p.load) + " lb, and the line holds it.";
+  }
+  return "";
+}
+
+/* ---------- chart + deduction table HTML ---------- */
+function chartTableHTML(highlight){
+  let h = '<div class="tscroll"><table class="ctable"><caption class="muted small" style="text-align:left;padding-bottom:6px">Practice chart — not a real crane chart. Gross capacity in pounds. Blank (—) means no lift.</caption><tr><th>Boom \\ radius</th>';
+  RADII.forEach(r => { h += "<th>" + r + " ft</th>"; });
+  h += "</tr>";
+  BOOMS.forEach(b => {
+    h += "<tr><td>" + b + " ft</td>";
+    RADII.forEach(r => {
+      const v = cellGross(b, r);
+      const hl = highlight && highlight.boom === b && highlight.radius === r ? ' class="hl"' : "";
+      h += v === null ? '<td class="blank">—</td>' : "<td" + hl + ">" + fmt(v) + "</td>";
+    });
+    h += "</tr>";
+  });
+  h += "</table></div>";
+  h += '<table class="dtable"><tr><th>Deduction</th><th>Weight</th></tr>' +
+    "<tr><td>Hook block</td><td>" + fmt(D.block) + " lb</td></tr>" +
+    "<tr><td>Overhaul ball</td><td>" + fmt(D.ball) + " lb</td></tr>" +
+    "<tr><td>Stowed jib</td><td>" + fmt(D.stowedJib) + " lb</td></tr>" +
+    "<tr><td>Erected jib, not in use</td><td>" + fmt(D.erectedJib) + " lb</td></tr>" +
+    "<tr><td>Slings and shackles</td><td>" + fmt(D.riggingStd) + " lb (or as stated in the problem)</td></tr>" +
+    "<tr><td>Extra wire rope</td><td>1 lb per extra foot</td></tr>" +
+    "<tr><td>Line pull</td><td>" + fmt(LINE_PULL) + " lb per part of line</td></tr></table>";
+  h += '<p class="muted small">Chart notes: outriggers fully extended, 360&deg; working area, main boom. In-between values follow the TLL rule — radius not printed: use the next larger radius; boom not printed: use the smaller of the next shorter and next longer ratings. A blank cell means no lift. The line pull and all chart numbers are part of this fictional practice chart — your real chart book lists its own.</p>';
+  return h;
+}
+function setupHTML(p){
+  const rows = [
+    ["Boom length", p.boom + " ft of main boom"],
+    ["Loaded radius", p.radius + " ft"],
+    ["Load to lift", fmt(p.load) + " lb"],
+    ["Hook", p.useBlock && p.useBall ? "Hook block + overhaul ball (ball reeved, not in use)" : p.useBlock ? "Hook block" : "Overhaul ball"],
+    ["Jib", p.jib === "none" ? "No jib" : p.jib === "stowed" ? "Jib stowed (pinned to the side)" : "Jib erected, not in use"],
+    ["Slings and shackles", fmt(p.rigging) + " lb" + (p.includedRigging ? " — chart already includes " + fmt(p.includedRigging) + " lb" : "")],
+    ["Extra wire rope", p.extraRopeFt > 0 ? p.extraRopeFt + " ft past the minimum" : "None"],
+    ["Parts of line", p.parts + (p.parts === 1 ? " part" : " parts")]
+  ];
+  let h = "";
+  rows.forEach(r => { h += '<div class="row"><span class="k">' + r[0] + '</span><span class="v">' + r[1] + "</span></div>"; });
+  return h;
+}
+function workingHTML(p, comp){
+  let h = '<div class="working">';
+  comp.notes.forEach(n => { h += '<p class="muted small">' + n + "</p>"; });
+  if (comp.gross === null){
+    h += '<div class="row"><span>Gross capacity</span><span><strong>Blank — no lift</strong></span></div>';
+  } else {
+    h += '<div class="row"><span>Gross capacity (' + comp.effBoom + " ft boom, " + comp.effRadius + ' ft radius)</span><span>' + fmt(comp.gross) + " lb</span></div>";
+    comp.deductions.forEach(d => { h += '<div class="row"><span>− ' + d.label + "</span><span>− " + fmt(d.amount) + " lb</span></div>"; });
+    h += '<div class="row total"><span>Net capacity</span><span>' + fmt(comp.net) + " lb</span></div>";
+    h += '<div class="row"><span>Hook must carry (load + rigging + block/ball)</span><span>' + fmt(comp.suspended) + " lb</span></div>";
+    h += '<div class="row"><span>Line holds (' + p.parts + (p.parts === 1 ? " part" : " parts") + " × " + fmt(LINE_PULL) + " lb)</span><span>" + fmt(comp.lineCap) + " lb</span></div>";
+    h += '<div class="row total"><span>Verdict</span><span>' + comp.verdict + "</span></div>";
+  }
+  comp.reasons.forEach(r => { h += '<p class="muted small">' + r + "</p>"; });
+  h += "</div>";
+  return h;
+}
+
+/* ---------- study lessons ---------- */
+const LESSONS = [
+{key: "steps", title: "The 6 steps — gross to net", html: `
+<p>Every load-chart question is the same six steps. Learn them in order and the numbers take care of themselves.</p>
+<p><span class="stepnum">1</span><strong>Pick the right chart.</strong> The chart for the crane's real setup: outriggers fully extended or mid-extended or on rubber, right counterweight, right working area (360&deg; or over the rear), main boom or jib. A mid-extended outrigger chart is NOT the fully extended one.</p>
+<p><span class="stepnum">2</span><strong>Find the boom length and the LOADED radius.</strong> Loaded radius — the boom bends outward once the load is on, so the loaded radius is bigger than the empty one. Always use it. If your number is not printed on the chart, follow that chart's own note (see the cheat sheet).</p>
+<p><span class="stepnum">3</span><strong>Read the gross capacity.</strong> That is the number printed in the cell. A blank cell means <strong>no lift is allowed</strong> in that setup — never guess a number for it.</p>
+<p><span class="stepnum">4</span><strong>Subtract EVERY deduction.</strong> Hook block or overhaul ball, slings and shackles, and anything the notes list (stowed or erected jib, auxiliary boom head). If it hangs below the boom tip, it counts.</p>
+<p><span class="stepnum">5</span><strong>Check the hoist line.</strong> Parts of line times the allowed line pull must carry the load plus the rigging and the block or ball. On a single-part overhaul ball, that limit can be lower than the chart's net capacity.</p>
+<p><span class="stepnum">6</span><strong>Compare with the load.</strong> The load must not be more than the net capacity. And the load plus rigging plus block must not be more than the hoist line can carry.</p>
+<div class="callout"><strong>Remember:</strong> percent of capacity is always figured against NET, never gross.</div>`},
+{key: "examples", title: "Worked examples", html: `
+<h3>Example 1 — gross to net (ProSyllabus practice chart)</h3>
+<p>75 ft of main boom, 40 ft radius, outriggers fully extended.</p>
+<ul>
+<li>Gross capacity from the chart: <strong>24,050 lb</strong></li>
+<li>Deductions: hook block 1,150 lb + stowed jib 1,850 lb + slings and shackles 350 lb = <strong>3,350 lb</strong></li>
+<li>Net capacity: 24,050 − 3,350 = <strong>20,700 lb</strong></li>
+<li>So the heaviest load you can lift is <strong>20,700 lb</strong>.</li>
+</ul>
+<p class="muted small">These weights are that practice chart's own numbers — the block is 1,150 lb here, not the 1,100 lb in the TLL book. Always use the weights your chart gives you.</p>
+<h3>Example 2 — the idle ball still counts (QuiBank, TLL book weights)</h3>
+<p>Gross capacity at the working radius: <strong>24,000 lb</strong></p>
+<ul>
+<li>Deductions: hook block 1,100 lb + overhaul ball 360 lb (reeved but not in use — it still hangs there) + slings and shackles 340 lb = <strong>1,800 lb</strong></li>
+<li>Net capacity: 24,000 − 1,800 = <strong>22,200 lb</strong></li>
+</ul>
+<h3>Example 3 — the lift is OK (VoltExam, lattice boom)</h3>
+<p>120 ft boom, 40 ft radius, outriggers fully extended. Chart says <strong>38,500 lb</strong>.</p>
+<ul>
+<li>Deductions: hook block 1,200 lb + slings 450 lb + shackles 80 lb = <strong>1,730 lb</strong></li>
+<li>Net capacity: 38,500 − 1,730 = <strong>36,770 lb</strong></li>
+<li>Load weighs 36,000 lb. 36,000 is less than 36,770, so <strong>yes, you can make the lift</strong>.</li>
+</ul>`},
+{key: "cheat", title: "Cheat sheet", html: `
+<h3>Deductions (TLL book)</h3>
+<p>Hook block <strong>1,100 lb</strong> &middot; Overhaul ball <strong>360 lb</strong> &middot; Stowed jib <strong>900 lb</strong> &middot; Erected jib, not in use <strong>4,400 lb</strong> — the single biggest deduction most people forget &middot; Slings and shackles as weighed &middot; Extra wire rope <strong>1 lb per extra foot</strong>.</p>
+<div class="callout"><strong>The "already included" trap:</strong> some charts say the printed capacity already includes some rigging (for example, "includes 300 lb of rigging"). If your real rigging weighs 700 lb, deduct only the extra <strong>400 lb</strong>. If your real rigging weighs less than what is included, deduct <strong>nothing</strong> — and never add capacity back.</div>
+<h3>In-between values — the rule changes by chart book</h3>
+<ul>
+<li><strong>TLL book (swing cab):</strong> boom length not listed — use the next longer OR the next shorter length, <strong>whichever rating is smaller</strong>. Radius not listed — use the <strong>next larger radius</strong>.</li>
+<li><strong>TSS book (fixed cab):</strong> use the <strong>next longer boom length</strong> and the <strong>next longer radius</strong>.</li>
+<li><strong>ProSyllabus practice chart:</strong> next larger radius and next longer boom.</li>
+<li>Never average two cells unless the chart's notes say you may. Most charts tell you to use the next printed value instead.</li>
+</ul>
+<h3>Structural vs stability — the heavy line</h3>
+<p>Ratings <strong>above</strong> the bold/heavy line are limited by the strength of the crane (structure or hydraulics). Ratings <strong>below</strong> it are limited by tipping (stability). In the TLL book, on full or intermediate outriggers the ratings stay within <strong>85% of tipping</strong>. On retracted outriggers or tires, within <strong>75%</strong>.</p>
+<h3>Radius — the most common wrong read</h3>
+<p>Radius is the <strong>horizontal</strong> distance from the center of rotation to the center of gravity of the load. Not the boom length. Not the diagonal. Horizontal.</p>
+<p>Quick maths: radius &asymp; boom length &times; cos(angle). cos(60&deg;) = 0.5, cos(45&deg;) = 0.71, cos(30&deg;) = 0.87. So an 80 ft boom at 60&deg; is about a 40 ft radius.</p>
+<p>Always use the <strong>longest radius the load will reach</strong> during the lift. Always use the <strong>lowest capacity in the swing arc</strong>. "On rubber" (tires only, no outriggers) capacity is far lower — often <strong>25% or less</strong> of the fully-outriggered capacity. It is a different column.</p>
+<h3>OSHA rules that show up</h3>
+<ul>
+<li><strong>75% rule:</strong> if the load could be more than 75% of the rated capacity at the longest radius of the lift, check its weight with a load weighing device or LMI first. (OSHA 1926.1417(o)(3))</li>
+<li><strong>"Load" means</strong> the object PLUS the load block, ropes, slings, shackles and any other attachment. (OSHA 1926.1401)</li>
+<li>Minimum clearance from energized power lines up to 350 kV: <strong>20 ft</strong> without a documented clearance plan. (OSHA 1926.1408)</li>
+<li>Wire rope comes out of service at <strong>6 or more broken wires in one rope lay, or 3 or more in one strand</strong>.</li>
+<li>OSHA certification is required for cranes rated above <strong>2,000 lb</strong>.</li>
+<li>Minimum sling angle: <strong>30&deg;</strong> from horizontal. Below that, the tension shoots up.</li>
+<li>Where OSHA requires certification, the <strong>employer must pay for it</strong> — it must cost the employee nothing.</li>
+<li>Load charts must be in the cab and the crane must never be run past its rated capacity.</li>
+</ul>`},
+{key: "exam", title: "Exam facts & fees", html: `
+<h3>The exam</h3>
+<p>CCO (used to be called NCCCO) runs the test. To get certified you must pass THREE things: the Core written exam, one specialty written exam (for the crane type you will run), and a hands-on practical exam. The three specialties are Lattice Boom (LAT), Telescopic Boom Swing Cab (TLL), and Telescopic Boom Fixed Cab (TSS).</p>
+<table class="dtable"><tr><th></th><th>Core exam</th><th>Each specialty</th></tr>
+<tr><td>Questions</td><td style="text-align:right"><strong>95</strong></td><td style="text-align:right"><strong>28</strong></td></tr>
+<tr><td>Time</td><td style="text-align:right"><strong>90 minutes</strong></td><td style="text-align:right"><strong>60 minutes</strong></td></tr>
+<tr><td>Calculator</td><td style="text-align:right"><strong>NOT allowed</strong></td><td style="text-align:right"><strong>Allowed</strong></td></tr>
+<tr><td>Load charts share</td><td style="text-align:right"><strong>About 27%</strong></td><td style="text-align:right"><strong>About 35%</strong></td></tr></table>
+<p class="muted small">Some older web pages say the Core is 90 questions and the specialty is 26. Those come from older handbooks. The current handbook (REV 01/25) says 95 and 28. Use 95 and 28. Core topics: Site about 22%, Operations about 28%, Technical Knowledge about 23%, Load Charts about 27%. On the Core you get under 1 minute per question. On the specialty, about 10 of the 28 questions are chart work and you get about 2 minutes each.</p>
+<div class="callout"><strong>Passing score:</strong> CCO does NOT publish one. The handbook says the cut score is set in advance but not shared. Never quote a percentage as the pass mark — any website that tells you a number is guessing.</div>
+<h3>Fees (schedule in force since 1 Jan 2024)</h3>
+<table class="dtable"><tr><th>What</th><th>Cost</th></tr>
+<tr><td>Core written exam</td><td>$140</td></tr>
+<tr><td>Each specialty written exam</td><td>$80</td></tr>
+<tr><td>Each practical exam</td><td>$70</td></tr>
+<tr><td>All three together, first try, one crane type</td><td>$290</td></tr>
+<tr><td>Each extra crane type</td><td>+$150</td></tr>
+<tr><td>Replacement certification card</td><td>$30</td></tr></table>
+<h3>If you fail</h3>
+<p>You must wait <strong>at least 4 weeks</strong> before retaking the same written exam. You must reapply and pay the retest fee — CCO's handbook lists retest fees at the same amounts as the exam fees (Core $140, specialty $80). Always check CCO's fee page before you pay, in case it changed. If you fail, CCO sends you a strength-and-weakness report showing which topics you were weak in. Study those before you pay again.</p>
+<h3>Time limits</h3>
+<p>You have <strong>12 months</strong> from the first exam you pass to pass the rest for that crane type. You have <strong>6 months</strong> from the date you apply to sit your exams. The certification lasts <strong>5 years</strong>. Recertify in the 12 months before it runs out — if you can show at least <strong>1,000 hours</strong> of crane work in that time, you do not retake the practical. CCO issues the certificate within <strong>10 business days</strong> after you finish everything.</p>
+<h3>The practical exam — 6 tasks</h3>
+<ol><li>Pre-Operational (Shift) Inspection</li><li>Place Chain in Stop Circle</li><li>Follow Hand Signals</li><li>Place Ball in Barrels</li><li>Negotiate Zigzag Corridor (forward and reverse)</li><li>Safe Shutdown and Securing Procedures</li></ol>`}
+];
+
+/* ---------- storage ---------- */
+const store = {
+  get(k, d){ try { const v = localStorage.getItem("cco_" + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem("cco_" + k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem("cco_" + k); } catch(e){} }
+};
+let misses = store.get("misses", []);
+function saveMisses(){ store.set("misses", misses); }
+function missKey(p){ return JSON.stringify(p); }
+function missHas(p){ return misses.some(m => missKey(m) === missKey(p)); }
+function missAdd(p){ if (!missHas(p)) { misses.push(p); saveMisses(); } }
+function missRemove(p){ misses = misses.filter(m => missKey(m) !== missKey(p)); saveMisses(); }
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+function el(tag, text, cls){
+  const n = document.createElement(tag);
+  if (text !== undefined && text !== null) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+function show(id){
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+function refreshHome(){
+  $("homeMisses").textContent = String(misses.length);
+  $("missesSub").textContent = misses.length === 0
+    ? "Nothing missed yet"
+    : misses.length + (misses.length === 1 ? " problem" : " problems") + " to retry";
+  $("topStats").textContent = misses.length > 0 ? misses.length + " in misses deck" : "";
+}
+function fmtTime(ms){
+  if (ms < 0) ms = 0;
+  const s = Math.floor(ms / 1000);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  return h + ":" + String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+}
+
+/* ---------- home ---------- */
+$("btnStudy").addEventListener("click", renderStudyPicker);
+$("btnPractice").addEventListener("click", () => startPracticeRound("practice"));
+$("btnTimed").addEventListener("click", startTimed);
+$("btnMisses").addEventListener("click", () => startPracticeRound("misses"));
+$("btnChart").addEventListener("click", () => { $("chartHolder").innerHTML = chartTableHTML(null); show("view-chart"); });
+$("brandBtn").addEventListener("click", () => { refreshHome(); show("view-home"); });
+$("btnReset").addEventListener("click", () => {
+  if (!confirm("Clear all saved progress, including your misses deck?")) return;
+  ["misses", "timed"].forEach(k => store.del(k));
+  misses = [];
+  refreshHome();
+});
+$("btnChartBack").addEventListener("click", () => { refreshHome(); show("view-home"); });
+
+/* ---------- study ---------- */
+function renderStudyPicker(){
+  const list = $("lessonList");
+  list.innerHTML = "";
+  LESSONS.forEach(l => {
+    const b = el("button", null, "btn btn-ghost");
+    b.appendChild(el("span", l.title));
+    b.addEventListener("click", () => {
+      $("lessonBody").innerHTML = "<h2>" + l.title + "</h2>" + l.html;
+      show("view-lesson");
+    });
+    list.appendChild(b);
+  });
+  show("view-study");
+}
+$("btnStudyBack").addEventListener("click", () => { refreshHome(); show("view-home"); });
+$("btnLessonBack").addEventListener("click", renderStudyPicker);
+
+/* ---------- shared problem card (practice + misses) ---------- */
+let round = null; // {mode:"practice"|"misses", list, idx, right, answered}
+let curVerdict = null;
+function startPracticeRound(mode){
+  if (mode === "misses" && misses.length === 0){
+    alert("Nothing in your misses deck yet. Get a problem wrong in Practice or the timed drill and it will show up here.");
+    return;
+  }
+  const list = mode === "misses" ? misses.slice() : [genProblem()];
+  round = {mode: mode, list: list, idx: 0, right: 0, answered: false};
+  renderProblem();
+}
+function renderProblem(){
+  const p = round.list[round.idx];
+  const comp = computeProblem(p);
+  const total = round.list.length;
+  $("probProgress").textContent = (round.mode === "misses" ? "Misses deck — " : "Practice — ") +
+    "Problem " + (round.idx + 1) + " of " + total;
+  $("probSetup").innerHTML = setupHTML(p);
+  $("probChartHolder").hidden = true;
+  $("probChartHolder").innerHTML = "";
+  $("btnShowChart").textContent = "Show the chart";
+  const blankCell = comp.gross === null;
+  if (blankCell){
+    $("netInput").value = "";
+    $("netInput").disabled = true;
+    $("netInput").placeholder = "No net — the chart cell is blank";
+    $("netHint").textContent = "There is no gross capacity to work from. Answer the lift question only.";
+  } else {
+    $("netInput").value = "";
+    $("netInput").disabled = false;
+    $("netInput").placeholder = "e.g. 20700";
+    $("netHint").textContent = "Type the number only — no commas needed.";
+  }
+  curVerdict = null;
+  ["verdictOk", "verdictNo"].forEach(id => $(id).classList.remove("selected"));
+  $("probFeedback").hidden = true;
+  $("btnProbNext").hidden = true;
+  $("btnCheck").disabled = false;
+  round.answered = false;
+  round.comp = comp;
+  show("view-problem");
+}
+$("btnShowChart").addEventListener("click", () => {
+  const holder = $("probChartHolder");
+  if (holder.hidden){
+    const comp = round.comp;
+    holder.innerHTML = chartTableHTML(comp.effBoom !== null && comp.effRadius !== null ? {boom: comp.effBoom, radius: comp.effRadius} : null);
+    holder.hidden = false;
+    $("btnShowChart").textContent = "Hide the chart";
+  } else {
+    holder.hidden = true;
+    holder.innerHTML = "";
+    $("btnShowChart").textContent = "Show the chart";
+  }
+});
+function pickVerdict(v){
+  curVerdict = v;
+  $("verdictOk").classList.toggle("selected", v === "LIFT OK");
+  $("verdictNo").classList.toggle("selected", v === "NO LIFT");
+}
+$("verdictOk").addEventListener("click", () => pickVerdict("LIFT OK"));
+$("verdictNo").addEventListener("click", () => pickVerdict("NO LIFT"));
+$("btnCheck").addEventListener("click", () => {
+  if (!round || round.answered) return;
+  const p = round.list[round.idx];
+  const comp = round.comp;
+  if (curVerdict === null){ alert("Pick Lift OK or No lift first."); return; }
+  const entered = comp.gross === null ? null : parseNet($("netInput").value);
+  if (comp.gross !== null && entered === null){ alert("Type the net capacity first (a number, in pounds)."); return; }
+  round.answered = true;
+  $("btnCheck").disabled = true;
+  const g = gradeAnswer(p, comp, entered, curVerdict);
+  if (g.right){ round.right++; missRemove(p); } else { missAdd(p); }
+  saveMisses();
+  const fb = $("probFeedback");
+  fb.hidden = false;
+  fb.className = "feedback " + (g.right ? "good" : "bad");
+  fb.innerHTML = "";
+  if (g.right){
+    fb.appendChild(el("div", "Correct!", "verdict"));
+    fb.appendChild(el("p", comp.gross === null
+      ? "No lift — the chart cell is blank."
+      : "Net " + fmt(comp.net) + " lb, verdict " + comp.verdict + "."));
+  } else {
+    fb.appendChild(el("div", "Not quite — here is the working.", "verdict"));
+    if (comp.gross !== null && !g.netOk){
+      fb.appendChild(el("p", "You said the net was " + fmt(entered) + " lb. The right net is " + fmt(comp.net) + " lb. " + diagnoseNet(entered, comp)));
+    }
+    if (!g.verdictOk){
+      fb.appendChild(el("p", "You said " + (curVerdict === "LIFT OK" ? "lift OK" : "no lift") + ". The right call is " + comp.verdict + ". " + diagnoseVerdict(curVerdict, comp, p)));
+    }
+  }
+  const w = document.createElement("div");
+  w.innerHTML = workingHTML(p, comp);
+  fb.appendChild(w);
+  $("btnProbNext").textContent = round.mode === "practice" ? "Next problem" : (round.idx + 1 >= round.list.length ? "See results" : "Next problem");
+  $("btnProbNext").hidden = false;
+});
+$("btnProbNext").addEventListener("click", () => {
+  if (!round) return;
+  if (round.mode === "practice"){
+    round.list = [genProblem()];
+    round.idx = 0;
+    renderProblem();
+    return;
+  }
+  round.idx++;
+  if (round.idx >= round.list.length){ finishRound(); return; }
+  renderProblem();
+});
+$("btnProbQuit").addEventListener("click", () => { refreshHome(); show("view-home"); });
+function finishRound(){
+  const left = misses.length;
+  if (round.mode === "misses"){
+    $("probDoneTitle").textContent = "Misses deck";
+    $("probDoneScore").textContent = left === 0
+      ? "Deck clear — you got them all right!"
+      : "You got " + round.right + " of " + round.list.length + " right";
+    $("probDoneNote").textContent = left === 0
+      ? "Nothing left in your misses deck."
+      : left + (left === 1 ? " problem" : " problems") + " still in your deck.";
+    $("btnProbDoneAgain").style.display = left === 0 ? "none" : "";
+    $("btnProbDoneAgain").textContent = "Keep going";
+    $("btnProbDoneAgain").onclick = () => startPracticeRound("misses");
+  }
+  refreshHome();
+  show("view-prob-done");
+  round = null;
+}
+$("btnProbDoneHome").addEventListener("click", () => { refreshHome(); show("view-home"); });
+
+/* ---------- timed drill ---------- */
+const TIMED_MS = 60 * 60 * 1000; // 60 minutes
+const TIMED_N = 20;
+let timed = null; // {problems, idx, answers:{i:{net,verdict}}, endAt}
+let timerId = null;
+let timedVerdict = null;
+function startTimed(){
+  const saved = store.get("timed", null);
+  if (saved && saved.endAt && saved.endAt > Date.now() && Array.isArray(saved.problems) && saved.problems.length === TIMED_N){
+    timed = saved;
+  } else {
+    const problems = [];
+    for (let i = 0; i < TIMED_N; i++) problems.push(genProblem());
+    timed = {problems: problems, idx: 0, answers: {}, endAt: Date.now() + TIMED_MS};
+    store.set("timed", timed);
+  }
+  renderTimed();
+  show("view-timed");
+  if (timerId) clearInterval(timerId);
+  timerId = setInterval(tickClock, 1000);
+  tickClock();
+}
+function tickClock(){
+  if (!timed) return;
+  const left = timed.endAt - Date.now();
+  const clock = $("timedClock");
+  clock.textContent = fmtTime(left);
+  clock.classList.toggle("low", left < 10 * 60 * 1000);
+  if (left <= 0) finishTimed();
+}
+function renderTimed(){
+  const p = timed.problems[timed.idx];
+  const comp = computeProblem(p);
+  timed.comp = comp;
+  $("timedProgress").textContent = "Problem " + (timed.idx + 1) + " of " + TIMED_N;
+  $("timedSetup").innerHTML = setupHTML(p);
+  $("timedChartHolder").hidden = true;
+  $("timedChartHolder").innerHTML = "";
+  $("btnTimedShowChart").textContent = "Show the chart";
+  const saved = timed.answers[timed.idx] || {};
+  if (comp.gross === null){
+    $("timedNetInput").value = "";
+    $("timedNetInput").disabled = true;
+    $("timedNetInput").placeholder = "No net — the chart cell is blank";
+    $("timedNetHint").textContent = "There is no gross capacity to work from. Answer the lift question only.";
+  } else {
+    $("timedNetInput").value = saved.net === undefined || saved.net === null ? "" : String(saved.net);
+    $("timedNetInput").disabled = false;
+    $("timedNetInput").placeholder = "e.g. 20700";
+    $("timedNetHint").textContent = "Type the number only — no commas needed.";
+  }
+  timedVerdict = saved.verdict || null;
+  $("timedVerdictOk").classList.toggle("selected", timedVerdict === "LIFT OK");
+  $("timedVerdictNo").classList.toggle("selected", timedVerdict === "NO LIFT");
+  $("btnTimedBack").disabled = timed.idx === 0;
+  $("btnTimedNext").textContent = timed.idx + 1 >= TIMED_N ? "Finish drill" : "Next";
+}
+$("btnTimedShowChart").addEventListener("click", () => {
+  const holder = $("timedChartHolder");
+  if (holder.hidden){
+    const comp = timed.comp;
+    holder.innerHTML = chartTableHTML(comp.effBoom !== null && comp.effRadius !== null ? {boom: comp.effBoom, radius: comp.effRadius} : null);
+    holder.hidden = false;
+    $("btnTimedShowChart").textContent = "Hide the chart";
+  } else {
+    holder.hidden = true;
+    holder.innerHTML = "";
+    $("btnTimedShowChart").textContent = "Show the chart";
+  }
+});
+$("timedVerdictOk").addEventListener("click", () => { timedVerdict = "LIFT OK"; $("timedVerdictOk").classList.add("selected"); $("timedVerdictNo").classList.remove("selected"); saveTimedAnswer(); });
+$("timedVerdictNo").addEventListener("click", () => { timedVerdict = "NO LIFT"; $("timedVerdictNo").classList.add("selected"); $("timedVerdictOk").classList.remove("selected"); saveTimedAnswer(); });
+$("timedNetInput").addEventListener("input", saveTimedAnswer);
+function saveTimedAnswer(){
+  if (!timed) return;
+  const comp = timed.comp;
+  const net = comp.gross === null ? null : parseNet($("timedNetInput").value);
+  timed.answers[timed.idx] = {net: net, verdict: timedVerdict};
+  store.set("timed", timed);
+}
+$("btnTimedBack").addEventListener("click", () => {
+  if (!timed || timed.idx === 0) return;
+  saveTimedAnswer();
+  timed.idx--; store.set("timed", timed); renderTimed();
+});
+$("btnTimedNext").addEventListener("click", () => {
+  if (!timed) return;
+  saveTimedAnswer();
+  if (timed.idx + 1 >= TIMED_N){ finishTimed(); return; }
+  timed.idx++; store.set("timed", timed); renderTimed();
+});
+$("btnTimedQuit").addEventListener("click", () => {
+  if (!confirm("Quit this drill? Your answers and the time left are saved — you can come back and finish it.")) return;
+  if (timerId){ clearInterval(timerId); timerId = null; }
+  refreshHome(); show("view-home");
+});
+function finishTimed(){
+  if (timerId){ clearInterval(timerId); timerId = null; }
+  if (!timed) return;
+  let right = 0;
+  const missed = [];
+  timed.problems.forEach((p, i) => {
+    const comp = computeProblem(p);
+    const a = timed.answers[i] || {};
+    const g = gradeAnswer(p, comp, a.net === undefined ? null : a.net, a.verdict || null);
+    if (g.right) right++;
+    else { missed.push({p: p, comp: comp, a: a}); missAdd(p); }
+  });
+  saveMisses();
+  store.del("timed");
+  timed = null;
+  $("scoreLine").textContent = "You got " + right + " of " + TIMED_N + " right";
+  $("scoreNote").textContent = missed.length === 0
+    ? "A perfect run. Nothing was added to your misses deck."
+    : missed.length + (missed.length === 1 ? " problem" : " problems") + " added to your misses deck.";
+  const rev = $("scoreReview");
+  rev.innerHTML = "";
+  if (missed.length > 0){
+    rev.appendChild(el("h2", "Review what you missed"));
+    missed.forEach(m => {
+      const d = el("div", null, "review");
+      d.appendChild(el("p", m.p.boom + " ft boom, " + m.p.radius + " ft radius, load " + fmt(m.p.load) + " lb.", "rq"));
+      const yourNet = m.a.net === undefined || m.a.net === null ? "no net given" : "your net: " + fmt(m.a.net) + " lb";
+      const yourVerdict = m.a.verdict ? "your call: " + m.a.verdict : "no call given";
+      d.appendChild(el("p", yourNet + " — " + yourVerdict, "ra"));
+      d.appendChild(el("p", "Right answer: net " + (m.comp.net === null ? "— (blank cell)" : fmt(m.comp.net) + " lb") + ", " + m.comp.verdict + ".", "ra"));
+      const w = document.createElement("div");
+      w.innerHTML = workingHTML(m.p, m.comp);
+      d.appendChild(w);
+      rev.appendChild(d);
+    });
+  }
+  refreshHome();
+  show("view-score");
+}
+$("btnScoreHome").addEventListener("click", () => { refreshHome(); show("view-home"); });
+$("btnScoreAgain").addEventListener("click", startTimed);
+
+refreshHome();
+window.__cco = {CHART: CHART, resolveCell: resolveCell, computeProblem: computeProblem, genProblem: genProblem, gradeAnswer: gradeAnswer};
+</script>
+</body>
+</html>

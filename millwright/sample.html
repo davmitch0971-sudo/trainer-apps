@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Seal Millwright 433A Practice Trainer — Free Sample</title>
+<style>
+:root{
+  --ink:#1a1a1a; --muted:#5b5b5b; --accent:#1d4ed8; --accent-dark:#1e40af;
+  --good:#15803d; --good-bg:#dcfce7; --bad:#b91c1c; --bad-bg:#fee2e2;
+  --line:#d4d4d4; --bg:#f4f4f5; --card:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+.topbar{background:var(--card);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{font-weight:800;font-size:1.05rem;background:none;border:none;padding:8px 0;cursor:pointer;color:var(--ink);text-align:left}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+h1{font-size:clamp(1.5rem,6vw,2rem);margin:.3em 0}
+h2{font-size:1.25rem;margin:.6em 0}
+p{margin:.5em 0}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.view{display:none}
+.view.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.btn{display:block;width:100%;min-height:52px;margin:10px 0;padding:12px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;text-align:center}
+.btn:active{background:var(--accent-dark)}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn-ghost:active{background:#e4e4e7}
+.btn:disabled{opacity:.5;cursor:default}
+.btn .sub{display:block;font-weight:400;font-size:.85rem;opacity:.9}
+a.btn{text-decoration:none}
+.opt{display:block;width:100%;min-height:52px;margin:8px 0;padding:14px 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem;line-height:1.4;cursor:pointer;text-align:left}
+.opt:active{border-color:var(--accent)}
+.opt.selected{border-color:var(--accent);background:#eff6ff}
+.opt.correct{background:var(--good-bg);border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.opt .key{font-weight:800;margin-right:6px}
+.feedback{border-radius:10px;padding:14px 16px;margin:12px 0}
+.feedback.good{background:var(--good-bg);border:1px solid var(--good)}
+.feedback.bad{background:var(--bad-bg);border:1px solid var(--bad)}
+.feedback .verdict{font-weight:800;font-size:1.1rem;margin-bottom:4px}
+.progress{color:var(--muted);font-size:.95rem}
+.qtext{font-size:1.15rem;font-weight:600;margin:10px 0}
+.score-big{font-size:1.6rem;font-weight:800;text-align:center;margin:16px 0}
+.center{text-align:center}
+.navrow{display:flex;gap:10px}
+.navrow .btn{flex:1}
+.linklike{background:none;border:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:.95rem}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <button class="brand" id="brandBtn">Red Seal Millwright 433A Practice Trainer — Free Sample<small>Industrial Mechanic (Millwright)</small></button>
+  <span class="muted small">Free sample</span>
+</div></header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="view active" id="view-home">
+  <h1>Red Seal Millwright 433A Practice Trainer — Free Sample</h1>
+  <p>Try 25 free practice questions from the millwright trainer. One question at a time, with an explanation for every answer.</p>
+  <p class="muted small">These are original practice questions, written to the official Red Seal blueprint. They are not real exam questions, and this trainer is not affiliated with the Red Seal Program, the CCDA, or Skilled Trades Ontario. This exam is Canada-only.</p>
+  <div class="card">
+    <p><strong>25</strong> free practice questions</p>
+    <p><strong>Study mode:</strong> one question at a time, with explanations</p>
+    <p><strong>No sign-up, no card</strong> — just try it</p>
+  </div>
+  <button class="btn" id="btnStart">Start the free sample<span class="sub">25 questions, about 15 minutes</span></button>
+  <a class="btn btn-ghost" id="btnBuyHome" href="https://ko-fi.com/david19347" target="_blank" rel="noopener">Get the full app — 135 questions, $49 once<span class="sub">Timed 4-hour mock and a misses deck included</span></a>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="view-quiz">
+  <p class="progress" id="quizProgress"></p>
+  <p class="qtext" id="quizQ"></p>
+  <div id="quizOpts"></div>
+  <div class="feedback" id="quizFeedback" hidden></div>
+  <div class="navrow">
+    <button class="btn btn-ghost" id="btnQuizQuit">Quit</button>
+    <button class="btn" id="btnQuizNext" hidden>Next</button>
+  </div>
+</section>
+
+<!-- DONE -->
+<section class="view" id="view-done">
+  <h2>Sample finished</h2>
+  <p class="score-big" id="doneScore"></p>
+  <p class="center muted">The real exam is 135 questions and you need 95 right. The full app has 135 questions, a timed 4-hour mock, and a misses deck that re-drills only what you got wrong.</p>
+  <a class="btn" id="btnBuyDone" href="https://ko-fi.com/david19347" target="_blank" rel="noopener">Get the full app — 135 questions, $49 once</a>
+  <button class="btn btn-ghost" id="btnAgain">Take the sample again</button>
+  <p class="center"><button class="linklike" id="btnDoneHome">Back to the start</button></p>
+</section>
+
+</main>
+<script>
+"use strict";
+const QUESTIONS = [{"id":"A3","section":"A","fact":"F2","q":"A learner writes the Red Seal millwright exam in Ontario and another learner writes it in Alberta. Which is true?","options":["They write different exams","They write the same national exam","Alberta's exam has fewer questions","Ontario's exam has a higher pass mark"],"answer":1,"why":"it is the same national exam everywhere in Canada; the pass mark and question count are the same in every province."},{"id":"A6","section":"A","fact":"F5","q":"What is the pass mark?","options":["60%","65%","70%","80%"],"answer":2,"why":"70% — at least 95 right out of 135."},{"id":"A9","section":"A","fact":"F17","q":"With 4 hours for 135 questions, how much time is that per question?","options":["About 1 minute","About 1 minute 47 seconds","About 2 minutes 30 seconds","About 3 minutes"],"answer":1,"why":"240 minutes ÷ 135 = 1.78 minutes, about 1 minute 47 seconds per question."},{"id":"A19","section":"A","fact":"F9","q":"You pass the Red Seal exam in Ontario, then move to Alberta for work. What happens?","options":["You must write Alberta's exam","You must wait a year","Nothing — the Red Seal is recognized across Canada, no re-testing","You must pay a transfer fee and re-test"],"answer":2,"why":"the Red Seal lets you work in any province — pass once, no re-testing when you move; it has been a Red Seal trade since 1964 and is available in all 13 provinces and territories."},{"id":"A25","section":"A","fact":"Pack §5-8","q":"A ladder is set up against a wall. The ladder reaches 16 feet up the wall. How far out from the wall should the foot of the ladder be?","options":["2 feet","4 feet","8 feet","16 feet"],"answer":1,"why":"the ladder ratio is 4 to 1 — 1 foot out for every 4 feet up, so 16 feet up means 4 feet out; 8 feet would be a 2-to-1 ratio, which is wrong."},{"id":"B5","section":"B","fact":"F14","q":"At 30° from level, how much of the load does each leg of a two-leg sling carry?","options":["Half the load","About 58% of the load","About 71% of the load","The whole load"],"answer":3,"why":"at 30° each leg carries the WHOLE load — double what it carries hanging straight down; this is the trap that fails riggers."},{"id":"B7","section":"B","fact":"F14","q":"A 2,000 lb load hangs on two sling legs at 60°. About how much tension is in each leg?","options":["1,000 lb","1,155 lb","1,414 lb","2,000 lb"],"answer":1,"why":"each leg's share is 1,000 lb ÷ sin 60° (0.866) = about 1,155 lb; 1,000 lb would be the answer if you forgot the angle adds tension."},{"id":"B13","section":"B","fact":"F14","q":"A 2,000 lb load is rigged on two sling legs at 30°. Each sling is rated for 1,500 lb. Is the lift safe?","options":["Yes — each leg only carries 1,000 lb","Yes — the slings share the load equally","No — each leg carries 2,000 lb, more than the 1,500 lb rating","No — because the load is too heavy for two slings"],"answer":2,"why":"at 30° each leg carries the whole 2,000 lb load, which is over the 1,500 lb rating; the \"1,000 lb each\" answer forgets the angle doubles the tension."},{"id":"C1","section":"C","fact":"Hook 9","q":"What does VAVOHAHO stand for?","options":["Vertical alignment, vertical offset, horizontal alignment, horizontal offset","Vertical angular, vertical offset, horizontal angular, horizontal offset","Vertical axial, vertical offset, horizontal axial, horizontal offset","Vibration analysis, vertical offset, horizontal analysis, horizontal offset"],"answer":1,"why":"VAVOHAHO is vertical angular, vertical offset, horizontal angular, horizontal offset — in that order."},{"id":"C2","section":"C","fact":"Q2","q":"What is the FIRST step when you align a shaft?","options":["Horizontal offset","Vertical offset","Vertical angular","Horizontal angular"],"answer":2,"why":"the order is VAVOHAHO — vertical angular first."},{"id":"C8","section":"C","fact":"Hook 6","q":"True or false: final shaft alignment comes AFTER the grout sets and the bolts are torqued.","options":["True","False — final alignment comes before grouting","False — grout is never used","False — bolts are torqued after alignment"],"answer":0,"why":"true — final alignment comes after the grout sets and the bolts are torqued; do it early and you do it twice."},{"id":"C15","section":"C","fact":"Hook 7","q":"A stack of thin shims under one machine foot makes what kind of foot?","options":["A solid foot","A springy foot","A level foot","A grouted foot"],"answer":1,"why":"a stack of thin shims makes a springy foot — and a springy foot will NOT hold alignment."},{"id":"C17","section":"C","fact":"F15","q":"How do you work out how much a metal shaft grows when it gets hot?","options":["Length × temperature change","Length × 0.0000063 × temperature change","Length ÷ 0.0000063","Temperature change × 0.0000063"],"answer":1,"why":"growth = length × 0.0000063 × temperature change — all three numbers matter."},{"id":"C18","section":"C","fact":"F15","q":"A 12-inch pump shaft heats from 70°F to 180°F. How much longer does it get?","options":["0.0042 inches","0.0083 inches","0.0166 inches","0.083 inches"],"answer":1,"why":"12 × 0.0000063 × 110 = 0.008316, about 0.0083 inches."},{"id":"D1","section":"D","fact":"F8","q":"Which machine moves bulk material through a plant?","options":["Pump","Fan","Conveyor","Furnace"],"answer":2,"why":"a conveyor moves material through the plant; a pump moves liquid, a fan moves air, a furnace heats material."},{"id":"D11","section":"D","fact":"Pack §5-9","q":"What do you need before going inside a tank?","options":["A ladder","A confined space permit","A paintbrush","A new pump"],"answer":1,"why":"you need a confined space permit to go inside a tank."},{"id":"D13","section":"D","fact":"F8","q":"Before installing a pump, what does the millwright read?","options":["A novel","Blueprints","A wage table","A bus schedule"],"answer":1,"why":"a millwright reads blueprints before installing a machine."},{"id":"D19","section":"D","fact":"F6","q":"Pumps, fans, tanks and conveyors fall under which blueprint block?","options":["Block A — Common occupational skills","Block B — Rigging","Block D — Material handling / process systems","Block F — Maintenance and commissioning"],"answer":2,"why":"material handling and process systems is Block D."},{"id":"E1","section":"E","fact":"Hook 8","q":"In what order does the FRL unit go in on an air line?","options":["Lubricator, Regulator, Filter","Regulator, Filter, Lubricator","Filter, Regulator, Lubricator","Filter, Lubricator, Regulator"],"answer":2,"why":"Filter, Regulator, Lubricator — in that order."},{"id":"E5","section":"E","fact":"Q3","q":"What does the Filter in an FRL unit do?","options":["Sets the pressure","Adds oil for the tools","Cleans the air","Heats the air"],"answer":2,"why":"the filter cleans the air; the regulator sets the pressure and the lubricator adds oil."},{"id":"E10","section":"E","fact":"Q3","q":"An air tool is running rough and dry. The FRL is installed Lubricator–Regulator–Filter. What is wrong?","options":["The tool needs a new hose","The FRL is backwards — it must be Filter, Regulator, Lubricator","The tool needs more pressure","The filter is too clean"],"answer":1,"why":"Lubricator–Regulator–Filter is backwards; the right order is Filter, Regulator, Lubricator — backwards, the tools get dirty air at the wrong pressure with no oil."},{"id":"E17","section":"E","fact":"Q3","q":"What does \"FRL\" stand for?","options":["Flow, Return, Line","Filter, Regulator, Lubricator","Force, Resistance, Load","Fan, Relay, Light"],"answer":1,"why":"FRL is Filter, Regulator, Lubricator — in that order on the air line."},{"id":"F5","section":"F","fact":"Q5","q":"In commissioning a machine, when is the final alignment done?","options":["Before grouting","After grouting, once the grout has set","Before levelling","Before the bolts are torqued"],"answer":1,"why":"final alignment comes only after the grout has set — align before grouting and the machine moves when the grout cures."},{"id":"F11","section":"F","fact":"F15","q":"Why must you allow for heat growth when you align a machine that runs hot?","options":["The bolts loosen when hot","A \"perfect\" cold alignment is wrong once the machine runs hot — the shaft grows","The grout melts","The shims fall out"],"answer":1,"why":"metal grows when it gets hot (a 12-inch shaft grows 0.0083 inches from 70°F to 180°F), so a cold alignment shifts once the machine runs hot."},{"id":"F13","section":"F","fact":"F6","q":"How many exam questions come from Block F (Preventative and predictive maintenance, commissioning and decommissioning)?","options":["16","17","21","24"],"answer":0,"why":"Block F has 16 questions — the smallest block, 11.9% of the exam."}];
+
+const $ = id => document.getElementById(id);
+function el(tag, text, cls){
+  const n = document.createElement(tag);
+  if (text !== undefined && text !== null) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+function show(id){
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+let quiz = null; // {idx, right, answered}
+
+$("btnStart").addEventListener("click", () => {
+  quiz = {idx: 0, right: 0, answered: false};
+  renderQuiz();
+});
+$("brandBtn").addEventListener("click", () => show("view-home"));
+$("btnDoneHome").addEventListener("click", () => show("view-home"));
+$("btnAgain").addEventListener("click", () => {
+  quiz = {idx: 0, right: 0, answered: false};
+  renderQuiz();
+});
+
+function renderQuiz(){
+  const q = QUESTIONS[quiz.idx];
+  $("quizProgress").textContent = "Question " + (quiz.idx + 1) + " of " + QUESTIONS.length;
+  $("quizQ").textContent = q.q;
+  const box = $("quizOpts");
+  box.innerHTML = "";
+  q.options.forEach((opt, i) => {
+    const b = el("button", null, "opt");
+    b.appendChild(el("span", "ABCD"[i], "key"));
+    b.appendChild(document.createTextNode(opt));
+    b.addEventListener("click", () => chooseOption(i));
+    box.appendChild(b);
+  });
+  $("quizFeedback").hidden = true;
+  $("btnQuizNext").hidden = true;
+  quiz.answered = false;
+  show("view-quiz");
+}
+function chooseOption(i){
+  if (!quiz || quiz.answered) return;
+  quiz.answered = true;
+  const q = QUESTIONS[quiz.idx];
+  const opts = $("quizOpts").querySelectorAll(".opt");
+  opts.forEach(o => { o.disabled = true; });
+  const correct = i === q.answer;
+  if (correct) quiz.right++;
+  opts[q.answer].classList.add("correct");
+  if (!correct) opts[i].classList.add("wrong");
+  const fb = $("quizFeedback");
+  fb.hidden = false;
+  fb.className = "feedback " + (correct ? "good" : "bad");
+  fb.innerHTML = "";
+  fb.appendChild(el("div", correct ? "Correct!" : "Not quite — the right answer is " + "ABCD"[q.answer] + ".", "verdict"));
+  fb.appendChild(el("p", q.why));
+  $("btnQuizNext").textContent = quiz.idx + 1 >= QUESTIONS.length ? "See results" : "Next";
+  $("btnQuizNext").hidden = false;
+}
+$("btnQuizNext").addEventListener("click", () => {
+  if (!quiz) return;
+  quiz.idx++;
+  if (quiz.idx >= QUESTIONS.length){ finishQuiz(); return; }
+  renderQuiz();
+});
+$("btnQuizQuit").addEventListener("click", () => show("view-home"));
+function finishQuiz(){
+  $("doneScore").textContent = "You got " + quiz.right + " of " + QUESTIONS.length + " right";
+  quiz = null;
+  show("view-done");
+}
+</script>
+</body>
+</html>

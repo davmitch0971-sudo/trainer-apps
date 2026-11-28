@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRCST Practice Trainer — Free Sample</title>
+<style>
+:root{
+  --ink:#1a1a1a; --muted:#5b5b5b; --accent:#1d4ed8; --accent-dark:#1e40af;
+  --good:#15803d; --good-bg:#dcfce7; --bad:#b91c1c; --bad-bg:#fee2e2;
+  --line:#d4d4d4; --bg:#f4f4f5; --card:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+.topbar{background:var(--card);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{font-weight:800;font-size:1.05rem;background:none;border:none;padding:8px 0;cursor:pointer;color:var(--ink);text-align:left}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+h1{font-size:clamp(1.5rem,6vw,2rem);margin:.3em 0}
+h2{font-size:1.25rem;margin:.6em 0}
+p{margin:.5em 0}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.view{display:none}
+.view.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.btn{display:block;width:100%;min-height:52px;margin:10px 0;padding:12px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;text-align:center}
+.btn:active{background:var(--accent-dark)}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn-ghost:active{background:#e4e4e7}
+.btn:disabled{opacity:.5;cursor:default}
+.btn .sub{display:block;font-weight:400;font-size:.85rem;opacity:.9}
+a.btn{text-decoration:none}
+.opt{display:block;width:100%;min-height:52px;margin:8px 0;padding:14px 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem;line-height:1.4;cursor:pointer;text-align:left}
+.opt:active{border-color:var(--accent)}
+.opt.selected{border-color:var(--accent);background:#eff6ff}
+.opt.correct{background:var(--good-bg);border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:1}
+.opt .key{font-weight:800;margin-right:6px}
+.feedback{border-radius:10px;padding:14px 16px;margin:12px 0}
+.feedback.good{background:var(--good-bg);border:1px solid var(--good)}
+.feedback.bad{background:var(--bad-bg);border:1px solid var(--bad)}
+.feedback .verdict{font-weight:800;font-size:1.1rem;margin-bottom:4px}
+.progress{color:var(--muted);font-size:.95rem}
+.qtext{font-size:1.15rem;font-weight:600;margin:10px 0}
+.score-big{font-size:1.6rem;font-weight:800;text-align:center;margin:16px 0}
+.center{text-align:center}
+.navrow{display:flex;gap:10px}
+.navrow .btn{flex:1}
+.linklike{background:none;border:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:.95rem}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <button class="brand" id="brandBtn">CRCST Practice Trainer — Free Sample<small>Sterile Processing</small></button>
+  <span class="muted small">Free sample</span>
+</div></header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="view active" id="view-home">
+  <h1>CRCST Practice Trainer — Free Sample</h1>
+  <p>Try 10 free practice questions from the CRCST trainer. One question at a time, with an explanation for every answer.</p>
+  <p class="muted small">These are original practice questions, written to the public HSPA content outline. They are not real exam questions, and this trainer is not affiliated with HSPA.</p>
+  <div class="card">
+    <p><strong>10</strong> free practice questions</p>
+    <p><strong>Study mode:</strong> one question at a time, with explanations</p>
+    <p><strong>No sign-up, no card</strong> — just try it</p>
+  </div>
+  <button class="btn" id="btnStart">Start the free sample<span class="sub">10 questions, about 5 minutes</span></button>
+  <a class="btn btn-ghost" id="btnBuyHome" href="https://ko-fi.com/david19347" target="_blank" rel="noopener">Get the full app — 150 questions, $29 once<span class="sub">Timed mocks and a misses deck included</span></a>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="view-quiz">
+  <p class="progress" id="quizProgress"></p>
+  <p class="qtext" id="quizQ"></p>
+  <div id="quizOpts"></div>
+  <div class="feedback" id="quizFeedback" hidden></div>
+  <div class="navrow">
+    <button class="btn btn-ghost" id="btnQuizQuit">Quit</button>
+    <button class="btn" id="btnQuizNext" hidden>Next</button>
+  </div>
+</section>
+
+<!-- DONE -->
+<section class="view" id="view-done">
+  <h2>Sample finished</h2>
+  <p class="score-big" id="doneScore"></p>
+  <p class="center muted">The full app has 150 questions, timed mocks, and a misses deck that re-drills only what you got wrong.</p>
+  <a class="btn" id="btnBuyDone" href="https://ko-fi.com/david19347" target="_blank" rel="noopener">Get the full app — 150 questions, $29 once</a>
+  <button class="btn btn-ghost" id="btnAgain">Take the sample again</button>
+  <p class="center"><button class="linklike" id="btnDoneHome">Back to the start</button></p>
+</section>
+
+</main>
+<script>
+"use strict";
+const QUESTIONS = [{"id":"ST-03","section":"Sterilization Process","fact":20,"q":"For wrapped supplies in a gravity displacement sterilizer, what temperature and time does the CDC recognise as a minimum?","options":["132°C (270°F) for 4 minutes","121°C (250°F) for 30 minutes","121°C (250°F) for 4 minutes","132°C (270°F) for 30 minutes"],"answer":1,"why":"The CDC minimum for wrapped supplies in a gravity sterilizer is 121°C (250°F) for 30 minutes. The tempting wrong pick is 132°C for 4 minutes — that is the prevacuum minimum, not the gravity minimum."},{"id":"DC-08","section":"Departmental","fact":6,"q":"How many questions are on the exam, and how many count toward your score?","options":["100 questions, all 100 count","150 questions, 125 count","125 questions, 100 count","200 questions, 150 count"],"answer":1,"why":"The exam has 150 multiple-choice questions, and only 125 count — the other 25 are pretest questions. The tempting wrong pick is \"150 questions, all 150 count\" — 25 of them are unscored pretest questions."},{"id":"ST-09","section":"Sterilization Process","fact":21,"q":"How often is the Bowie-Dick test run?","options":["Once a week","Every day the prevacuum sterilizer is used, before the first load","Once a month","Only when a load fails"],"answer":1,"why":"The Bowie-Dick test is run every day the prevacuum sterilizer is used, before the first load. The tempting wrong pick is \"once a week\" — weekly is the biological indicator minimum, not the Bowie-Dick schedule."},{"id":"ST-16","section":"Sterilization Process","fact":22,"q":"Which organism's spores are used in a steam biological indicator?","options":["Staphylococcus aureus","Geobacillus stearothermophilus","Escherichia coli","Pseudomonas aeruginosa"],"answer":1,"why":"The steam biological indicator uses spores of Geobacillus stearothermophilus. The tempting wrong pick is Staphylococcus aureus — that is a common germ, but it is not the spore used in the steam biological indicator."},{"id":"ID-01","section":"Instrument ID","fact":30,"q":"Which scissors are used for delicate tissue?","options":["Mayo scissors","Metzenbaum scissors","A hemostat","A retractor"],"answer":1,"why":"Metzenbaum scissors are for delicate tissue. The tempting wrong pick is Mayo scissors — they are for heavy tissue and suture, not delicate tissue."},{"id":"ID-11","section":"Instrument ID","fact":31,"q":"Gold handles on a pair of scissors usually mean what?","options":["Super cut scissors","Tungsten carbide inserts","300-series steel","The scissors are for basins"],"answer":1,"why":"Gold handles usually mean tungsten carbide inserts. The tempting wrong pick is \"super cut\" — that is what black handles commonly mean."},{"id":"PC-01","section":"Patient Care Equipment","fact":24,"q":"An endoscope is which Spaulding class, and what must it get at minimum?","options":["Critical — sterilization","Semi-critical — at least high-level disinfection","Non-critical — cleaning plus low-level disinfection","Critical — low-level disinfection"],"answer":1,"why":"An endoscope touches mucous membranes, so it is semi-critical and needs at least high-level disinfection. The tempting wrong pick is \"critical — sterilization\" — critical is for devices that enter sterile tissue or the bloodstream."},{"id":"ST-07","section":"Sterilization Process","fact":25,"q":"A tray comes out of the sterilizer wet. Is it sterile?","options":["Yes, wet packs are still sterile","No, a wet pack is not sterile and must be reprocessed","Yes, as long as it was a prevacuum cycle","No, but it can be dried and used"],"answer":1,"why":"A wet pack is not sterile and must be reprocessed. The tempting wrong pick is \"it can be dried and used\" — a wet pack must go through reprocessing, not just drying."},{"id":"CL-19","section":"Cleaning & Decontamination","fact":10,"q":"How many of the 400 hands-on hours must be in decontamination?","options":["16 hours","24 hours","120 hours","400 hours"],"answer":2,"why":"Decontamination requires 120 of the 400 hours. The tempting wrong pick is 24 hours — that is the amount for storage and distribution, not decontamination."},{"id":"ST-21","section":"Sterilization Process","fact":26,"q":"Can immediate-use steam sterilization (IUSS) be used for an implant?","options":["Yes, implants are fine in IUSS","Yes, but only in a prevacuum cycle","No, IUSS must never be used for implants","Yes, if the implant is held for 24 hours first"],"answer":2,"why":"IUSS must never be used for implants. The tempting wrong pick is \"yes, if the implant is held for 24 hours first\" — holding does not make IUSS safe for implants; IUSS is only for an urgent, unplanned need during a case in progress."}];
+
+const $ = id => document.getElementById(id);
+function el(tag, text, cls){
+  const n = document.createElement(tag);
+  if (text !== undefined && text !== null) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+function show(id){
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+let quiz = null; // {idx, right, answered}
+
+$("btnStart").addEventListener("click", () => {
+  quiz = {idx: 0, right: 0, answered: false};
+  renderQuiz();
+});
+$("brandBtn").addEventListener("click", () => show("view-home"));
+$("btnDoneHome").addEventListener("click", () => show("view-home"));
+$("btnAgain").addEventListener("click", () => {
+  quiz = {idx: 0, right: 0, answered: false};
+  renderQuiz();
+});
+
+function renderQuiz(){
+  const q = QUESTIONS[quiz.idx];
+  $("quizProgress").textContent = "Question " + (quiz.idx + 1) + " of " + QUESTIONS.length;
+  $("quizQ").textContent = q.q;
+  const box = $("quizOpts");
+  box.innerHTML = "";
+  q.options.forEach((opt, i) => {
+    const b = el("button", null, "opt");
+    b.appendChild(el("span", "ABCD"[i], "key"));
+    b.appendChild(document.createTextNode(opt));
+    b.addEventListener("click", () => chooseOption(i));
+    box.appendChild(b);
+  });
+  $("quizFeedback").hidden = true;
+  $("btnQuizNext").hidden = true;
+  quiz.answered = false;
+  show("view-quiz");
+}
+function chooseOption(i){
+  if (!quiz || quiz.answered) return;
+  quiz.answered = true;
+  const q = QUESTIONS[quiz.idx];
+  const opts = $("quizOpts").querySelectorAll(".opt");
+  opts.forEach(o => { o.disabled = true; });
+  const correct = i === q.answer;
+  if (correct) quiz.right++;
+  opts[q.answer].classList.add("correct");
+  if (!correct) opts[i].classList.add("wrong");
+  const fb = $("quizFeedback");
+  fb.hidden = false;
+  fb.className = "feedback " + (correct ? "good" : "bad");
+  fb.innerHTML = "";
+  fb.appendChild(el("div", correct ? "Correct!" : "Not quite — the right answer is " + "ABCD"[q.answer] + ".", "verdict"));
+  fb.appendChild(el("p", q.why));
+  $("btnQuizNext").textContent = quiz.idx + 1 >= QUESTIONS.length ? "See results" : "Next";
+  $("btnQuizNext").hidden = false;
+}
+$("btnQuizNext").addEventListener("click", () => {
+  if (!quiz) return;
+  quiz.idx++;
+  if (quiz.idx >= QUESTIONS.length){ finishQuiz(); return; }
+  renderQuiz();
+});
+$("btnQuizQuit").addEventListener("click", () => show("view-home"));
+function finishQuiz(){
+  $("doneScore").textContent = "You got " + quiz.right + " of " + QUESTIONS.length + " right";
+  quiz = null;
+  show("view-done");
+}
+</script>
+</body>
+</html>
