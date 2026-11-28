@@ -2,7 +2,7 @@
 
 Built all three YouTube Shorts in this order: CRCST, crane, and millwright.
 
-## Final files
+## V1 baseline files
 
 - `shorts/crcst-short-v1.mp4`
 - `shorts/crane-short-v1.mp4`
@@ -104,3 +104,40 @@ V3 technical checks:
 - Silence checks found only the existing sub-second sentence pause/final tail, not long silent gaps.
 
 No uploads or posts were made.
+
+## Shorts v4 — new photo sequences
+
+The v4 drafts replace only the requested photo passages. The approved AAC audio, hook bands, product/app passages, and end cards carry forward from the checked v3/v2 sources. Direct Pexels image downloads used in the renders are retained under `shorts/assets-v4/`; no Pixabay assets were used. All 12 photos were checked for watermarks.
+
+Final v4 files:
+
+- `shorts/crcst-short-v4.mp4`
+- `shorts/crane-short-v4.mp4`
+- `shorts/millwright-short-v4.mp4`
+
+| Short / time | Site | Photo ID | Search term | What the photo shows |
+|---|---|---:|---|---|
+| CRCST 0–2.5s | Pexels | 8197506 | `stressed student exam computer` | A stressed student at a laptop, head in hand. |
+| CRCST 2.5–4.27s | Pexels | 40490251 | `student taking exam classroom` | A student writing an exam in a classroom. |
+| CRCST 4.27–6s | Pexels | 31115182 | `test paper close-up` | A close-up of a student marking an exam answer sheet. |
+| CRCST 6–8.33s | Pexels | 6627665 | `autoclave sterilizer hospital` | A front-loading sterilizer with wrapped packs inside. |
+| CRCST 8.33–10.67s | Pexels | 8413159 | `autoclave sterilizer hospital` | A gloved hand opening a hospital autoclave. |
+| CRCST 10.67–13s | Pexels | 9951400 | `autoclave sterilizer hospital` | Gloved hands loading wrapped packs into a sterilizer. |
+| Crane 0–3s | Pexels | 29502217 | `mobile crane construction site` | A mobile crane on site with its jib raised. |
+| Crane 3–5.5s | Pexels | 14367433 | `crane hook block close-up` | A crane hook block hanging from the hoist line. |
+| Crane 5.5–8s | Pexels | 29224562 | `crane lifting a load` | An overhead crane and hook lifting steel members. |
+| Millwright 0–3s | Pexels | 29224568 | `rigger construction` | A worker handling rigging at an industrial crane hook. |
+| Millwright 3–5.5s | Pexels | 36003980 | `crane lifting metal beams sling` | Metal beams secured with webbing slings beneath a crane. |
+| Millwright 5.5–8s | Pexels | 37077738 | `load lifted by angled chain slings` | A suspended mesh load supported by multiple angled chain legs. |
+
+Each still receives a restrained 3.5% center zoom. The CRCST overlay changes from `121C / 30 MIN` to `132C / 4 MIN`; the crane worked-example passage carries `24,050 - 3,350 = 20,700` in the empty left gutter so the app text remains visible; the millwright sling passage carries `30 DEGREES = 100% PER LEG`. The suspended-mesh photo shows angled chain legs; their angle was not measured as exactly 30 degrees, so the overlay is the script’s teaching point, not a measurement of that photograph.
+
+V4 review and technical checks:
+
+- Reviewed full-size hook frames, one frame from each of the 12 photo segments, the product/app passages, and each end card. Photo subjects match the spoken passage; no watermark, clipped hook text, or cropped overlay text was found.
+- Photo holds range from 1.73 to 3.00 seconds, all below four seconds, with a slow zoom throughout each.
+- Confirmed 1080x1920, 30 fps video and AAC mono audio at 24 kHz with `ffprobe`: CRCST 23.00s (690 frames), crane 25.2667s (758 frames), millwright 20.20s (606 frames).
+- Extracted AAC streams from each v4 file and its source; SHA-256 hashes matched, confirming the approved audio is byte-identical.
+- End cards retain the original text and prices: CRCST `$29 once`, crane `$24 once`, millwright `$49 once` and `Canada only`.
+
+The v4 files are review drafts only. They were not uploaded or posted.

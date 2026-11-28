@@ -25,13 +25,17 @@ David does not paste long instructions any more. He opens this repo in Copilot a
 - `crcst/` — CRCST Sterile Processing trainer ($29). `index.html` = full app (150 questions). `sample.html` = free 10-question sample, live at https://davmitch0971-sudo.github.io/crcst-preview/. `bank.md` = the 150-question bank.
 - `millwright/` — Red Seal Millwright 433A trainer ($49, Canada only). `index.html` = full app (135 questions). `bank.md` = the 135-question bank. `sample.html` = free 25-question sample, live at https://davmitch0971-sudo.github.io/millwright-preview/.
 - `crane/` — CCO Crane Load-Chart trainer ($24). `index.html` = full app (problem generator + practice chart). `sample.html` = free sample (3 worked problems + cheat sheet), live at https://davmitch0971-sudo.github.io/crane-preview/.
-- `shorts/` — the YouTube Shorts: `crcst-short-v3.mp4` (23.00s), `crane-short-v2.mp4` (25.27s), `millwright-short-v3.mp4` (20.20s). Do NOT upload or post them — David taps yes first.
+- `shorts/` — the current YouTube Shorts: `crcst-short-v4.mp4` (23.00s), `crane-short-v4.mp4` (25.27s), and `millwright-short-v4.mp4` (20.20s). V4 photo sources are retained in `shorts/assets-v4/`. Do NOT upload or post them — David taps yes first.
 
-## NEXT TASK FOR COPILOT — add real pictures to the Shorts (v4) — do this first
+## COMPLETED TASK — add real pictures to the Shorts (v4)
+
+All three v4 drafts are rendered and checked. `SHORTS-BUILD.md` records each Pexels source, search term, subject, photo timing, and validation results. Approved audio, hooks, app passages, and end cards are preserved. Nothing was uploaded or posted.
+
+The original task brief and approved scripts follow for reference. Do not change their numbers or claims.
 
 David watched v3 and he is right: the whole video is just a picture of the test. The words are good, the pictures are not. A Short needs a NEW picture every 2-3 seconds, and every picture must show what the voiceover is talking about at that exact second — the person struggling, the real machine, the real job — then the app screens only when the voiceover is talking about the practice itself.
 
-Rebuild all three Shorts as v4: `shorts/crcst-short-v4.mp4`, `shorts/crane-short-v4.mp4`, `shorts/millwright-short-v4.mp4`.
+Requested v4 outputs, now complete: `shorts/crcst-short-v4.mp4`, `shorts/crane-short-v4.mp4`, and `shorts/millwright-short-v4.mp4`.
 
 **Where the pictures come from (only these two sites):** Pexels (pexels.com) or Pixabay (pixabay.com). Both are free for commercial use, no watermark, no account, no payment. Download the direct image files. NEVER take a picture from Google Images, a random website, or a screenshot of someone else's video. NEVER use a picture with a watermark. NEVER use a generic smiling-stock-person photo — every picture must show the real thing being talked about.
 
@@ -85,15 +89,9 @@ Title for later: "Passing Your Red Seal: The 30-Degree Sling Trap"
 - Millwright: 135 questions, 4 hours, 70% pass = 95 right, 30-degree sling leg carries the whole load.
 - NEVER write in a video: a CRCST pass percentage, a CCO passing score, "90 questions / 26 specialty" for CCO, or any claim that these are real exam questions. The millwright Short must say "Canada only".
 
-## QUEUED AFTER THE SHORTS — test all three apps
+## COMPLETED — test all three apps
 
-Test all three apps in Chrome on this laptop, like a real buyer would:
-
-1. Open `crcst/index.html`, `millwright/index.html`, and `crane/index.html` in Chrome (double-click each file).
-2. In each app: answer questions in Study mode, start a Timed mock and answer 3 questions, put a question in the Misses deck and re-test it.
-3. In the crane app: click "New problem" 3 times and work one problem all the way through (type the net, pick Lift OK or No lift).
-4. Write what happened into `COPILOT-TEST.md` in this repo: for each app, what worked, what broke (exact words on screen), and anything that looked wrong on a real Windows laptop screen. Then commit.
-5. Do NOT change any app file. Testing only. If something is broken, report it — do not fix it yourself.
+The requested buyer-style test round is documented in `COPILOT-TEST.md` (commit `84ccab9`). Roman verified the results: all three apps work offline, the Study/Timed/Misses flows behaved as expected, and the crane generator worked. No app files were changed in that round.
 
 ## Done log
 
@@ -102,5 +100,10 @@ Test all three apps in Chrome on this laptop, like a real buyer would:
 - 2026-11-27: Copilot built Shorts v1 (commit 6ee4fd8). Roman checked them: audio perfect, but the end-card price is missing in all three, the hook/end bands are see-through, CRCST + millwright middles are mostly blank, CRCST hook says DONT.
 - 2026-11-27: Copilot built Shorts v2 (commit c47736f). Roman checked them: price fixed, bands solid, apostrophe fixed, audio still perfect. One thing left: CRCST + millwright middles still have a blank strip at the bottom. Crane v2 is done.
 - 2026-11-27: Copilot built Shorts v3 (commit 0175d73) — CRCST + millwright middles rebuilt from real question screens. Roman checked them: middles full of real questions with correct answers, hooks/end cards/audio all good. All three passed the frame check.
-- 2026-11-27: David watched v3 — right call: the whole video is still just a picture of the test. The words are good, the pictures are wrong. v4 adds real pictures (struggling test-taker, sterilizer, crane, rigging) with a new picture every 2-3 seconds. That is the next task above.
+- 2026-11-27: David watched v3 — right call: the whole video is still just a picture of the test. The words are good, the pictures are wrong. This led to the v4 photo-rebuild task below.
 - 2026-11-27: Copilot ran the app test round (commit 84ccab9, COPILOT-TEST.md). Roman verified it: all three apps are fully offline (0 external URLs), the "Deck clear" and "Not quite" flows are real, and the crane 640px column explains the narrow-desktop note. No bugs found. The crane Study section is lessons by design (the practice is the generator). The apps are good to sell as-is.
+- 2026-11-27: Copilot completed all three Shorts v4, documented the 12 Pexels photos and review results in `SHORTS-BUILD.md`, and preserved each approved AAC stream byte-for-byte. The v4 drafts remain unposted; David must approve any upload/post.
+
+## Next task
+
+No further task is queued. Wait for Roman's review or a new task; do not upload or post the Shorts without David's tap.
