@@ -39,3 +39,37 @@ The screenshots were taken by Chrome/Playwright from the live free-sample Pages 
   - Millwright: "Try it free — link on my channel", "$49 once", and "Canada only"
 
 No uploads or posts were made.
+
+## Shorts v2 fixes
+
+The checked v1 files were replaced by these v2 drafts:
+
+- `shorts/crcst-short-v2.mp4`
+- `shorts/crane-short-v2.mp4`
+- `shorts/millwright-short-v2.mp4`
+
+V2 changes:
+
+- Recreated the hook and end-card bands as solid 1080-pixel-wide PNG overlays. The underlying sample-page text no longer shows through.
+- Restored the full price with "once" on the same line: `$29 once`, `$24 once`, and `$49 once`. Millwright also retains "Canada only".
+- Corrected the CRCST hook to "25 QUESTIONS DON'T COUNT" with the apostrophe.
+- Increased the CRCST and millwright sample zoom and kept their vertical pan in the screenshot content region, removing the earlier mostly-empty middle treatment.
+- Kept the crane Short's existing middle treatment because it already fills the frame.
+- Reused the approved Kokoro `af_heart` v1 audio, so the scripts and timing remain unchanged.
+
+V2 visual checks:
+
+- Extracted full-size hook, middle, and last-second frames for all three videos.
+- On the CRCST, crane, and millwright last-second frames, the price and "once" are clearly readable.
+- The hook and end-card areas are visually solid; no underlying sample-page text is visible through either band.
+- The CRCST hook frame shows the apostrophe in "DON'T".
+- Reviewed the CRCST and millwright middle frames after the zoom correction: they show the enlarged sample content rather than a mostly blank light-grey field.
+
+V2 technical checks:
+
+- Confirmed 1080x1920, 30 fps video for all three v2 files.
+- Confirmed AAC audio streams: CRCST 23.00 seconds, crane 25.25 seconds, millwright 20.20 seconds.
+- Transcribed the final v2 MP4 audio with faster-whisper. The spoken scripts remained the same as v1; the recognizer introduced only ordinary proper-noun/phonetic substitutions, while every required number, price, and fact in the source scripts was retained.
+- Silence checks found only sub-second sentence pauses/final tails, not long silent gaps.
+
+No uploads or posts were made.
