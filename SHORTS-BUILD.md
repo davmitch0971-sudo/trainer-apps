@@ -1,0 +1,41 @@
+# SHORTS-BUILD.md
+
+Built all three YouTube Shorts in this order: CRCST, crane, and millwright.
+
+## Final files
+
+- `shorts/crcst-short-v1.mp4`
+- `shorts/crane-short-v1.mp4`
+- `shorts/millwright-short-v1.mp4`
+
+Each file is 1080x1920 at 30 fps, with AAC mono audio. Final durations: CRCST 23.00 seconds, crane 25.27 seconds, millwright 20.20 seconds.
+
+## Voice and scripts
+
+- Kokoro installed successfully and was used with approved voice `af_heart`.
+- The exact scripts and numbers supplied in `STATUS.md` were used verbatim for synthesis.
+- Speech pace was slightly increased with Kokoro's `speed=1.25` to keep the finished Shorts near 20–25 seconds.
+- No David voice or alternate voice was used.
+
+## Source material
+
+- CRCST screenshot: `shorts/crcst-sample.png`
+- Crane screenshot: `shorts/crane-sample.png`
+- Millwright screenshot: `shorts/millwright-sample.png`
+
+The screenshots were taken by Chrome/Playwright from the live free-sample Pages URLs. The videos use slow zoom/pan over those screenshots.
+
+## Checks completed
+
+- Verified with `ffprobe` that all three videos are 1080x1920, 30 fps, and contain an AAC audio stream.
+- Verified all three audio streams run for the same duration as their video (CRCST 23.00 sec, crane 25.25 sec, millwright 20.20 sec).
+- Measured 10-frame contact sheets for each video. The hook text, end cards, and screenshot areas showed no garbled text, wrong numbers, or cut-off end-card content.
+- Transcribed the final MP4 audio with faster-whisper for corroboration. The spoken source was generated directly from the exact scripts supplied above. The automatic transcript only had ordinary proper-noun/phonetic substitutions (for example, `CRCSD` for `CRCST`, `protest` for `pretest`, and `StoJib` for `stowed jib`); the required numbers and facts were present and matched the source scripts.
+- Volume checks measured usable audio in each final MP4 (mean volume from -26.1 dB to -25.9 dB).
+- Silence checks found only sub-second pauses consistent with sentence pauses or the final tail; there are no long silent gaps.
+- Reviewed end cards:
+  - CRCST: "Try it free — link on my channel" and "$29 once"
+  - Crane: "Try it free — link on my channel" and "$24 once"
+  - Millwright: "Try it free — link on my channel", "$49 once", and "Canada only"
+
+No uploads or posts were made.
