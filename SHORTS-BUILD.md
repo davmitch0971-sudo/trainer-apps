@@ -169,3 +169,26 @@ Frame review:
 - End frame: “Try it free — link on my channel” and `$29 once` are complete and readable.
 
 No upload or post was made.
+
+## CDL pre-trip Short v2 — air-brake check
+
+Final file:
+
+- `shorts/cdl-pretrip-short-v2.mp4`
+
+The v2 rebuild centers the Short on the air-brake check and retains the original v1 file. It uses the approved Kokoro `af_heart` voice at a 1.30 pace and follows the exact script in `STATUS.md`.
+
+| Segment | Site | Source ID | Search term | What the source shows |
+|---|---|---:|---|---|
+| 0–2s hook | Pexels | 17899033 | `semi truck driving` | Moving red semi-truck footage, reused from v1. |
+| 2–7s air-brake check | Pexels | 14180356 | `truck dashboard gauge` | Truck dashboard and gauges, reused from v1; two framings carry `55 / 20-45 / LEAK TEST`. |
+| 7–11s fail warning | Pexels | 7019365 | `mechanic pointing truck` | Worker inspecting/reaching toward a truck, reused from v1; two framings carry `ONE WRONG NUMBER = FAIL`. |
+| 11–15.2s end card | — | — | — | Solid navy card with “Try it free — link on my channel” and `$29 once`. |
+
+The six reviewed frames are the hook at 1s, gauge framings at 3.2s and 5.5s, inspection framings at 7.8s and 10s, and the final card at 14.7s. Text is readable and not clipped; the pictures match their spoken passages. No still is held longer than four seconds.
+
+Technical and audio checks:
+
+- Confirmed 1080x1920 H.264 at 30 fps with mono AAC at 24 kHz; duration is 15.2 seconds to preserve the complete final words.
+- Transcribed both the finished MP4 and source voice WAV with cached faster-whisper `small`. Both include “warning before 55,” “pop out 20 to 45,” “the one-minute leak test,” “Try it free,” and “29 dollars once.” No prohibited phrase appears.
+- The final file was not uploaded or posted. It remains pending David's approval for publication.

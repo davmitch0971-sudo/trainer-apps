@@ -151,7 +151,7 @@ Roman checked v1 frame by frame (commit 995e09a). Four of five segments pass. On
 
 This task is superseded by the rebuild below. The tire photo goes away with the rebuild. Do not do this swap.
 
-## NEXT TASK — rebuild the pre-trip Short around the air-brake fail (v2)
+## COMPLETED — rebuild the pre-trip Short around the air-brake fail (v2)
 
 David's call (2026-11-28): the three-things version is dropped. Rebuild the Short around the one check that makes everyone fail — the air-brake check. This REPLACES the v1 file's subject. There is no tire segment at all in the rebuild.
 
@@ -180,3 +180,10 @@ Output file: `shorts/cdl-pretrip-short-v2.mp4` (new file — keep v1 in the repo
 
 ### Check before you commit
 Look at full-size frames: the hook, one frame from EACH picture segment, and the last second of the video. Every picture must match the words spoken at that moment. No watermarks, no text cut off at the edges, no picture held still for more than 4 seconds. Transcribe the audio and check the numbers (55, 20 to 45, one-minute leak test) and that no banned phrase is spoken. Then commit + push as v2. Do NOT upload or post anything — David taps yes on the finished Short first.
+
+### Completion record
+- Created `shorts/cdl-pretrip-short-v2.mp4`; kept the v1 file unchanged.
+- Reviewed the moving-truck hook, both dashboard framings, both inspection framings, and the final end card. The subject matches each spoken passage; overlay text is legible and unclipped.
+- Confirmed 1080x1920 H.264 at 30 fps with mono 24 kHz AAC. The 15.2-second duration preserves the complete closing line.
+- Transcribed the final MP4 and source voice WAV with the cached `small` faster-whisper model. The transcript includes 55, 20 to 45, the one-minute leak test, “Try it free,” and “29 dollars once”; none of the prohibited phrases appears.
+- No upload or post was made. David must approve before publication.
