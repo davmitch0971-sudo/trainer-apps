@@ -139,17 +139,44 @@ Built `shorts/cdl-pretrip-short-v1.mp4` and documented all source assets in `SHO
 
 No upload or post was made; David must tap before publishing.
 
-Roman's independent check (2026-11-28): hook, gauge, point, end card all pass; the tire-gap segment FAILS — the photo is a single construction tire and the gap is never visible. Fix queued as the next task below (v2).
+Roman's independent check (2026-11-28): hook, gauge, point, end card all pass; the tire-gap segment FAILS — the photo is a single construction tire and the gap is never visible.
 
-## NEXT TASK — fix the tire picture in the pre-trip Short (v2)
+2026-11-28: David chose to rebuild the Short around the air-brake fail instead of the v2 tire fix. The tire-fix task below is SUPERSEDED — do not do the tire swap.
+
+## SUPERSEDED — fix the tire picture in the pre-trip Short (v2) — DO NOT DO THIS
 
 Roman checked v1 frame by frame (commit 995e09a). Four of five segments pass. One fails:
 
 - 11–14s "the gap between your dual tires. Look for junk": the picture is Pexels 5578887 — one huge off-road tire (TRIANGLE TB516, 23.5R25, yellow rim) from a yellow construction hauler. It is NOT a semi truck's dual tires, and the vertical crop shows only one tire, so the gap between duals is never visible. The voiceover talks about the gap between dual tires; the picture must show that.
 
-Fix (only this segment — do not touch anything else):
-- Replace the 11–14s photo with a real semi-truck dual-tire photo that shows the gap between the two tires (Pexels search: "semi truck dual tires" / "truck dual wheels" / "semi trailer wheels"). The photo must show TWO tires side by side with the gap visible. No construction/loader tires, no single-tire close-up.
-- Keep the "DUAL TIRE GAP" overlay, the hook, gauge, point, end card, timing (11–14s), and the approved Kokoro af_heart audio byte-identical. Do not re-render the other segments.
-- Frame-check the new segment at 11.2s, 12.5s, and 13.8s: two semi tires and the gap must be visible in all three, overlay readable, no watermark.
-- Update SHORTS-BUILD.md with the new photo's site, search term, and what it shows. Keep the old asset file in the repo (do not delete 5578887); just stop using it in the video.
-- Commit + push as v2. Do NOT upload or post — David taps yes on the finished Short first.
+This task is superseded by the rebuild below. The tire photo goes away with the rebuild. Do not do this swap.
+
+## NEXT TASK — rebuild the pre-trip Short around the air-brake fail (v2)
+
+David's call (2026-11-28): the three-things version is dropped. Rebuild the Short around the one check that makes everyone fail — the air-brake check. This REPLACES the v1 file's subject. There is no tire segment at all in the rebuild.
+
+### The script (read these exact words — do not change a single number)
+"One check fails more drivers than anything else. The air brake check. Warning before 55. Pop-out 20 to 45. And the one-minute leak test. Get one number wrong, or do them out of order, and you fail on the spot. Try it free — link on my channel. 29 dollars once."
+On-screen text: open with "THE ONE CHECK THAT FAILS EVERYONE", end card "Try it free — link on my channel" / "$29 once".
+Title for later: "Passing Your CDLs: The Air Brake Check That Fails Everyone"
+Output file: `shorts/cdl-pretrip-short-v2.mp4` (new file — keep v1 in the repo, do not delete it).
+
+### Pictures — every picture must show what the voiceover is saying at that exact second
+- 0-2s HOOK "THE ONE CHECK THAT FAILS EVERYONE": a driver in the cab at the dash doing the brake check, or real moving truck footage (Pexels search: "truck driver dashboard" / "semi truck driving"). Hook text band on top.
+- 2-7s "The air brake check. Warning before 55. Pop-out 20 to 45. And the one-minute leak test.": REUSE the v1 gauge photo (Pexels 14180356, already in `shorts/assets-cdl-v1/`) — close view of a truck dashboard and gauges. Big text on top: "55 / 20-45 / LEAK TEST".
+- 7-11s "Get one number wrong, or do them out of order, and you fail on the spot.": a driver at the dash with a hand on the controls, or REUSE the v1 point photo (Pexels 7019365, already in `shorts/assets-cdl-v1/`) — a worker inspecting and reaching toward the truck. Big text on top: "ONE WRONG NUMBER = FAIL".
+- 11-15s end card: solid navy end card, same style as the v4 end cards. "Try it free — link on my channel" / "$29 once".
+- No picture of a test paper, no picture of a screen full of questions, no construction/loader tires, no generic smiling-stock-person photo.
+
+### Facts — every number is already verified. Do NOT change any number.
+- Air brake check (TN Manual §11.1.2, graded): low-air warning before 55 PSI; spring-brake pop-out between 20 and 45 PSI; applied leak test over one minute — no more than 3 PSI on a single vehicle, 4 PSI on a combination. Wrong order or wrong numbers is an automatic fail.
+- NEVER write in a video: "102 things", "miss one and you fail", or "speaking test" / "speaking practice" — none of those are how the manual or truckers say it.
+- The CDL app sells at $29 once. Free preview: 25 real questions + air-brake Step 1 at https://davmitch0971-sudo.github.io/cdl-preview/.
+
+### Build notes
+- Voice: Kokoro af_heart (already approved), same 1.30 pace as v1.
+- Same v4 pipeline: real photos only (Pexels or Pixabay, free for commercial use, no watermark), slow zoom on every still, cut every 2-3 seconds, no still longer than 4 seconds.
+- Reuse the v1 gauge and point photos from `shorts/assets-cdl-v1/` where the task says so — do not re-download them. Any new photo goes in `shorts/assets-cdl-v1/` too, and must be documented in SHORTS-BUILD.md with site, search term, and what it shows.
+
+### Check before you commit
+Look at full-size frames: the hook, one frame from EACH picture segment, and the last second of the video. Every picture must match the words spoken at that moment. No watermarks, no text cut off at the edges, no picture held still for more than 4 seconds. Transcribe the audio and check the numbers (55, 20 to 45, one-minute leak test) and that no banned phrase is spoken. Then commit + push as v2. Do NOT upload or post anything — David taps yes on the finished Short first.
