@@ -9,8 +9,13 @@ Nothing in the repo was changed. No hunt or scan was run.
 **Accounts — David's, already done**
 - HackerOne researcher account — already his (confirmed Dec 3).
 - Intigriti researcher account — already his (confirmed Dec 3).
-- Bugcrowd — NOT his. Not needed to start: HackerOne + Intigriti
-  are enough. Optional later only.
+- Bugcrowd — PERMANENTLY OUT, never again (Dec 3, David's call).
+  He hunted there before, was awarded $5,000, the money showed in
+  his account, then vanished when he came back days later with his
+  ID to verify. He has screenshots and the emails to prove it, and
+  Bugcrowd blocked his whole account when he asked about it. Do not
+  suggest Bugcrowd, do not pick a Bugcrowd program, do not sign up
+  again. HackerOne + Intigriti are the only platforms.
 
 **The hunting tool — installed**
 - Agentic-Bug-Hunter v6.0.1, installed on the laptop at
@@ -100,9 +105,10 @@ Five plain files in `~/workspace/tmp/bughunter-pack/`:
 3. `program-picker.md` — 3 real public paid programs, each
    checked live on Dec 3, 2026: Intigriti's own program
    (€50 floor, has a practice test area), BMW Group Public
-   Program on Intigriti (€150 floor, 7 websites), Atlassian-Built
-   Apps on Bugcrowd ($100 floor, 119 assets). Plus the rule:
-   avoid finance and healthcare first.
+   Program on Intigriti (€150 floor, 7 websites), Hostinger on
+   HackerOne ($100 floor, 11 assets, actively paying). Plus the
+   rule: avoid finance and healthcare first. And a hard rule:
+   Bugcrowd is NEVER on the list (see section 1).
 4. `beginner-ladder.md` — learn-then-hunt path with checkboxes:
    PortSwigger Academy free labs, then Juice Shop practice,
    then one real report, then keep going. Safety rules included.
@@ -119,9 +125,8 @@ Five plain files in `~/workspace/tmp/bughunter-pack/`:
 - **ID check before any Intigriti payout** — Intigriti needs an
   ID photo check (Onfido) before it pays anything. Do it when the
   first report is accepted, not before.
-- **Bugcrowd only if he ever picks it** — Bugcrowd needs an ID
-  check (Jumio) plus a tax form before payout, and 2FA at sign-up.
-  Not needed now: HackerOne + Intigriti are enough to start.
+- **Bugcrowd is permanently out** — see section 1. Never suggest
+  it, never pick a Bugcrowd program, never sign up again.
 - **Nuclei templates on the laptop** — the first real scan needs
   `nuclei -update-templates` run once (the template files were
   never downloaded; only the index file is there).

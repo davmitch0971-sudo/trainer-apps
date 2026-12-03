@@ -5,9 +5,9 @@ Check the program page on the day you start — programs can pause.
 (One we checked, Coveo on Intigriti, was paused on Nov 30, 2026.
 If a program says "paused", pick another one. Do not test it.)
 
-David already has accounts on HackerOne and Intigriti, so the two
-Intigriti programs below need no new sign-up. Bugcrowd is optional
-later — only if he picks the Atlassian program.
+David already has accounts on HackerOne and Intigriti, so all three
+programs below need no new sign-up. Bugcrowd is NOT on this list
+and never will be — see the note at the bottom.
 
 ---
 
@@ -42,20 +42,23 @@ later — only if he picks the Atlassian program.
   first — that one is about cars and apps, and its rules say you must
   use your own BMW products.)
 
-## 3. Atlassian-Built Apps — Bugcrowd
+## 3. Hostinger — HackerOne
 
-- **Platform:** Bugcrowd (account NOT his yet — optional, only
-  needed if he picks this one)
-- **Program:** Atlassian-Built Apps
-- **Link:** https://bugcrowd.com/engagements/atlassianapps
-- **What it covers, in one line:** Atlassian's own apps that come
-  built into Jira and Confluence.
-- **Lowest reward:** $100. Top reward $4,000.
-- **Why it is beginner-friendly:** very wide scope — 119 things you
-  are allowed to test, so there is a lot of room to look. The reward
-  chart is written out plainly for each severity. Small bugs still
-  pay ($100–$175). Note: Atlassian is a big, well-known target, so
-  expect duplicates — the wide scope is what makes it worth trying.
+- **Platform:** HackerOne (account already his)
+- **Program:** Hostinger
+- **Link:** https://hackerone.com/hostinger
+- **What it covers, in one line:** Hostinger's own websites and
+  customer panels (hostinger.com, hpanel, cpanel, builder,
+  payments, mail) — 11 things you are allowed to test.
+- **Lowest reward:** $100. Top reward $25,000.
+- **Why it is beginner-friendly:** they answer fast (first reply
+  in 2 working days, decision in 5, payment in 14), they have paid
+  over $1.4 million to hunters in total, and the last report was
+  resolved 11 hours ago — it is active and paying right now.
+  Honest catch: it is crowded (483 reports in the last 90 days),
+  so expect duplicates — read the scope fully and look where
+  others have not. Do NOT test customer websites hosted by
+  Hostinger — only Hostinger's own pages listed in the scope.
 
 ---
 
@@ -65,3 +68,16 @@ Do not start on a bank, a payment company, a crypto company, or a
 hospital/health program. Their rules are the strictest, their data is
 the most sensitive, and their legal teams are the fastest to act.
 Learn on the three programs above first.
+
+---
+
+## Bugcrowd: NEVER AGAIN
+
+David hunted on Bugcrowd before and was awarded $5,000 for a bug.
+The money showed in his account the next day. He did not have his
+ID at the time; he got it within a couple of days and went back to
+verify — and the money was gone. He has screenshots of the money in
+his account and the emails to prove it. When he asked Bugcrowd about
+it, they blocked him from the whole app. Bugcrowd is permanently
+off the list. Do not suggest it, do not pick a Bugcrowd program,
+do not sign up again.
