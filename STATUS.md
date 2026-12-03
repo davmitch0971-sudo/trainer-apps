@@ -25,6 +25,7 @@ David does not paste long instructions any more. He opens this repo in Copilot a
 - `crcst/` — CRCST Sterile Processing trainer ($29). `index.html` = full app (150 questions). `sample.html` = free 10-question sample, live at https://davmitch0971-sudo.github.io/crcst-preview/. `bank.md` = the 150-question bank.
 - `millwright/` — Red Seal Millwright 433A trainer ($49, Canada only). `index.html` = full app (135 questions). `bank.md` = the 135-question bank. `sample.html` = free 25-question sample, live at https://davmitch0971-sudo.github.io/millwright-preview/.
 - `crane/` — CCO Crane Load-Chart trainer ($24). `index.html` = full app (problem generator + practice chart). `sample.html` = free sample (3 worked problems + cheat sheet), live at https://davmitch0971-sudo.github.io/crane-preview/.
+- `bughunter-pack/` — bug-hunting paperwork for David's Agentic-Bug-Hunter setup (NOT a trainer app): audit, program picker, beginner ladder, hunt checklist, submissions tracker, payout ledger. See the task below.
 - `shorts/` — the current YouTube Shorts: `crcst-short-v4.mp4` (23.00s), `crane-short-v4.mp4` (25.27s), and `millwright-short-v4.mp4` (20.20s). V4 photo sources are retained in `shorts/assets-v4/`. ALL THREE are LIVE on YouTube (David's taps, 2026-11-28): CRCST https://youtube.com/shorts/7LNGkhixMJA, crane https://youtube.com/shorts/t-Ei8KOdtt0, millwright https://youtube.com/shorts/etmfFYr6SV8.
 
 ## COMPLETED TASK — add real pictures to the Shorts (v4)
@@ -187,3 +188,22 @@ Look at full-size frames: the hook, one frame from EACH picture segment, and the
 - Confirmed 1080x1920 H.264 at 30 fps with mono 24 kHz AAC. The 15.2-second duration preserves the complete closing line.
 - Transcribed the final MP4 and source voice WAV with the cached `small` faster-whisper model. The transcript includes 55, 20 to 45, the one-minute leak test, “Try it free,” and “29 dollars once”; none of the prohibited phrases appears.
 - No upload or post was made. David must approve before publication.
+
+## NEXT TASK — finish the bug-hunting setup on the laptop
+
+David's bug-hunting tool is Agentic-Bug-Hunter, installed at `C:\Users\mitch\agentic-bug-hunter` on this laptop. The brain is Groq's free tier, model `openai/gpt-oss-120b` (the key is one David already gave you — if you do not have it, stop and ask David; never ask Roman for it, never write the key into any file). The practice target is OWASP Juice Shop at `C:\Users\mitch\juice-shop`, on `http://127.0.0.1:3000`. The paperwork for this job is in `bughunter-pack/` in this repo — read `AUDIT.md` there first; it explains everything below.
+
+Do these steps, in order. Nothing here touches a live website, a real program, Ko-fi, or any money.
+
+1. Copy the paperwork: copy all 6 files from `bughunter-pack/` in this repo into a new folder `C:\Users\mitch\agentic-bug-hunter\hunt-pack\`. Do not delete the repo copies.
+2. Download the nuclei templates once: run `nuclei -update-templates`. They were never downloaded — only the index file is there. Report how many templates it fetched.
+3. Check the two recon tools: confirm `katana` is installed and working, and check whether Google Chrome is installed (Chrome is needed for katana's `-headless` mode). Report both answers.
+4. Test the recon fix — TEST ONLY, do not edit `recon_engine.sh` yet. Start Juice Shop first if it is not running. Then run katana WITH `-headless` against `http://127.0.0.1:3000`, and run ffuf WITH `-ac` (auto-calibration) using the wordlist `bughunter/wordlists/api-endpoints.txt` from the Agentic-Bug-Hunter folder. Report the numbers: how many real URLs and endpoints did katana find (the old run found 0), and how many real hits did ffuf return after `-ac` filtered out the identical shell page (the old run returned thousands of false hits). Save the outputs in the recon folder. If the numbers are still 0, say so plainly and stop — do not guess.
+5. Install Burp Suite Community Edition (FREE) from portswigger.net. Do NOT install Professional ($499/year). If the installer asks for administrator rights, stop and tell David — do not click through it yourself.
+6. Write the results back here: what worked, what did not, the recon numbers from step 4, and a note in this file under a "COMPLETED — bug-hunting setup" heading. Then commit + push.
+
+Rules for this task (in addition to the repo rules above):
+- Localhost Juice Shop ONLY (`127.0.0.1:3000`). Never scan, probe, or test any live site, any real program, or any other address.
+- Never spend money, never create any account, never publish or post anything.
+- Never change the Agentic-Bug-Hunter code, never edit `recon_engine.sh`, never change a question bank or a trainer app.
+- Never write the Groq API key into any file. If you need it and do not have it, ask David.

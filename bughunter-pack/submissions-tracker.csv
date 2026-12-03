@@ -1,0 +1,2 @@
+report ID,date,platform,program/target,bug class,severity,state,triage reply,bounty awarded,bounty paid,notes
+PRACTICE-001,2026-12-03,Practice (not a real platform),Juice Shop on my own laptop (127.0.0.1:3000),XSS,Low,new,Not sent anywhere - practice only,0,0,"PRACTICE ROW - shows how to fill this in. Real rows go here when a report is sent to a real program. State moves: new -> triaged -> valid -> duplicate / bounty -> paid."
