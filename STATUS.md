@@ -207,3 +207,13 @@ Rules for this task (in addition to the repo rules above):
 - Never spend money, never create any account, never publish or post anything.
 - Never change the Agentic-Bug-Hunter code, never edit `recon_engine.sh`, never change a question bank or a trainer app.
 - Never write the Groq API key into any file. If you need it and do not have it, ask David.
+
+## COMPLETED — bug-hunting setup (2026-12-03)
+
+- Copied all six files from `bughunter-pack/` into `C:\Users\mitch\agentic-bug-hunter\hunt-pack\`; SHA-256 checks matched.
+- Nuclei v3.11.1 ran `-update-templates` and reported “No new updates found”; 0 new templates were fetched. The existing cache contains 14,484 YAML template files.
+- Katana v1.9.0 is installed and completed a headless crawl against `http://127.0.0.1:3000`. Google Chrome 158.0.8127.89 is installed. Katana saved 40 unique localhost URLs, including 8 distinct `/api/` or `/rest/` path candidates. The output also lists 8 external links found in the app page; the crawl used a localhost-only crawl-scope filter.
+- ffuf with `-ac` and `bughunter/wordlists/api-endpoints.txt` saved 224 non-calibrated responses. Seven were non-500 candidates (one 200, one 301, five 401); the other 217 were 500 error pages with varying sizes, so auto-calibration did not remove all false positives. Do not treat all 224 as real endpoints.
+- Outputs are in `C:\Users\mitch\agentic-bug-hunter\recon\`: `juiceshop-katana-headless-local.txt`, `juiceshop-ffuf-ac-local.json`, and their logs.
+- Katana headless automatically downloaded its Chrome-for-Testing runtime from Google Storage; system Chrome was already installed.
+- Burp Suite Community Edition v2026.11.3 was already installed and running; installation was skipped as requested.
