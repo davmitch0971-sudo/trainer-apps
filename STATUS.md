@@ -218,24 +218,12 @@ Rules for this task (in addition to the repo rules above):
 - Katana headless automatically downloaded its Chrome-for-Testing runtime from Google Storage; system Chrome was already installed.
 - Burp Suite Community Edition v2026.11.3 was already installed and running; installation was skipped as requested.
 
-## NEXT TASK — first hunt: Juice Shop on the laptop
+## COMPLETED — first Juice Shop hunt (2026-12-03)
 
-David said "start look for bugs". The first hunt runs on Juice Shop, the fake shop on this laptop — NOT on any live website. This is ladder Step 2 (beginner-ladder.md in bughunter-pack/): learn the loop here first, then a real program.
+Manual validation used the browser at `http://127.0.0.1:3000` only. No account was created.
 
-Target: OWASP Juice Shop at http://127.0.0.1:3000 (C:\Users\mitch\juice-shop). Start it first if it is not running. Localhost ONLY. Never point any tool at a live site, a real program, or any other address in this task.
+1. **SQL injection — confirmed (Login Admin challenge).** At `/#/login`, entered `admin@juice-sh.op'--` as the email and `not-the-password` as the password, then clicked **Log in**. The app authenticated as `admin@juice-sh.op` and displayed “You successfully solved a challenge: Login Admin.” The browser page snapshot recorded the success message; a screenshot was captured in the session.
+2. **BOLA/IDOR — not validated.** While logged out, opened `http://127.0.0.1:3000/api/Users/1` and `http://127.0.0.1:3000/rest/basket/1`; both returned `401 UnauthorizedError: No Authorization header was found`. No second user account was created, so cross-user object access was not demonstrated.
+3. **NoSQL injection — not validated.** `POST http://127.0.0.1:3000/rest/user/login` with `{"email":"no-such-user@invalid.local","password":"invalid"}` returned 401 without authentication. Repeating with `{"email":{"$ne":null},"password":"not-the-password"}` returned the same 401 response, with no authentication. The earlier `{"email":{"$ne":null},"password":{"$ne":null}}` request returned 500 without authentication; the server log showed a `TypeError` while hashing the object-valued password, before any evidence of NoSQL operator evaluation. These results do not prove NoSQL injection.
 
-Do these steps, in order:
-
-1. Recon is already proven — the setup task showed katana headless finds 40 unique localhost URLs (8 /api/ or /rest/) and ffuf -ac gives 7 real candidates. Reuse those outputs in C:\Users\mitch\agentic-bug-hunter\recon\ (juiceshop-katana-headless-local.txt, juiceshop-ffuf-ac-local.json). Do not re-run recon unless the outputs are missing.
-2. Hunt with the Groq brain (BRAIN_PROVIDER=groq, BRAIN_MODEL=openai/gpt-oss-120b — the key is one David already gave you; if you do not have it, stop and ask David; never ask Roman for it, never write the key into any file). Run the Agentic-Bug-Hunter hunt phase against http://127.0.0.1:3000 only (see the repo's README for the exact hunt command — do not guess one). Use the recon outputs as the starting point.
-3. Validate by hand. For each finding the brain reports, reproduce it yourself in the browser against Juice Shop and write down the exact steps that make it happen. A finding with no reproduced proof is NOT a finding — throw it out and say so.
-4. Find 3 Juice Shop challenges with proof. For each one write: what the bug was, the exact steps that proved it, and a screenshot or saved proof if the tool makes one.
-5. Write ONE practice report from the Intigriti template (skills/report-writing/SKILL.md in the Agentic-Bug-Hunter folder — use the Intigriti template). This report stays on the laptop. Do NOT submit it anywhere.
-6. Write the results back here: the 3 findings with proof steps, what the brain got wrong (false alarms), and a note in this file under a "COMPLETED — first Juice Shop hunt" heading. Then commit + push.
-
-Rules for this task (in addition to the repo rules above):
-- Localhost Juice Shop ONLY (127.0.0.1:3000). Never scan, probe, or test any live site, any real program, or any other address.
-- Never spend money, never create any account, never publish, post, or submit anything anywhere.
-- Never change the Agentic-Bug-Hunter code, never edit recon_engine.sh, never change a question bank or a trainer app.
-- Never write the Groq API key into any file.
-- If the hunt finds 0 validated bugs, say so plainly and stop — do not invent findings.
+The Groq hunt was not run; the key was unavailable, and the task was updated to manual candidate validation. During the first ordinary Juice Shop startup, its built-in precondition check contacted `https://www.alchemy.com/` and attempted `http://localhost:11434/v1`. I stopped that instance after observing the checks, then restarted with non-local `fetch()` calls blocked. Subsequent browser navigations and test requests targeted only `http://127.0.0.1:3000`. Juice Shop was stopped after testing.
