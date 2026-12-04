@@ -228,7 +228,7 @@ Manual validation used the browser at `http://127.0.0.1:3000` only. No account w
 
 The Groq hunt was not run; the key was unavailable, and the task was updated to manual candidate validation. During the first ordinary Juice Shop startup, its built-in precondition check contacted `https://www.alchemy.com/` and attempted `http://localhost:11434/v1`. I stopped that instance after observing the checks, then restarted with non-local `fetch()` calls blocked. Subsequent browser navigations and test requests targeted only `http://127.0.0.1:3000`. Juice Shop was stopped after testing.
 
-## NEXT TASK — first real hunt: 1Password, Phase 1 hypotheses only (ladder Step 3)
+## COMPLETED — 1Password Phase 1 hypotheses (read-only, 2026-12-03)
 
 David said yes to the first real program. This task is READ-ONLY. Do NOT test, probe, scan, or send any request to any 1Password service, website, API, or app. No live testing happens in this task. (A live-testing agent declined the active hunt; the probing will be done separately after this phase.)
 
@@ -269,3 +269,28 @@ Rules for this task (in addition to the repo rules above):
 I could not responsibly form three specific, testable hypotheses without assuming access to another account, vault, or role that the stated scope does not establish. These themes assert no vulnerability. Cached/offline access and access after revocation are documented behaviors and are excluded; bypassing client-enforced controls alone and learning a UUID are not security findings by themselves under the supplied guidance.
 
 **Activity:** No target requests, account access, tests, or probes occurred. Nothing was submitted or disclosed.
+
+## NEXT TASK — 1Password Phase 2: one-account hunt, item sharing (ladder Step 3)
+
+David said "switch": the cross-account idea needs a second account, so the hunt switches to something testable with the ONE trial account David already has. This task is READ-ONLY. Do NOT test, probe, scan, or send any request to any 1Password service, website, API, or app. No live testing happens in this task. (Probing will be done separately after this phase.)
+
+Program: 1Password Bug Bounty Program on Intigriti (Public, Open). Bounties $50–$30,000 by CVSS band. David's trial account is READY: signed up with sourceintell0971@intigriti.me, 14-day free trial. Do NOT add payment details.
+
+READ FIRST (all three are in bughunter-pack/ as .txt files):
+- 1Password_In-Scope_Documentation.txt — priority areas (item sharing is one), the 4-question test for a finding, testing rules, known/intended behaviours.
+- 1Password_Commonly_Reported_Issues.txt — what is out of scope by default.
+- 1Password_Security_Design.txt — the white paper; read the sections on sharing (how a shared item/link is made, what it grants, expiry/revocation), vault encryption and key management, and Appendix A "Beware of the Leopard".
+Scope reminder: only David's OWN 1Password account/web app, the Events API (https://events.1password.com/api/), his own latest browser extension and CLI are in scope. OUT: 1password.com main site, *.agilebits.com, support.1password.com, any other account/vault/domain. The $1,000,000 Challenge is a separate CTF — DO NOT touch it.
+
+Do these steps, in order:
+1. Read the three docs above, focusing on sharing. Write down, in STATUS.md under this task, how sharing is supposed to work: what a share link grants, how long it lasts, how it is revoked, and what the server is supposed to enforce.
+2. Form THREE specific, testable attacker hypotheses for ONE bug class only: item-sharing boundaries — what a person (or link) given ONE shared item can reach beyond that item. Each hypothesis must state: (a) what the attacker already has (e.g. a share link to one item), (b) what boundary should stop them, (c) what they would gain, (d) which documented 1Password security property it would violate, (e) the exact manual steps to test it by hand in the browser against David's trial account, (f) which white paper section it relates to. Check each hypothesis against the white paper and the commonly-reported-issues list first — if the behaviour is already documented as intended, or it is a client-side-only bypass, or it needs an account David does not own, drop it and pick another.
+3. Do NOT chase stored XSS through item content — "Item Content Injection" is on the out-of-scope list. Do NOT reuse the cross-account themes from Phase 1 — they need a second account and are parked, not this task.
+4. Write the three hypotheses into this file under a "1Password Phase 2 hypotheses (read-only, 2026-12-03)" heading. Then commit + push. Do NOT submit, report, or disclose anything anywhere.
+
+Rules for this task (in addition to the repo rules above):
+- READ-ONLY. No requests to any 1Password service, website, API, or app. No scanning, probing, or testing of any kind. No account creation, no sign-in, no payment details.
+- Never spend money, never publish, post, submit, or disclose anything anywhere.
+- Never change the Agentic-Bug-Hunter code, never edit recon_engine.sh, never change a question bank or a trainer app.
+- Never write the Groq API key into any file.
+- If you cannot form three solid hypotheses from the docs, write fewer and say plainly why — do not invent weak ones.
