@@ -340,3 +340,7 @@ Test B — isolation (hypothesis 2):
 5. If anything beyond the one shared item shows up, STOP and screenshot it — that is a finding.
 
 Cleanup: delete both test items and the share link when done. Record the results (what happened at each step, with screenshots) back in this file under "Phase 3 results".
+
+## Phase 3 revised — Roman runs the tests (2026-12-04 ~02:47)
+
+David rejected self-testing ("hell no — start running the real testing, don't pay shit"). The manual steps above are superseded: ROMAN runs both tests in the browser, signed in as David on his trial account (David enters the Secret Key + password once via the secure sign-in card — never in chat). No payment, no plan change, no submission. Same two tests (share expiry/retrieval limits; isolation of the shared item), same fake items, same stop-and-report rules. Results go here under "Phase 3 results" when the browser run reports back.
