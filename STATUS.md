@@ -344,3 +344,7 @@ Cleanup: delete both test items and the share link when done. Record the results
 ## Phase 3 revised — Roman runs the tests (2026-12-04 ~02:47)
 
 David rejected self-testing ("hell no — start running the real testing, don't pay shit"). The manual steps above are superseded: ROMAN runs both tests in the browser, signed in as David on his trial account (David enters the Secret Key + password once via the secure sign-in card — never in chat). No payment, no plan change, no submission. Same two tests (share expiry/retrieval limits; isolation of the shared item), same fake items, same stop-and-report rules. Results go here under "Phase 3 results" when the browser run reports back.
+
+## Phase 3 outcome — browser run ended without sign-in (2026-12-04 ~04:48)
+
+The browser run (task 72e116f9) ended after waiting about 2 hours for sign-in. David does not remember the Secret Key or the account password for the trial account. No tests ran — the run never got into the account. Nothing was tested, nothing was found, nothing was submitted, nothing was paid. Blocked on the same point: recover the Secret Key (Emergency Kit PDF in Downloads, or a still-live session on David's laptop) or start a fresh free trial (the old vault held only 2 items, nothing real). When sign-in is possible again, restart the run with the same two tests from the Phase 3 section above.
