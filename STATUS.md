@@ -317,3 +317,26 @@ Rules for this task (in addition to the repo rules above):
 2. **Isolation of a shared item from unshared item data.** Starting capability: a link to one shared item. Boundary: the share is a separately encrypted copy of that item, and the recipient's share grant is for that copy. Potential gain if that boundary failed: data or decryption capability for an item not included in the share. This would conflict with the documented item-access and end-to-end-encryption boundaries. Relevant sections: Security Design 7.1–7.4 and 5, “How vault items are secured”; In-Scope Documentation, “End-to-End Encryption” and “Item Sharing.” No exact test steps are included.
 
 Only these two themes are supported by the supplied documents. A third would require speculation or repackage an excluded known behavior. No tests, probes, scans, sign-ins, or requests occurred, as explicitly prohibited. No report, submission, or disclosure was made. Client-only policy bypasses, stored XSS/item-content injection, cross-account themes, and the $1,000,000 CTF are excluded.
+
+## Phase 3 — manual test steps for the two sharing hypotheses (for David, 2026-12-04)
+
+Copilot will not test a live service, so David runs these by hand in his own trial account. Fake items only — never a real password. If a check shows MORE than the one shared item, stop, screenshot it, and tell Roman — that is a finding. Nothing is submitted anywhere.
+
+Setup (once):
+- Make a fake login item called "TEST ONLY" (made-up username + password). Make a second fake item called "TEST 2 — DO NOT SHARE". Share ONLY "TEST ONLY".
+
+Test A — expiry + retrieval limits (hypothesis 1):
+1. Share "TEST ONLY" by link. Set the smallest limits the app offers (1 open, shortest time).
+2. Open the link in a private/incognito window (so 1Password does not know it is you). It should show "TEST ONLY". Screenshot it.
+3. Close the window. Open a NEW private window, open the same link again. It should now be blocked (used up). Screenshot it.
+4. If the second open still shows the item, STOP — that is a finding.
+5. Expiry check (slower): make a fresh link with the shortest time, wait until the time passes, open it — it should be blocked.
+
+Test B — isolation (hypothesis 2):
+1. Open a fresh "TEST ONLY" share link in a private window.
+2. Look at the whole page: only "TEST ONLY" should be visible. "TEST 2 — DO NOT SHARE" must not appear anywhere — no list, no search result, no vault name, nothing.
+3. Try clicking around and changing the web address — can you reach anything else?
+4. Check the shared page for attachments or old passwords from the item — the docs say they are NOT included. If they show up, STOP — that is a finding.
+5. If anything beyond the one shared item shows up, STOP and screenshot it — that is a finding.
+
+Cleanup: delete both test items and the share link when done. Record the results (what happened at each step, with screenshots) back in this file under "Phase 3 results".
