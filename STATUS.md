@@ -270,7 +270,7 @@ I could not responsibly form three specific, testable hypotheses without assumin
 
 **Activity:** No target requests, account access, tests, or probes occurred. Nothing was submitted or disclosed.
 
-## NEXT TASK — 1Password Phase 2: one-account hunt, item sharing (ladder Step 3)
+## COMPLETED — 1Password Phase 2: one-account hunt, item sharing (ladder Step 3)
 
 David said "switch": the cross-account idea needs a second account, so the hunt switches to something testable with the ONE trial account David already has. This task is READ-ONLY. Do NOT test, probe, scan, or send any request to any 1Password service, website, API, or app. No live testing happens in this task. (Probing will be done separately after this phase.)
 
@@ -294,3 +294,26 @@ Rules for this task (in addition to the repo rules above):
 - Never change the Agentic-Bug-Hunter code, never edit recon_engine.sh, never change a question bank or a trainer app.
 - Never write the Groq API key into any file.
 - If you cannot form three solid hypotheses from the docs, write fewer and say plainly why — do not invent weak ones.
+
+### 1Password Phase 2 hypotheses (read-only, 2026-12-03)
+
+**Scope**
+
+- In scope: only David's own 1Password account and web app, the Events API, and his own latest browser extension and CLI.
+- Out of scope: the main `1password.com` site, `*.agilebits.com`, `support.1password.com`, any other account, vault, or domain, and the separate $1,000,000 Challenge/CTF.
+- The program guide identifies item-sharing retrieval/recipient-verification controls, expiry or retrieval-limit bypass, and share-key exposure as relevant areas. No additional account or recipient identity is assumed here.
+
+**Documented item-sharing model**
+
+- A share link provides access to a copy of the specifically shared item, not the original vault or its other items. The copy excludes attachments and password history.
+- The sender's client encrypts the copy. The link fragment contains the share secret, from which the share key and retrieval token are derived; the browser does not transmit the fragment to the service. The service stores and returns the encrypted copy, while decryption occurs in the recipient's client.
+- The sender can configure availability time, retrieval count, and recipient email requirements. The service checks sender permissions and account policy, including recipient restrictions and availability limits, and records an expiry time. The design describes expiry and retrieval limits as service capabilities.
+- The documents specify no exact default or maximum duration. They describe no explicit mechanism for revoking an active item share. They also describe no way to make a recipient forget a share secret or copy already received; these points are unspecified limitations in the supplied text, not presumed defects.
+- The white paper says the identity of the item selected for sharing is controlled by the sender's client and cannot be enforced by the server; a modified client may evade sharing policy. This is a documented client-side limitation, not a hypothesis here.
+
+**Unverified item-sharing boundary themes — not findings**
+
+1. **Server enforcement of share expiry and retrieval limits.** Starting capability: a link to one shared item. Boundary: the configured expiry and retrieval-count limits described by the sharing design and program scope. Potential gain if that boundary failed: retrieving the shared copy after its allowed time or count. This would conflict with the documented server-policy boundary for item sharing. Relevant sections: Security Design 7.2.2, 7.2.4, 7.3 and 7.5; In-Scope Documentation, “Item Sharing.” No exact test steps are included.
+2. **Isolation of a shared item from unshared item data.** Starting capability: a link to one shared item. Boundary: the share is a separately encrypted copy of that item, and the recipient's share grant is for that copy. Potential gain if that boundary failed: data or decryption capability for an item not included in the share. This would conflict with the documented item-access and end-to-end-encryption boundaries. Relevant sections: Security Design 7.1–7.4 and 5, “How vault items are secured”; In-Scope Documentation, “End-to-End Encryption” and “Item Sharing.” No exact test steps are included.
+
+Only these two themes are supported by the supplied documents. A third would require speculation or repackage an excluded known behavior. No tests, probes, scans, sign-ins, or requests occurred, as explicitly prohibited. No report, submission, or disclosure was made. Client-only policy bypasses, stored XSS/item-content injection, cross-account themes, and the $1,000,000 CTF are excluded.
