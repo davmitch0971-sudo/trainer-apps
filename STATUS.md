@@ -252,3 +252,20 @@ Rules for this task (in addition to the repo rules above):
 - Never change the Agentic-Bug-Hunter code, never edit recon_engine.sh, never change a question bank or a trainer app.
 - Never write the Groq API key into any file.
 - If you cannot form three solid hypotheses from the docs, write fewer and say plainly why — do not invent weak ones.
+
+### 1Password hypotheses (read-only, 2026-12-03)
+
+**Scope summary**
+
+- In scope: only David's own 1Password account and web app, the Events API, and his own latest browser extension and CLI.
+- Out of scope: the main `1password.com` site, `*.agilebits.com`, `support.1password.com`, any other account, vault, or domain, and the separate $1,000,000 Challenge/CTF. No payment details or account activity are part of this phase.
+- The supplied scope does not establish a permitted second account or a non-member principal for cross-account testing. I do not assume one is available or in scope.
+
+**IDOR / cross-vault hypothesis themes — unverified; not findings**
+
+1. **Server-side vault/item authorization independent of identifiers.** The design says UUIDs are non-secret identifiers, not proof of authorization, and that non-members should not receive vault data from the server. A possible theme for later review is whether server-side delivery consistently respects a user's vault authorization even when an object identifier is known. The documented scope does not provide a separate non-member account or vault, so this is not a testable hypothesis within the currently established account-only boundary.
+2. **Recovery-group access constrained by server policy.** The design distinguishes recovery-group cryptographic capability from server authorization to obtain vault data. A possible theme is whether that server-side boundary remains effective for a principal with recovery capability but no ordinary vault access. The documents do not establish such a principal or test setup within David's own account, so this is excluded rather than promoted to a testable hypothesis.
+
+I could not responsibly form three specific, testable hypotheses without assuming access to another account, vault, or role that the stated scope does not establish. These themes assert no vulnerability. Cached/offline access and access after revocation are documented behaviors and are excluded; bypassing client-enforced controls alone and learning a UUID are not security findings by themselves under the supplied guidance.
+
+**Activity:** No target requests, account access, tests, or probes occurred. Nothing was submitted or disclosed.
