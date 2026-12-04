@@ -228,39 +228,27 @@ Manual validation used the browser at `http://127.0.0.1:3000` only. No account w
 
 The Groq hunt was not run; the key was unavailable, and the task was updated to manual candidate validation. During the first ordinary Juice Shop startup, its built-in precondition check contacted `https://www.alchemy.com/` and attempted `http://localhost:11434/v1`. I stopped that instance after observing the checks, then restarted with non-local `fetch()` calls blocked. Subsequent browser navigations and test requests targeted only `http://127.0.0.1:3000`. Juice Shop was stopped after testing.
 
-## NEXT TASK — first real hunt: 1Password (ladder Step 3)
+## NEXT TASK — first real hunt: 1Password, Phase 1 hypotheses only (ladder Step 3)
 
-David said yes to the first real program. This is ladder Step 3 (beginner-ladder.md in bughunter-pack/): one program, one bug class, a real report drafted — but NOT submitted (David reviews and decides first).
+David said yes to the first real program. This task is READ-ONLY. Do NOT test, probe, scan, or send any request to any 1Password service, website, API, or app. No live testing happens in this task. (A live-testing agent declined the active hunt; the probing will be done separately after this phase.)
 
-Program: 1Password Bug Bounty Program on Intigriti (Public, Open). Bounties $50–$30,000 by CVSS band. David's trial account is READY: signed up with sourceintell0971@intigriti.me, 14-day free trial, Personal vault exists. Do NOT add payment details — the trial needs no card.
+Program: 1Password Bug Bounty Program on Intigriti (Public, Open). Bounties $50–$30,000 by CVSS band. David's trial account is READY: signed up with sourceintell0971@intigriti.me, 14-day free trial. Do NOT add payment details.
 
 READ FIRST (all three are in bughunter-pack/ as .txt files):
 - 1Password_In-Scope_Documentation.txt — priority areas, the 4-question test for a finding, testing rules, known/intended behaviours.
 - 1Password_Commonly_Reported_Issues.txt — what is out of scope by default.
 - 1Password_Security_Design.txt — the white paper; read the sections on Account Password + Secret Key, Two-Secret Key Derivation (2SKD), Authentication + Secure Remote Password (SRP), vault encryption and key management, sharing, passkeys/SSO/device linking, recovery, and Appendix A "Beware of the Leopard".
-
-SCOPE — in scope (test ONLY these):
-1. David's OWN 1Password account and web app (<his-account>.1password.com) — his trial account only.
-2. 1Password Events API: https://events.1password.com/api/
-3. 1Password Browser Extension (latest stable, beta, or nightly) — Chrome, Brave, Firefox, Edge, Safari.
-4. 1Password CLI (latest stable, beta, or nightly).
-OUT OF SCOPE — never test: https://www.1password.com/ (main site), *.agilebits.com, https://support.1password.com, any other 1Password account, vault, or domain. Never test an account, vault, or item David does not own. The $1,000,000 Challenge is a separate CTF — DO NOT touch it in this task.
-
-HUNT ONE BUG CLASS ONLY: IDOR / cross-vault and cross-account access (vault and item access control). That is the ladder's beginner pick and a program priority area. Do NOT chase stored XSS through item content — "Item Content Injection" is on the out-of-scope list.
+Also read the program scope: only David's OWN 1Password account/web app, the Events API (https://events.1password.com/api/), his own latest browser extension and CLI are in scope. OUT: 1password.com main site, *.agilebits.com, support.1password.com, any other account/vault/domain. The $1,000,000 Challenge is a separate CTF — DO NOT touch it.
 
 Do these steps, in order:
-1. Read the three docs above. Write down, in STATUS.md under this task, the scope in your own words: what is in scope, what is out of scope. If anything is unclear, do not test it.
-2. Form ONE attacker hypothesis first: a clear story of what the attacker already has, what boundary should stop them, and what they would gain. Check it against the white paper before testing — if the behaviour is already documented as intended, drop it and pick another.
-3. Test by hand against David's trial account ONLY, in the browser and the Events API. Automated requests must stay UNDER 45 requests per minute (under 1 per second) — going over can block the account for ~24 hours, and the block will not be lifted early. Scanners are allowed but the program itself says they are unlikely to find what it pays for — the real work is manual logic testing. Identify test traffic with User-Agent `Mozilla/5.0 Intigriti-Researcher/sourceintell0971` and header `X-Intigriti-Username: sourceintell0971`.
-4. Validate by hand. A finding counts ONLY if you reproduce it against the live product with exact steps AND it answers all four questions: (1) what capability did the attacker already have, (2) what security boundary existed before, (3) what new capability did they gain, (4) which documented 1Password security property is violated. Bypassing a client-side (on-screen) restriction alone is NOT a finding — the user already has that data. A theory with no reproduced proof is NOT a finding — throw it out and say so.
-5. If the Groq brain is available (David gave you the key himself — BRAIN_PROVIDER=groq, BRAIN_MODEL=openai/gpt-oss-120b, key at runtime only, never in any file), use it to form and check hypotheses. If you do not have the key, hunt manually like the Juice Shop task did — do not ask Roman for it, do not invent it, do not write it anywhere.
-6. Draft ONE report from the Intigriti template (skills/report-writing/SKILL.md in the Agentic-Bug-Hunter folder). Include: the affected component and account type, the attacker's starting capabilities, the boundary crossed, the new capability gained, exact reproduction steps with expected vs actual behaviour, evidence (requests/responses, screenshots, screen recording for anything complex), the relevant white paper section, and confirmation that testing stopped once impact was shown. Save the draft in C:\Users\mitch\agentic-bug-hunter\findings\ and STOP — do NOT submit it anywhere. David reviews it first.
-7. Write the results back here: what you tested, what was found (with proof) or not found, what the brain got wrong (false alarms), and a note in this file under a "COMPLETED — first 1Password hunt" heading. Then commit + push.
+1. Read the three docs above. Write down, in STATUS.md under this task, the scope in your own words: what is in scope, what is out of scope. If anything is unclear, say so and do not guess.
+2. Form THREE specific, testable attacker hypotheses for ONE bug class only: IDOR / cross-vault and cross-account access (vault and item access control). Each hypothesis must state: (a) what the attacker already has, (b) what boundary should stop them, (c) what they would gain, (d) which documented 1Password security property it would violate, (e) the exact manual steps to test it by hand in the browser against David's trial account, (f) which white paper section it relates to. Check each hypothesis against the white paper and the commonly-reported-issues list first — if the behaviour is already documented as intended, or it is a client-side-only bypass, or it needs an account David does not own, drop it and pick another.
+3. Do NOT chase stored XSS through item content — "Item Content Injection" is on the out-of-scope list.
+4. Write the three hypotheses into this file under a "1Password hypotheses (read-only, 2026-12-03)" heading. Then commit + push. Do NOT submit, report, or disclose anything anywhere.
 
 Rules for this task (in addition to the repo rules above):
-- David's trial account ONLY. Never test another person's account, vault, item, or data. Never access, modify, or keep another user's data.
-- Never spend money, never add payment details, never create any account, never publish, post, submit, or disclose anything anywhere.
+- READ-ONLY. No requests to any 1Password service, website, API, or app. No scanning, probing, or testing of any kind. No account creation, no sign-in, no payment details.
+- Never spend money, never publish, post, submit, or disclose anything anywhere.
 - Never change the Agentic-Bug-Hunter code, never edit recon_engine.sh, never change a question bank or a trainer app.
 - Never write the Groq API key into any file.
-- Stop testing the moment you have shown the impact. No privacy violations, no data destruction, no service disruption, no denial-of-service, no brute-force, no error-spike tests without asking the program first.
-- If the hunt finds 0 validated findings, say so plainly and stop — do not invent findings. Good-faith flaw hypotheses are NOT submissions; do not submit one.
+- If you cannot form three solid hypotheses from the docs, write fewer and say plainly why — do not invent weak ones.
